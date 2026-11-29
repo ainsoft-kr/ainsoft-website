@@ -107,7 +107,7 @@ class _SectionBand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EditorialSectionBand(
-      backgroundColor: isHero ? Colors.transparent : backgroundColor,
+      backgroundColor: backgroundColor,
       isHero: isHero,
       child: child,
     );
