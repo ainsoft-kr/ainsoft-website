@@ -73,11 +73,10 @@ spacing:
   max-width: 1120px
 components:
   page-hero:
-    background: 'transparent'
-    padding-desktop: '88px 0 64px'
-    padding-mobile: '48px 0 40px'
-    border: 'none'
-    shadow: 'none'
+    background: '{colors.ink}'
+    text: '{colors.on-ink}'
+    rounded: '{rounded.section}'
+    shadow: '0 16px 30px {colors.shadow-dark}'
   header-bar:
     background: '{colors.surface-glass}'
     border: '1px solid {colors.line}'

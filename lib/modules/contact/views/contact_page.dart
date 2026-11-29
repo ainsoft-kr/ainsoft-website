@@ -36,7 +36,7 @@ class ContactPage extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(
             gutter,
-            0,
+            responsive.isMobile ? 12 : 16,
             gutter,
             responsive.isMobile ? 20 : 32,
           ),

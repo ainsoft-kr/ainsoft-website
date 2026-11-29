@@ -329,6 +329,7 @@ void main() {
         find.widgetWithText(TextFormField, 'Message *'),
         'Interested in PoC for on-prem incident automation.',
       );
+      await tester.ensureVisible(find.byType(Checkbox));
       await tester.tap(find.byType(Checkbox));
       await tester.pump();
 

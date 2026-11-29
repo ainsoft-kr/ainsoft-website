@@ -94,32 +94,14 @@ class EditorialSectionBand extends StatelessWidget {
     final responsive = CorporateResponsive.of(context);
     final gutter = responsive.isMobile ? 16.0 : 32.0;
 
-    if (isHero) {
-      final top = compact
-          ? (responsive.isBrowser ? 52.0 : 32.0)
-          : (responsive.isBrowser ? 88.0 : 48.0);
-      final bottom = compact
-          ? (responsive.isBrowser ? 36.0 : 24.0)
-          : (responsive.isBrowser ? 64.0 : 40.0);
-
-      return SizedBox(
-        width: double.infinity,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1120),
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(gutter, top, gutter, bottom),
-              child: child,
-            ),
-          ),
-        ),
-      );
-    }
-
     final isDark = backgroundColor == EditorialColors.ink;
     final verticalMargin = responsive.isMobile ? 12.0 : 16.0;
     final innerHorizontal = responsive.isMobile ? 20.0 : 48.0;
-    final innerVertical = responsive.isMobile ? 36.0 : 56.0;
+    final innerVertical = isHero
+        ? (compact
+              ? (responsive.isBrowser ? 44.0 : 28.0)
+              : (responsive.isBrowser ? 68.0 : 40.0))
+        : (responsive.isMobile ? 36.0 : 56.0);
     final radius = responsive.isMobile ? 24.0 : 32.0;
 
     return Padding(
@@ -337,7 +319,7 @@ class EditorialPageHero extends StatelessWidget {
     final hasSecondary = secondaryLabel != null && onSecondaryTap != null;
 
     return EditorialSectionBand(
-      backgroundColor: Colors.transparent,
+      backgroundColor: EditorialColors.ink,
       isHero: true,
       compact: compact,
       child: Column(
@@ -348,33 +330,27 @@ class EditorialPageHero extends StatelessWidget {
             style: editorialTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: EditorialColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 16),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 780),
-            child: Text(
-              title,
-              style: editorialTextStyle(
-                fontSize: heroSize,
-                fontWeight: FontWeight.w800,
-                color: EditorialColors.ink,
-                height: isKorean ? 1.18 : 1.12,
-                letterSpacing: -0.02 * heroSize,
-              ),
+          Text(
+            title,
+            style: editorialTextStyle(
+              fontSize: heroSize,
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.onInk,
+              height: isKorean ? 1.18 : 1.12,
+              letterSpacing: -0.02 * heroSize,
             ),
           ),
           const SizedBox(height: 22),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
-            child: Text(
-              lead,
-              style: editorialTextStyle(
-                fontSize: leadSize,
-                color: EditorialColors.ink2,
-                height: isKorean ? 1.6 : 1.55,
-              ),
+          Text(
+            lead,
+            style: editorialTextStyle(
+              fontSize: leadSize,
+              color: EditorialColors.onInkMuted,
+              height: isKorean ? 1.6 : 1.55,
             ),
           ),
           if (showContactCta || hasSecondary) ...[
@@ -396,6 +372,7 @@ class EditorialPageHero extends StatelessWidget {
                   EditorialLinkArrow(
                     label: secondaryLabel!,
                     onTap: onSecondaryTap!,
+                    color: EditorialColors.onInk,
                   ),
               ],
             ),
@@ -425,39 +402,33 @@ class EditorialClosingCtaSection extends StatelessWidget {
 
     return EditorialSectionBand(
       backgroundColor: EditorialColors.surface,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Column(
-            children: [
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: editorialTextStyle(
-                  fontSize: titleSize,
-                  fontWeight: FontWeight.w800,
-                  color: EditorialColors.ink,
-                  height: 1.25,
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                subtitle,
-                textAlign: TextAlign.center,
-                style: editorialTextStyle(
-                  fontSize: 17,
-                  color: EditorialColors.muted,
-                  height: isKorean ? 1.6 : 1.55,
-                ),
-              ),
-              const SizedBox(height: 32),
-              EditorialPrimaryCtaButton(
-                label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
-                onPressed: RouteManager.toContact,
-              ),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: editorialTextStyle(
+              fontSize: titleSize,
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
           ),
-        ),
+          const SizedBox(height: 14),
+          Text(
+            subtitle,
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 32),
+          EditorialPrimaryCtaButton(
+            label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
+            onPressed: RouteManager.toContact,
+          ),
+        ],
       ),
     );
   }

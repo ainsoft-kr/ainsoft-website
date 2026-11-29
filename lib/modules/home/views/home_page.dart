@@ -200,7 +200,7 @@ class _HomeHeroSection extends StatelessWidget {
     final leadSize = responsive.isMobile ? 17.0 : 20.0;
 
     return _SectionBand(
-      backgroundColor: _cream,
+      backgroundColor: _ink,
       isHero: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,40 +213,34 @@ class _HomeHeroSection extends StatelessWidget {
             style: _textStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: _muted,
+              color: _onInkMuted,
             ),
           ),
           const SizedBox(height: 16),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 780),
-            child: Text(
-              LocalizationService.pick(
-                ko: '운영팀이 반복하던 일을\nAI 워크플로우로 바꿉니다.',
-                en: 'Turn repetitive ops work into approved AI workflows.',
-              ),
-              style: _textStyle(
-                fontSize: heroSize,
-                fontWeight: FontWeight.w800,
-                color: _ink,
-                height: isKorean ? 1.18 : 1.12,
-                letterSpacing: -0.02 * heroSize,
-              ),
+          Text(
+            LocalizationService.pick(
+              ko: '운영팀이 반복하던 일을\nAI 워크플로우로 바꿉니다.',
+              en: 'Turn repetitive ops work into approved AI workflows.',
+            ),
+            style: _textStyle(
+              fontSize: heroSize,
+              fontWeight: FontWeight.w800,
+              color: _onInk,
+              height: isKorean ? 1.18 : 1.12,
+              letterSpacing: -0.02 * heroSize,
             ),
           ),
           const SizedBox(height: 24),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 660),
-            child: Text(
-              LocalizationService.pick(
-                ko: 'AINSOFT는 운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장에 맞춘 AI 구축 서비스를 제공합니다.',
-                en: 'AINSOFT delivers ops automation products (AISOpsFlow · Ainsoft RAG) and custom AI systems built for your environment.',
-              ),
-              style: _textStyle(
-                fontSize: leadSize,
-                fontWeight: FontWeight.w400,
-                color: _ink2,
-                height: isKorean ? 1.6 : 1.55,
-              ),
+          Text(
+            LocalizationService.pick(
+              ko: 'AINSOFT는 운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장에 맞춘 AI 구축 서비스를 제공합니다.',
+              en: 'AINSOFT delivers ops automation products (AISOpsFlow · Ainsoft RAG) and custom AI systems built for your environment.',
+            ),
+            style: _textStyle(
+              fontSize: leadSize,
+              fontWeight: FontWeight.w400,
+              color: _onInkMuted,
+              height: isKorean ? 1.6 : 1.55,
             ),
           ),
           const SizedBox(height: 36),
@@ -265,6 +259,7 @@ class _HomeHeroSection extends StatelessWidget {
                   en: 'See how it works →',
                 ),
                 onTap: onSeeHowItWorks,
+                color: _onInk,
               ),
             ],
           ),
@@ -1232,45 +1227,39 @@ class _HomeClosingCtaSection extends StatelessWidget {
 
     return _SectionBand(
       backgroundColor: _surface,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Column(
-            children: [
-              Text(
-                LocalizationService.pick(
-                  ko: '우리 팀의 반복 업무부터 함께 정리해 보세요',
-                  en: 'Start by mapping your team\'s most repetitive workflow',
-                ),
-                textAlign: TextAlign.center,
-                style: _textStyle(
-                  fontSize: titleSize,
-                  fontWeight: FontWeight.w800,
-                  color: _ink,
-                  height: 1.25,
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                LocalizationService.pick(
-                  ko: '현재 운영 흐름이나 현장 데이터를 들려주시면, 자동화와 AI가 들어갈 지점을 같이 찾아드립니다.',
-                  en: 'Share your current ops flow or data environment, and we will identify where automation and AI fit best.',
-                ),
-                textAlign: TextAlign.center,
-                style: _textStyle(
-                  fontSize: 17,
-                  color: _muted,
-                  height: isKorean ? 1.6 : 1.55,
-                ),
-              ),
-              const SizedBox(height: 32),
-              _PrimaryCtaButton(
-                label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
-                onPressed: RouteManager.toContact,
-              ),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '우리 팀의 반복 업무부터 함께 정리해 보세요',
+              en: 'Start by mapping your team\'s most repetitive workflow',
+            ),
+            style: _textStyle(
+              fontSize: titleSize,
+              fontWeight: FontWeight.w800,
+              color: _ink,
+              height: 1.25,
+            ),
           ),
-        ),
+          const SizedBox(height: 14),
+          Text(
+            LocalizationService.pick(
+              ko: '현재 운영 흐름이나 현장 데이터를 들려주시면, 자동화와 AI가 들어갈 지점을 같이 찾아드립니다.',
+              en: 'Share your current ops flow or data environment, and we will identify where automation and AI fit best.',
+            ),
+            style: _textStyle(
+              fontSize: 17,
+              color: _muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 32),
+          _PrimaryCtaButton(
+            label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
+            onPressed: RouteManager.toContact,
+          ),
+        ],
       ),
     );
   }

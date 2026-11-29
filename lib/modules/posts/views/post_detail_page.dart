@@ -45,34 +45,40 @@ class _PostDetailPageState extends State<PostDetailPage> {
     Localizations.maybeLocaleOf(context);
     final responsive = CorporateResponsive.of(context);
 
-    return EditorialSectionBand(
-      backgroundColor: Colors.transparent,
-      isHero: true,
-      child: FutureBuilder<PostModel>(
-        future: _postFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Padding(
+    return FutureBuilder<PostModel>(
+      future: _postFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const EditorialSectionBand(
+            backgroundColor: EditorialColors.surface,
+            child: Padding(
               padding: EdgeInsets.symmetric(vertical: 80),
               child: Center(
                 child: CircularProgressIndicator(color: EditorialColors.ink),
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          if (snapshot.hasError || !snapshot.hasData) {
-            return const _PostNotFound();
-          }
+        if (snapshot.hasError || !snapshot.hasData) {
+          return const EditorialSectionBand(
+            backgroundColor: EditorialColors.surface,
+            child: _PostNotFound(),
+          );
+        }
 
-          final post = snapshot.data!;
-          final uiLanguage = LocalizationService.locale.languageCode;
-          final postLanguage =
-              post.language.toLowerCase().startsWith('en') ? 'en' : 'ko';
-          final showMismatchBanner = uiLanguage != postLanguage;
+        final post = snapshot.data!;
+        final uiLanguage = LocalizationService.locale.languageCode;
+        final postLanguage =
+            post.language.toLowerCase().startsWith('en') ? 'en' : 'ko';
+        final showMismatchBanner = uiLanguage != postLanguage;
 
-          return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 820),
+        return Column(
+          children: [
+            EditorialSectionBand(
+              backgroundColor: EditorialColors.ink,
+              isHero: true,
+              compact: true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -82,36 +88,26 @@ class _PostDetailPageState extends State<PostDetailPage> {
                       en: '← All posts',
                     ),
                     onTap: RouteManager.toPosts,
+                    color: EditorialColors.onInk,
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
                   _PostHeader(post: post, responsive: responsive),
+                ],
+              ),
+            ),
+            EditorialSectionBand(
+              backgroundColor: EditorialColors.surface,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   if (showMismatchBanner) ...[
-                    const SizedBox(height: 24),
                     _LanguageFallbackBanner(postLanguage: postLanguage),
+                    const SizedBox(height: 24),
                   ],
-                  const SizedBox(height: 28),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(responsive.isMobile ? 20 : 40),
-                    decoration: BoxDecoration(
-                      color: EditorialColors.surface,
-                      borderRadius: BorderRadius.circular(
-                        responsive.isMobile ? 24 : 32,
-                      ),
-                      border: Border.all(color: EditorialColors.line),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: EditorialColors.shadow,
-                          blurRadius: 30,
-                          offset: Offset(0, 16),
-                        ),
-                      ],
-                    ),
-                    child: SmoothMarkdown(
-                      data: post.markdown,
-                      selectable: true,
-                      styleSheet: MarkdownStyleSheet.light(),
-                    ),
+                  SmoothMarkdown(
+                    data: post.markdown,
+                    selectable: true,
+                    styleSheet: MarkdownStyleSheet.light(),
                   ),
                   const SizedBox(height: 32),
                   EditorialLinkArrow(
@@ -124,9 +120,9 @@ class _PostDetailPageState extends State<PostDetailPage> {
                 ],
               ),
             ),
-          );
-        },
-      ),
+          ],
+        );
+      },
     );
   }
 }
@@ -156,14 +152,14 @@ class _PostHeader extends StatelessWidget {
               style: editorialTextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: EditorialColors.muted,
+                color: EditorialColors.onInkMuted,
               ),
             ),
             Text(
               '·',
               style: editorialTextStyle(
                 fontSize: 13,
-                color: EditorialColors.muted,
+                color: EditorialColors.onInkMuted,
               ),
             ),
             Text(
@@ -171,7 +167,7 @@ class _PostHeader extends StatelessWidget {
               style: editorialProductNameStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: EditorialColors.muted,
+                color: EditorialColors.onInkMuted,
               ),
             ),
           ],
@@ -182,7 +178,7 @@ class _PostHeader extends StatelessWidget {
           style: editorialTextStyle(
             fontSize: titleSize,
             fontWeight: FontWeight.w800,
-            color: EditorialColors.ink,
+            color: EditorialColors.onInk,
             height: isKorean ? 1.22 : 1.15,
             letterSpacing: -0.02 * titleSize,
           ),
@@ -193,7 +189,7 @@ class _PostHeader extends StatelessWidget {
             post.excerpt,
             style: editorialTextStyle(
               fontSize: 17,
-              color: EditorialColors.ink2,
+              color: EditorialColors.onInkMuted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
