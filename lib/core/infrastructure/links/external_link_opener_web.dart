@@ -1,0 +1,8 @@
+import 'dart:js_interop';
+
+@JS('window.open')
+external JSAny? _windowOpen(String url, String target, String features);
+
+void openExternalUrlImpl(String url) {
+  _windowOpen(url, '_blank', 'noopener,noreferrer');
+}

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '/core/routing/route_manager.dart';
 import 'app_shell_responsive.dart';
 import 'widgets/app_shell_footer.dart';
 import 'widgets/app_shell_header.dart';
@@ -46,11 +45,6 @@ class _AppShellLayoutState extends State<AppShellLayout> {
     super.dispose();
   }
 
-  bool get _isFullBleedRoute =>
-      widget.currentRoute == RouteManager.initialRoute ||
-      widget.currentRoute == RouteManager.homeRoute ||
-      widget.currentRoute == RouteManager.contactRoute;
-
   @override
   Widget build(BuildContext context) {
     final responsive = AppShellResponsive.of(context);
@@ -85,14 +79,7 @@ class _AppShellLayoutState extends State<AppShellLayout> {
                                 ),
                             child: KeyedSubtree(
                               key: ValueKey(widget.currentRoute),
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                  bottom: _isFullBleedRoute
-                                      ? 0
-                                      : (responsive.isMobile ? 20 : 28),
-                                ),
-                                child: widget.child,
-                              ),
+                              child: widget.child,
                             ),
                           ),
                           AppShellFooter(

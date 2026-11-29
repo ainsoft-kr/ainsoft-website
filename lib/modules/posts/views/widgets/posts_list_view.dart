@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '/modules/locale/data/services/localization_service.dart';
 import '/modules/posts/data/models/post_model.dart';
 import '/modules/posts/views/widgets/post_list_tile.dart';
+import '/shared/design/editorial_primitives.dart';
 import '/shared/modules/app_shell/app_shell_responsive.dart';
 
 class PostsListView extends StatefulWidget {
@@ -41,50 +43,40 @@ class _PostsListViewState extends State<PostsListView> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final columns = responsive.isBrowser
         ? 3
         : responsive.isTablet
-        ? 2
-        : 1;
+            ? 2
+            : 1;
     final posts = _visiblePosts;
 
-    return Padding(
-      padding: responsive.sectionPadding,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: responsive.maxContentWidth),
-          child: Column(
-            children: [
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: posts.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  crossAxisSpacing: responsive.isMobile ? 12 : 16,
-                  mainAxisSpacing: 16,
-                  mainAxisExtent: responsive.isMobile
-                      ? 320
-                      : responsive.isTablet
-                      ? 320
-                      : 340,
-                ),
-                itemBuilder: (context, index) =>
-                    PostListTile(post: posts[index]),
-              ),
-              const SizedBox(height: 28),
-              _PostsPagination(
-                currentPage: _currentPage,
-                pageCount: _pageCount,
-                onPageSelected: (page) {
-                  setState(() => _currentPage = page);
-                },
-              ),
-            ],
+    return Column(
+      children: [
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: posts.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
+            mainAxisExtent: responsive.isMobile ? 290 : 320,
           ),
+          itemBuilder: (context, index) => PostListTile(post: posts[index]),
         ),
-      ),
+        if (_pageCount > 1) ...[
+          const SizedBox(height: 36),
+          _PostsPagination(
+            currentPage: _currentPage,
+            pageCount: _pageCount,
+            onPageSelected: (page) {
+              setState(() => _currentPage = page);
+            },
+          ),
+        ],
+      ],
     );
   }
 }
@@ -102,9 +94,13 @@ class _PostsPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     return Semantics(
       container: true,
-      label: '포스트 페이지 이동',
+      label: LocalizationService.pick(
+        ko: '포스트 페이지 이동',
+        en: 'Blog pagination',
+      ),
       child: Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -112,7 +108,10 @@ class _PostsPagination extends StatelessWidget {
         runSpacing: 8,
         children: [
           IconButton(
-            tooltip: '이전 페이지',
+            tooltip: LocalizationService.pick(
+              ko: '이전 페이지',
+              en: 'Previous page',
+            ),
             onPressed: currentPage == 0
                 ? null
                 : () => onPageSelected(currentPage - 1),
@@ -125,7 +124,10 @@ class _PostsPagination extends StatelessWidget {
               onPressed: () => onPageSelected(page),
             ),
           IconButton(
-            tooltip: '다음 페이지',
+            tooltip: LocalizationService.pick(
+              ko: '다음 페이지',
+              en: 'Next page',
+            ),
             onPressed: currentPage == pageCount - 1
                 ? null
                 : () => onPageSelected(currentPage + 1),
@@ -150,15 +152,23 @@ class _PageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = '${page + 1}페이지';
+    final label = LocalizationService.pick(
+      ko: '${page + 1}페이지',
+      en: 'Page ${page + 1}',
+    );
     final button = selected
         ? FilledButton(
             onPressed: onPressed,
             style: FilledButton.styleFrom(
               minimumSize: const Size(42, 42),
               padding: EdgeInsets.zero,
-              backgroundColor: const Color(0xFF0F2A2B),
-              foregroundColor: Colors.white,
+              elevation: 0,
+              shadowColor: Colors.transparent,
+              backgroundColor: EditorialColors.ink,
+              foregroundColor: EditorialColors.onInk,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
             child: Text('${page + 1}'),
           )
@@ -167,9 +177,12 @@ class _PageButton extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(42, 42),
               padding: EdgeInsets.zero,
-              foregroundColor: const Color(0xFF28594B),
-              side: BorderSide(
-                color: const Color(0xFF0F2A2B).withValues(alpha: 0.16),
+              elevation: 0,
+              shadowColor: Colors.transparent,
+              foregroundColor: EditorialColors.ink,
+              side: const BorderSide(color: EditorialColors.line),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
             child: Text('${page + 1}'),

@@ -16,6 +16,7 @@ class PostModel {
     required this.category,
     required this.excerpt,
     required this.markdownPath,
+    this.language = 'ko',
     this.markdown = '',
   });
 
@@ -25,25 +26,37 @@ class PostModel {
   final String category;
   final String excerpt;
   final String markdownPath;
+  final String language;
   final String markdown;
 
-  factory PostModel.fromJson(Map<String, dynamic> json) => PostModel(
-        slug: json['slug']?.toString() ?? '',
-        title: json['title']?.toString() ?? 'Untitled post',
-        date: json['date']?.toString() ?? '',
-        category: json['category']?.toString() ?? 'Notes',
-        excerpt: json['excerpt']?.toString() ?? '',
-        markdownPath: json['markdownPath']?.toString() ?? '',
-        markdown: json['markdown']?.toString() ?? '',
-      );
+  /// Short uppercase badge label matching DESIGN.md (`KR` / `EN`).
+  String get languageBadge =>
+      language.toLowerCase().startsWith('en') ? 'EN' : 'KR';
 
-  PostModel copyWith({String? markdown}) => PostModel(
+  factory PostModel.fromJson(Map<String, dynamic> json) {
+    final rawLanguage = json['language']?.toString().trim().toLowerCase();
+    return PostModel(
+      slug: json['slug']?.toString() ?? '',
+      title: json['title']?.toString() ?? 'Untitled post',
+      date: json['date']?.toString() ?? '',
+      category: json['category']?.toString() ?? 'Notes',
+      excerpt: json['excerpt']?.toString() ?? '',
+      markdownPath: json['markdownPath']?.toString() ?? '',
+      language: (rawLanguage == null || rawLanguage.isEmpty)
+          ? 'ko'
+          : rawLanguage,
+      markdown: json['markdown']?.toString() ?? '',
+    );
+  }
+
+  PostModel copyWith({String? markdown, String? language}) => PostModel(
         slug: slug,
         title: title,
         date: date,
         category: category,
         excerpt: excerpt,
         markdownPath: markdownPath,
+        language: language ?? this.language,
         markdown: markdown ?? this.markdown,
       );
 
@@ -54,5 +67,6 @@ class PostModel {
         'category': category,
         'excerpt': excerpt,
         'markdownPath': markdownPath,
+        'language': language,
       };
 }

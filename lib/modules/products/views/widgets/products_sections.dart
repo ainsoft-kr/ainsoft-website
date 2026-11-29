@@ -1,186 +1,493 @@
 import 'package:flutter/material.dart';
-import '/core/routing/route_manager.dart';
+
+import '/modules/home/widgets/corporate_responsive.dart';
+import '/modules/locale/data/services/localization_service.dart';
 import '/modules/products/controllers/products_view_model.dart';
-import '/modules/home/models/corporate_content_models.dart';
-import '/modules/home/widgets/corporate_page_components.dart';
+import '/modules/products/data/products_content.dart';
+import '/shared/design/editorial_primitives.dart';
 
-class ProductsOverviewSection extends StatelessWidget {
-  const ProductsOverviewSection({super.key});
+class ProductsHeroSection extends StatelessWidget {
+  const ProductsHeroSection({super.key, required this.onJumpToTechSpecs});
+
+  final VoidCallback onJumpToTechSpecs;
 
   @override
   Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'Products',
-      title: 'AISOpsFlow와 Ainsoft RAG, 서로 다른 역할의 두 제품 라인업.',
-      description:
-          '운영 자동화 플랫폼과 내장형 RAG 엔진 제품군. AINSOFT는 실행 자동화와 지식검색이라는 두 축을 각기 다른 제품으로 제공합니다.',
-      child: _InfoCards(cards: controller.productCards),
+    Localizations.maybeLocaleOf(context);
+    return EditorialPageHero(
+      eyebrow: LocalizationService.pick(ko: '자체 제품', en: 'Products'),
+      title: LocalizationService.pick(
+        ko: '운영 자동화와 지식검색을\n바로 도입하는 제품',
+        en: 'Ready-to-deploy products for ops automation and knowledge search',
+      ),
+      lead: LocalizationService.pick(
+        ko: '반복되는 대응 절차는 AISOpsFlow가 실행하고, 판단에 필요한 매뉴얼과 과거 이력은 Ainsoft RAG가 찾아줍니다. 함께 쓸 수도, 필요한 제품부터 하나씩 도입할 수도 있습니다.',
+        en: 'AISOpsFlow automates approved operational workflows while Ainsoft RAG surfaces manuals, policies, and incident history inside your existing tools.',
+      ),
+      secondaryLabel: LocalizationService.pick(
+        ko: '개발자 기술 정보 바로 보기 →',
+        en: 'Jump to Technical Specs →',
+      ),
+      onSecondaryTap: onJumpToTechSpecs,
     );
   }
 }
 
-class ProductsValueSection extends StatelessWidget {
-  const ProductsValueSection({super.key});
+class ProductsLineupSection extends StatelessWidget {
+  const ProductsLineupSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final viewModel = ProductsViewModel();
+    final products = viewModel.products;
 
-    return CorporatePageSection(
-      label: 'Value',
-      title: '실행 시스템과 검색 시스템, 각자의 역할에 맞게 설계했습니다.',
-      description:
-          'AISOpsFlow는 하이브리드 실행 구조와 플러그인 확장성으로, Ainsoft RAG는 엔진과 검색 파이프라인, Spring Boot starter 구성으로 차별화됩니다.',
-      dark: true,
-      actionLabel: 'Solutions 보기',
-      actionRoute: RouteManager.solutionsRoute,
-      child: _InfoCards(cards: controller.valueCards),
-    );
-  }
-}
-
-class ProductsMetricsSection extends StatelessWidget {
-  const ProductsMetricsSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'Product Metrics',
-      title: '핵심 구조를 한눈에 보여주는 제품 축.',
-      description:
-          '제품의 중심이 되는 구조와 통합 포인트를 짧고 선명하게 정리했습니다. 각 제품의 성격이 다르다는 점이 바로 드러납니다.',
-      child: _MetricCards(metrics: controller.metrics),
-    );
-  }
-}
-
-class ProductsAisopsflowSection extends StatelessWidget {
-  const ProductsAisopsflowSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'AISOpsFlow',
-      title: '보안 경계를 유지한 채 운영 자동화를 실행합니다.',
-      description:
-          '클라우드 Core와 온프레미스 Runner를 분리해 두고, 승인과 실행, 보고까지 이어지는 워크플로우를 안정적으로 운영할 수 있습니다.',
-      child: _InfoCards(cards: controller.aisopsflowCards),
-    );
-  }
-}
-
-class ProductsRagSection extends StatelessWidget {
-  const ProductsRagSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'Ainsoft RAG',
-      title: '서비스 안에 바로 넣을 수 있는 내장형 RAG 엔진 제품군.',
-      description:
-          '검색 엔진, 파이프라인 모듈, starter 제품군을 통해 운영 포털과 업무 시스템 안에 지식검색 경험을 자연스럽게 녹여낼 수 있습니다.',
-      dark: true,
-      child: _InfoCards(cards: controller.ragCards),
-    );
-  }
-}
-
-class ProductsFitSection extends StatelessWidget {
-  const ProductsFitSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'Product Fit',
-      title: '단독으로도 강하고, 함께 쓰면 더 선명합니다.',
-      description:
-          'AISOpsFlow는 실행 자동화를, Ainsoft RAG는 지식검색을 담당합니다. 역할이 분리되어 있기 때문에 더 유연하게 조합할 수 있습니다.',
-      child: _InfoCards(cards: controller.productFitCards),
-    );
-  }
-}
-
-class ProductsOpenSourceSection extends StatelessWidget {
-  const ProductsOpenSourceSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ProductsViewModel();
-
-    return CorporatePageSection(
-      label: 'Open Source',
-      title: '오픈소스 자산도 함께 공개합니다.',
-      description:
-          'Ainsoft RAG는 Spring Boot starter 계열 저장소를, AISOpsFlow는 plugin SDK 와 catalog 저장소를 공개하고 있습니다. 확장 포인트와 통합 자산을 직접 확인할 수 있습니다.',
-      child: _InfoCards(cards: controller.openSourceCards),
-    );
-  }
-}
-
-class ProductsActionSection extends StatelessWidget {
-  const ProductsActionSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const CorporateActionBanner(
-      title: '도입 환경에 맞는 제품 구성을 설계해보세요.',
-      description:
-          '운영 자동화가 필요한지, 지식검색이 필요한지, 혹은 두 제품의 조합이 필요한지에 따라 가장 적합한 구성을 제안합니다.',
-      primaryLabel: 'Solutions 보기',
-      primaryRoute: RouteManager.solutionsRoute,
-      secondaryLabel: '문의하기',
-      secondaryRoute: RouteManager.contactRoute,
-    );
-  }
-}
-
-class _InfoCards extends StatelessWidget {
-  const _InfoCards({required this.cards});
-
-  final List<CorporateInfoCardData> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
-      children: [
-        for (final card in cards)
-          CorporateInfoCard(
-            title: card.title,
-            body: card.body,
-            accentLabel: card.accentLabel,
-            dark: card.dark,
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '두 가지 핵심 제품',
+              en: 'Two core products',
+            ),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
           ),
-      ],
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '실행을 맡는 제품과 검색을 맡는 제품이 역할을 분명하게 나눕니다.',
+              en: 'Clear separation between workflow execution and embedded knowledge retrieval.',
+            ),
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 40),
+          if (responsive.isMobile)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _ProductCard(product: products[0]),
+                const SizedBox(height: 20),
+                _ProductCard(product: products[1]),
+              ],
+            )
+          else
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _ProductCard(product: products[0])),
+                  const SizedBox(width: 20),
+                  Expanded(child: _ProductCard(product: products[1])),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
 
-class _MetricCards extends StatelessWidget {
-  const _MetricCards({required this.metrics});
+class _ProductCard extends StatelessWidget {
+  const _ProductCard({required this.product});
 
-  final List<CorporateMetricData> metrics;
+  final ProductItemData product;
 
   @override
   Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
-      children: [
-        for (final metric in metrics)
-          CorporateMetricCard(
-            value: metric.value,
-            label: metric.label,
-            dark: metric.dark,
+    final isKorean = LocalizationService.isKorean;
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: EditorialColors.cream,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: EditorialColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            product.role,
+            style: editorialTextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.muted,
+            ),
           ),
-      ],
+          const SizedBox(height: 8),
+          Text(
+            product.name,
+            style: editorialProductNameStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.ink,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            product.summary,
+            style: editorialTextStyle(
+              fontSize: 16,
+              color: EditorialColors.ink2,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Divider(height: 1, color: EditorialColors.line),
+          const SizedBox(height: 20),
+          for (var i = 0; i < product.highlights.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '—',
+                  style: editorialTextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: EditorialColors.muted,
+                    height: 1.55,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    product.highlights[i],
+                    style: editorialTextStyle(
+                      fontSize: 15,
+                      color: EditorialColors.ink,
+                      height: 1.55,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class ProductsAdoptionSection extends StatelessWidget {
+  const ProductsAdoptionSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final modes = ProductsViewModel().adoptionModes;
+
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.cream,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '팀 상황에 맞는 3가지 도입 방식',
+              en: 'Three ways to adopt',
+            ),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '전체를 한 번에 바꿀 필요 없이 가장 급한 지점부터 시작합니다.',
+              en: 'Start with the workflow or search problem that matters most today.',
+            ),
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 40),
+          if (responsive.isBrowser)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < modes.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 24),
+                  Expanded(child: _AdoptionModeColumn(mode: modes[i])),
+                ],
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < modes.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 28),
+                  _AdoptionModeColumn(mode: modes[i]),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AdoptionModeColumn extends StatelessWidget {
+  const _AdoptionModeColumn({required this.mode});
+
+  final ProductAdoptionModeData mode;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(top: 18),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: EditorialColors.ink, width: 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            mode.number,
+            style: editorialProductNameStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.muted,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            mode.title,
+            style: editorialTextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.ink,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            mode.description,
+            style: editorialTextStyle(
+              fontSize: 15,
+              color: EditorialColors.muted,
+              height: 1.6,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ProductsDeveloperSection extends StatelessWidget {
+  const ProductsDeveloperSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final viewModel = ProductsViewModel();
+    final specs = viewModel.techSpecs;
+    final repos = viewModel.repositories;
+
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.ink,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '개발자를 위한 기술 정보',
+              en: 'For Developers',
+            ),
+            style: editorialTextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.onInkMuted,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '아키텍처와 오픈소스 저장소',
+              en: 'Architecture & Open Source Repositories',
+            ),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.onInk,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(
+              LocalizationService.pick(
+                ko: '배포 경계, 확장 계약, 그리고 바로 연동해 볼 수 있는 공개 GitHub 저장소를 정리했습니다.',
+                en: 'Deployment boundaries, integration contracts, and public GitHub repositories ready for evaluation.',
+              ),
+              style: editorialTextStyle(
+                fontSize: 17,
+                color: EditorialColors.onInkMuted,
+                height: isKorean ? 1.6 : 1.55,
+              ),
+            ),
+          ),
+          const SizedBox(height: 40),
+          if (responsive.isMobile)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _TechSpecBlock(spec: specs[0]),
+                const SizedBox(height: 20),
+                _TechSpecBlock(spec: specs[1]),
+              ],
+            )
+          else
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _TechSpecBlock(spec: specs[0])),
+                  const SizedBox(width: 20),
+                  Expanded(child: _TechSpecBlock(spec: specs[1])),
+                ],
+              ),
+            ),
+          const SizedBox(height: 40),
+          Text(
+            LocalizationService.pick(
+              ko: 'GitHub 저장소',
+              en: 'GitHub Repositories',
+            ),
+            style: editorialTextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.onInk,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final repo in repos)
+                EditorialRepoLinkButton(
+                  label: repo.label,
+                  subtitle: repo.subtitle,
+                  url: repo.url,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TechSpecBlock extends StatelessWidget {
+  const _TechSpecBlock({required this.spec});
+
+  final ProductTechSpecData spec;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: EditorialColors.lineOnInk),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            spec.productName,
+            style: editorialProductNameStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.onInk,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            spec.architectureSummary,
+            style: editorialTextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: EditorialColors.onInkMuted,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 18),
+          for (var i = 0; i < spec.details.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '·',
+                  style: editorialTextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: EditorialColors.onInkMuted,
+                    height: 1.55,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    spec.details[i],
+                    style: editorialTextStyle(
+                      fontSize: 14,
+                      color: EditorialColors.onInkMuted,
+                      height: 1.55,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class ProductsClosingCtaSection extends StatelessWidget {
+  const ProductsClosingCtaSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    return EditorialClosingCtaSection(
+      title: LocalizationService.pick(
+        ko: '우리 환경에 맞는 제품 구성을 함께 검토해 보세요',
+        en: 'Review the right product setup for your environment',
+      ),
+      subtitle: LocalizationService.pick(
+        ko: '현재 운영 채널과 문서 환경을 알려주시면 PoC 범위와 배포 구조를 정리해 드립니다.',
+        en: 'Share your ops channels and document setup, and we will outline a practical PoC and deployment plan.',
+      ),
     );
   }
 }

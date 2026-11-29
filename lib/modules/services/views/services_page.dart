@@ -2,22 +2,36 @@ import 'package:flutter/material.dart';
 
 import 'widgets/services_sections.dart';
 
-class ServicesPage extends StatelessWidget {
+class ServicesPage extends StatefulWidget {
   const ServicesPage({super.key});
 
   @override
+  State<ServicesPage> createState() => _ServicesPageState();
+}
+
+class _ServicesPageState extends State<ServicesPage> {
+  final GlobalKey _developerSectionKey = GlobalKey();
+
+  void _scrollToDeveloperSection() {
+    final targetContext = _developerSectionKey.currentContext;
+    if (targetContext == null) return;
+    Scrollable.ensureVisible(
+      targetContext,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Column(
+    Localizations.maybeLocaleOf(context);
+    return Column(
       children: [
-        ServicesOverviewSection(),
-        ServicesInternvlSection(),
-        ServicesReadySection(),
-        ServicesLlmSection(),
-        ServicesExtendedSection(),
-        ServicesLlmStackSection(),
-        ServicesMetricsSection(),
-        ServicesLlmMetricsSection(),
-        ServicesActionSection(),
+        ServicesHeroSection(onJumpToTechSpecs: _scrollToDeveloperSection),
+        const ServicesCoreDeliverablesSection(),
+        const ServicesExtendedSection(),
+        ServicesDeveloperSection(key: _developerSectionKey),
+        const ServicesClosingCtaSection(),
       ],
     );
   }

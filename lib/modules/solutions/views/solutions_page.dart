@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'widgets/solutions_sections.dart';
 
 class SolutionsPage extends StatelessWidget {
@@ -6,15 +7,13 @@ class SolutionsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     return const Column(
       children: [
-        SolutionsOverviewSection(),
-        SolutionsApproachSection(),
-        SolutionsAisopsflowSection(),
-        SolutionsRagSection(),
-        SolutionsCombinedSection(),
-        SolutionsDeliverySection(),
-        SolutionsActionSection(),
+        SolutionsHeroSection(),
+        SolutionsScenariosSection(),
+        SolutionsRoleChangesSection(),
+        SolutionsClosingCtaSection(),
       ],
     );
   }

@@ -1,169 +1,293 @@
 import 'package:flutter/material.dart';
-import '/core/routing/route_manager.dart';
+
+import '/modules/home/widgets/corporate_responsive.dart';
+import '/modules/locale/data/services/localization_service.dart';
 import '/modules/solutions/controllers/solutions_view_model.dart';
-import '/modules/home/models/corporate_content_models.dart';
-import '/modules/home/widgets/corporate_page_components.dart';
+import '/modules/solutions/data/solutions_content.dart';
+import '/shared/design/editorial_primitives.dart';
 
-class SolutionsOverviewSection extends StatelessWidget {
-  const SolutionsOverviewSection({super.key});
+class SolutionsHeroSection extends StatelessWidget {
+  const SolutionsHeroSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
-
-    return CorporatePageSection(
-      label: 'Solutions',
-      title: '운영팀, 서비스데스크, 규제 환경까지 바로 적용할 수 있습니다.',
-      description:
-          '운영 이벤트 대응, 티켓 처리, 내부 지식검색, 승인 절차를 각 조직의 현실에 맞게 연결해 더 빠르고 일관된 운영 흐름을 만듭니다.',
-      child: _InfoCards(cards: controller.solutionCards),
+    Localizations.maybeLocaleOf(context);
+    return EditorialPageHero(
+      eyebrow: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
+      title: LocalizationService.pick(
+        ko: '도입 전과 후,\n현장의 하루가 달라집니다',
+        en: 'Before and after across real operational teams',
+      ),
+      lead: LocalizationService.pick(
+        ko: 'IT 운영센터, 서비스데스크, 규제 산업부터 제조·안전관제 현장까지. AINSOFT 제품과 맞춤 AI 구축이 실제로 바꾸는 6가지 업무 장면입니다.',
+        en: 'From IT operations and service desks to regulated enterprises and factory floors — six concrete workflows showing what changes with AINSOFT.',
+      ),
     );
   }
 }
 
-class SolutionsApproachSection extends StatelessWidget {
-  const SolutionsApproachSection({super.key});
+class SolutionsScenariosSection extends StatelessWidget {
+  const SolutionsScenariosSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final scenarios = SolutionsViewModel().scenarios;
 
-    return CorporatePageSection(
-      label: 'Approach',
-      title: '현장의 흐름에 맞춰 자동화와 검색을 연결합니다.',
-      description:
-          '반복 업무는 자동화하고, 판단이 필요한 지점에는 필요한 문서와 근거를 즉시 제공해 팀의 대응 속도와 품질을 함께 높입니다.',
-      dark: true,
-      actionLabel: '문의하기',
-      actionRoute: RouteManager.contactRoute,
-      child: _InfoCards(cards: controller.approachCards),
-    );
-  }
-}
-
-class SolutionsAisopsflowSection extends StatelessWidget {
-  const SolutionsAisopsflowSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
-
-    return CorporatePageSection(
-      label: 'Job Roles',
-      title: '업무 역할에 따라 필요한 흐름을 다르게 설계합니다.',
-      description:
-          '운영담당자, 헬프데스크, 보안담당자마다 필요한 승인 절차와 검색 정보가 다르기 때문에 역할에 맞는 경험으로 풀어내는 것이 중요합니다.',
-      child: _InfoCards(cards: controller.aisopsflowCards),
-    );
-  }
-}
-
-class SolutionsRagSection extends StatelessWidget {
-  const SolutionsRagSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
-
-    return CorporatePageSection(
-      label: 'Use Cases',
-      title: '자주 쓰이는 적용 장면을 중심으로 바로 연결합니다.',
-      description:
-          '장애 대응, 내부 지식검색, 채널 연계 자동화처럼 운영팀이 자주 마주치는 순간에 맞춘 시나리오로 구성했습니다.',
-      dark: true,
-      child: _InfoCards(cards: controller.ragCards),
-    );
-  }
-}
-
-class SolutionsCombinedSection extends StatelessWidget {
-  const SolutionsCombinedSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
-
-    return CorporatePageSection(
-      label: 'Combined Solutions',
-      title: '두 제품을 함께 쓰면 운영 전 과정이 더 매끄러워집니다.',
-      description:
-          '이벤트 감지부터 승인, 실행, 보고, 그리고 문서 기반 판단까지 하나의 흐름으로 이어져 팀 전체의 운영 경험을 바꿉니다.',
-      child: _InfoCards(cards: controller.combinedCards),
-    );
-  }
-}
-
-class SolutionsDeliverySection extends StatelessWidget {
-  const SolutionsDeliverySection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = SolutionsViewModel();
-
-    return CorporatePageSection(
-      label: 'Delivery',
-      title: '이런 환경에서 빠르게 효과를 만듭니다.',
-      description:
-          'IT 운영, 헬프데스크, 온프레미스, 내부 포털처럼 도입 맥락이 분명한 환경일수록 더 빠르게 가치를 확인할 수 있습니다.',
-      child: _MetricCards(metrics: controller.deliveryMetrics),
-    );
-  }
-}
-
-class SolutionsActionSection extends StatelessWidget {
-  const SolutionsActionSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const CorporateActionBanner(
-      title: '운영 자동화와 지식검색을 한 번에 설계해보세요.',
-      description:
-          '조직의 운영 방식에 맞춰 AISOpsFlow와 Ainsoft RAG를 조합하면 더 빠른 대응과 더 나은 근거 기반 운영을 만들 수 있습니다.',
-      primaryLabel: 'Contact 보기',
-      primaryRoute: RouteManager.contactRoute,
-      secondaryLabel: 'Products 보기',
-      secondaryRoute: RouteManager.productsRoute,
-    );
-  }
-}
-
-class _InfoCards extends StatelessWidget {
-  const _InfoCards({required this.cards});
-
-  final List<CorporateInfoCardData> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
-      children: [
-        for (final card in cards)
-          CorporateInfoCard(
-            title: card.title,
-            body: card.body,
-            accentLabel: card.accentLabel,
-            dark: card.dark,
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '조직·상황별 6가지 적용 장면',
+              en: 'Six operational scenarios',
+            ),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
           ),
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '제품 적용 4가지와 현장 맞춤 AI 구축 2가지를 도입 전·후로 정리했습니다.',
+              en: 'Four product deployments and two custom AI engagements compared before and after.',
+            ),
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 44),
+          if (responsive.isBrowser || responsive.isTablet)
+            _ScenarioGrid(
+              scenarios: scenarios,
+              columns: responsive.isBrowser ? 3 : 2,
+              rowSpacing: responsive.isBrowser ? 40 : 36,
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < scenarios.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 32),
+                  EditorialScenarioCard(
+                    who: scenarios[i].who,
+                    category: scenarios[i].category,
+                    title: scenarios[i].title,
+                    before: scenarios[i].before,
+                    after: scenarios[i].after,
+                  ),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ScenarioGrid extends StatelessWidget {
+  const _ScenarioGrid({
+    required this.scenarios,
+    required this.columns,
+    required this.rowSpacing,
+  });
+
+  final List<SolutionScenarioData> scenarios;
+  final int columns;
+  final double rowSpacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <List<SolutionScenarioData>>[];
+    for (var i = 0; i < scenarios.length; i += columns) {
+      final end = (i + columns).clamp(0, scenarios.length);
+      rows.add(scenarios.sublist(i, end));
+    }
+
+    return Column(
+      children: [
+        for (var r = 0; r < rows.length; r++) ...[
+          if (r > 0) SizedBox(height: rowSpacing),
+          _ScenarioRow(items: rows[r], columns: columns),
+        ],
       ],
     );
   }
 }
 
-class _MetricCards extends StatelessWidget {
-  const _MetricCards({required this.metrics});
+class _ScenarioRow extends StatelessWidget {
+  const _ScenarioRow({required this.items, required this.columns});
 
-  final List<CorporateMetricData> metrics;
+  final List<SolutionScenarioData> items;
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final metric in metrics)
-          CorporateMetricCard(
-            value: metric.value,
-            label: metric.label,
-            dark: metric.dark,
+        for (var i = 0; i < columns; i++) ...[
+          if (i > 0) const SizedBox(width: 24),
+          Expanded(
+            child: i < items.length
+                ? EditorialScenarioCard(
+                    who: items[i].who,
+                    category: items[i].category,
+                    title: items[i].title,
+                    before: items[i].before,
+                    after: items[i].after,
+                  )
+                : const SizedBox.shrink(),
           ),
+        ],
       ],
+    );
+  }
+}
+
+class SolutionsRoleChangesSection extends StatelessWidget {
+  const SolutionsRoleChangesSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final roles = SolutionsViewModel().roleChanges;
+
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.cream,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(
+              ko: '담당자별로 달라지는 일',
+              en: 'What changes by role',
+            ),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '실무자, 지원팀, 보안 담당자 각자의 하루에서 반복과 불안이 줄어듭니다.',
+              en: 'Less manual overhead and clearer accountability for every stakeholder.',
+            ),
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 40),
+          if (responsive.isBrowser)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < roles.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 20),
+                    Expanded(child: _RoleChangeCard(role: roles[i])),
+                  ],
+                ],
+              ),
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < roles.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 20),
+                  _RoleChangeCard(role: roles[i]),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RoleChangeCard extends StatelessWidget {
+  const _RoleChangeCard({required this.role});
+
+  final RoleChangeData role;
+
+  @override
+  Widget build(BuildContext context) {
+    final isKorean = LocalizationService.isKorean;
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: EditorialColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: EditorialColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            role.role,
+            style: editorialTextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.muted,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            role.headline,
+            style: editorialTextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.ink,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            role.detail,
+            style: editorialTextStyle(
+              fontSize: 15,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SolutionsClosingCtaSection extends StatelessWidget {
+  const SolutionsClosingCtaSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    return EditorialClosingCtaSection(
+      title: LocalizationService.pick(
+        ko: '우리 팀과 가장 닮은 장면부터 시작해 보세요',
+        en: 'Start with the scenario closest to your team',
+      ),
+      subtitle: LocalizationService.pick(
+        ko: '현재 겪고 있는 반복 업무나 현장 과제를 알려주시면 적용 가능한 흐름을 함께 설계합니다.',
+        en: 'Share your recurring bottlenecks and we will map a practical before-and-after workflow together.',
+      ),
     );
   }
 }

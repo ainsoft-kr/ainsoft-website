@@ -1,46 +1,140 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '/core/routing/route_manager.dart';
-import '/modules/about/controllers/about_view_model.dart';
-import '/modules/home/models/corporate_content_models.dart';
-import '/modules/home/widgets/corporate_page_components.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
-import '/shared/design/assets.dart';
-import '/shared/design/app_font_config.dart';
 
-class AboutOverviewSection extends StatelessWidget {
-  const AboutOverviewSection({super.key});
+import '/modules/about/controllers/about_view_model.dart';
+import '/modules/about/data/about_content.dart';
+import '/modules/home/widgets/corporate_responsive.dart';
+import '/modules/locale/data/services/localization_service.dart';
+import '/shared/design/assets.dart';
+import '/shared/design/editorial_primitives.dart';
+
+class AboutHeroSection extends StatelessWidget {
+  const AboutHeroSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = AboutViewModel();
-
-    return CorporatePageSection(
-      label: 'About',
-      title: 'AINSOFT는 운영 자동화와 지식검색을 제품으로 만듭니다.',
-      description:
-          '복잡한 운영을 더 빠른 판단과 더 안전한 실행으로 바꾸기 위해 AISOpsFlow와 Ainsoft RAG를 설계했습니다. 제품의 구조만큼 실제 도입 가능성도 중요하게 생각합니다.',
-      child: _InfoCards(cards: controller.overviewCards),
+    Localizations.maybeLocaleOf(context);
+    return EditorialPageHero(
+      eyebrow: LocalizationService.pick(ko: '회사 소개', en: 'About'),
+      title: LocalizationService.pick(
+        ko: '현장에서 바로 쓰는 운영 자동화와\nAI 시스템을 만듭니다',
+        en: 'Practical ops automation and AI systems built for real teams',
+      ),
+      lead: LocalizationService.pick(
+        ko: 'AINSOFT는 복잡한 운영 환경에서도 팀이 더 빠르게 판단하고 안전하게 실행할 수 있도록 자체 제품과 현장 맞춤 AI 구축 서비스를 제공합니다.',
+        en: 'AINSOFT builds embedded products and custom AI systems that help operations and engineering teams decide faster and execute safely.',
+      ),
+      showContactCta: false,
     );
   }
 }
 
-class AboutStrengthSection extends StatelessWidget {
-  const AboutStrengthSection({super.key});
+class AboutWaysOfWorkingSection extends StatelessWidget {
+  const AboutWaysOfWorkingSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = AboutViewModel();
+    Localizations.maybeLocaleOf(context);
+    final responsive = CorporateResponsive.of(context);
+    final isKorean = LocalizationService.isKorean;
+    final items = AboutViewModel().waysOfWorking;
 
-    return CorporatePageSection(
-      label: 'Core Strength',
-      title: '현장에서 바로 쓸 수 있는 구조로 설계합니다.',
-      description:
-          '보안 경계를 고려한 실행 구조, 애플리케이션 안으로 들어가는 검색 구조, 그리고 빠른 도입을 위한 현실적인 제안 방식이 AINSOFT의 강점입니다.',
-      dark: true,
-      actionLabel: '문의하기',
-      actionRoute: RouteManager.contactRoute,
-      child: _InfoCards(cards: controller.strengthCards),
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(ko: '일하는 방식', en: 'How we work'),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            LocalizationService.pick(
+              ko: '제품 설명보다 실제 현장에 안착하는 구조를 더 중요하게 봅니다.',
+              en: 'We prioritize deployable systems that stick in daily operations over slideware.',
+            ),
+            style: editorialTextStyle(
+              fontSize: 17,
+              color: EditorialColors.muted,
+              height: isKorean ? 1.6 : 1.55,
+            ),
+          ),
+          const SizedBox(height: 40),
+          if (responsive.isBrowser)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 24),
+                  Expanded(child: _WayOfWorkingColumn(item: items[i])),
+                ],
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 28),
+                  _WayOfWorkingColumn(item: items[i]),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WayOfWorkingColumn extends StatelessWidget {
+  const _WayOfWorkingColumn({required this.item});
+
+  final WayOfWorkingData item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(top: 18),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: EditorialColors.ink, width: 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            item.number,
+            style: editorialProductNameStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.muted,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.title,
+            style: editorialTextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: EditorialColors.ink,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            item.description,
+            style: editorialTextStyle(
+              fontSize: 15,
+              color: EditorialColors.muted,
+              height: 1.6,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -50,340 +144,175 @@ class AboutFounderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AboutViewModel();
-
-    return CorporatePageSection(
-      label: 'Founder',
-      title: '대표 박영규는 제품 구조와 도입 현실을 함께 설계합니다.',
-      description:
-          'Google, 공공기관, 엔터프라이즈, 스타트업을 거치며 쌓은 경험을 바탕으로 AINSOFT의 제품 방향과 구현을 직접 이끌고 있습니다.',
-      child: _FounderSectionContent(controller: controller),
-    );
-  }
-}
-
-class AboutSnapshotSection extends StatelessWidget {
-  const AboutSnapshotSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = AboutViewModel();
-
-    return CorporatePageSection(
-      label: 'Snapshot',
-      title: '핵심 방향은 단순하고 분명합니다.',
-      description:
-          '두 개의 제품, 하나의 운영 전략. 자동화와 지식검색을 함께 설계해 더 나은 운영 경험을 만드는 것이 AINSOFT가 지향하는 방향입니다.',
-      child: _MetricCards(metrics: controller.snapshotMetrics),
-    );
-  }
-}
-
-class AboutActionSection extends StatelessWidget {
-  const AboutActionSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const CorporateActionBanner(
-      title: 'AINSOFT의 제품과 접근 방식을 더 자세히 확인해보세요.',
-      description:
-          'Products에서는 제품 구조를, Solutions에서는 실제 적용 장면을 확인할 수 있습니다. 도입 상담도 바로 이어서 진행할 수 있습니다.',
-      primaryLabel: 'Products 보기',
-      primaryRoute: RouteManager.productsRoute,
-      secondaryLabel: '문의하기',
-      secondaryRoute: RouteManager.contactRoute,
-    );
-  }
-}
-
-class _InfoCards extends StatelessWidget {
-  const _InfoCards({required this.cards});
-
-  final List<CorporateInfoCardData> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
-      children: [
-        for (final card in cards)
-          CorporateInfoCard(
-            title: card.title,
-            body: card.body,
-            accentLabel: card.accentLabel,
-            dark: card.dark,
-          ),
-      ],
-    );
-  }
-}
-
-class _MetricCards extends StatelessWidget {
-  const _MetricCards({required this.metrics});
-
-  final List<CorporateMetricData> metrics;
-
-  @override
-  Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
-      children: [
-        for (final metric in metrics)
-          CorporateMetricCard(
-            value: metric.value,
-            label: metric.label,
-            dark: metric.dark,
-          ),
-      ],
-    );
-  }
-}
-
-class _FounderSectionContent extends StatelessWidget {
-  const _FounderSectionContent({required this.controller});
-
-  final AboutViewModel controller;
-
-  @override
-  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     final responsive = CorporateResponsive.of(context);
+    final profile = AboutViewModel().founderProfile;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final useColumn = constraints.maxWidth < 880;
-            final portrait = const _FounderPortraitCard();
-            final details = _FounderBio(controller: controller);
+    final portrait = ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: AspectRatio(
+        aspectRatio: 4 / 5,
+        child: Image.asset(
+          AssetsManager.founderPortraitPath,
+          fit: BoxFit.cover,
+          semanticLabel: profile.name,
+        ),
+      ),
+    );
 
-            if (useColumn) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  portrait,
-                  SizedBox(height: responsive.isMobile ? 20 : 24),
-                  details,
-                ],
-              );
-            }
+    final details = _FounderDetails(profile: profile);
 
-            return Row(
+    return EditorialSectionBand(
+      backgroundColor: EditorialColors.cream,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            LocalizationService.pick(ko: '대표 소개', en: 'Founder'),
+            style: editorialTextStyle(
+              fontSize: editorialSectionTitleSize(responsive),
+              fontWeight: FontWeight.w800,
+              color: EditorialColors.ink,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 36),
+          if (responsive.isBrowser)
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Expanded(flex: 4, child: _FounderPortraitCard()),
-                SizedBox(width: responsive.gap),
-                Expanded(flex: 6, child: details),
+                SizedBox(width: 280, child: portrait),
+                const SizedBox(width: 48),
+                Expanded(child: details),
               ],
-            );
-          },
-        ),
-        SizedBox(height: responsive.isMobile ? 20 : 28),
-        _InfoCards(cards: controller.founderHighlightCards),
-      ],
-    );
-  }
-}
-
-class _FounderPortraitCard extends StatelessWidget {
-  const _FounderPortraitCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
-
-    return Container(
-      constraints: const BoxConstraints(maxWidth: 420),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(responsive.isMobile ? 24 : 32),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0F2A2B).withValues(alpha: 0.10),
-            blurRadius: 24,
-            offset: const Offset(0, 16),
-          ),
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 260),
+                  child: portrait,
+                ),
+                const SizedBox(height: 28),
+                details,
+              ],
+            ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(responsive.isMobile ? 24 : 32),
-        child: AspectRatio(
-          aspectRatio: 0.9,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(AssetsManager.founderPortraitPath, fit: BoxFit.cover),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      const Color(0xFF0F2A2B).withValues(alpha: 0.05),
-                      const Color(0xFF0F2A2B).withValues(alpha: 0.38),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: responsive.isMobile ? 18 : 24,
-                right: responsive.isMobile ? 18 : 24,
-                bottom: responsive.isMobile ? 18 : 24,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: responsive.isMobile ? 14 : 16,
-                    vertical: responsive.isMobile ? 12 : 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.82),
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Founder Portrait',
-                        style: GoogleFonts.spaceGrotesk(
-                          fontSize: responsive.isMobile ? 11 : 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                          color: const Color(0xFFC86E42),
-                        ).copyWith(fontFamilyFallback: appFontFallback),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'AINSOFT의 제품 방향과 구현을 함께 이끄는 대표',
-                        style: GoogleFonts.dmSans(
-                          fontSize: responsive.isMobile ? 13 : 14,
-                          height: 1.5,
-                          color: const Color(0xFF375455),
-                        ).copyWith(fontFamilyFallback: appFontFallback),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
 
-class _FounderBio extends StatelessWidget {
-  const _FounderBio({required this.controller});
+class _FounderDetails extends StatelessWidget {
+  const _FounderDetails({required this.profile});
 
-  final AboutViewModel controller;
+  final FounderProfileData profile;
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
-
+    final isKorean = LocalizationService.isKorean;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          controller.founderName,
-          style: GoogleFonts.spaceGrotesk(
-            fontSize: responsive.isMobile ? 32 : 40,
+          profile.name,
+          style: editorialTextStyle(
+            fontSize: 28,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF0F2A2B),
-            height: 1.05,
-          ).copyWith(fontFamilyFallback: appFontFallback),
+            color: EditorialColors.ink,
+            height: 1.25,
+          ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 4),
         Text(
-          controller.founderRole,
-          style: GoogleFonts.dmSans(
-            fontSize: responsive.isMobile ? 18 : 20,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFFC86E42),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          '${profile.role} · ${profile.location}',
+          style: editorialTextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: EditorialColors.muted,
+            height: 1.5,
+          ),
         ),
-        const SizedBox(height: 16),
-        _FounderMetaLine(text: controller.founderLocation),
-        const SizedBox(height: 8),
-        _FounderMetaLine(text: controller.founderEducation),
-        SizedBox(height: responsive.isMobile ? 18 : 20),
-        for (final paragraph in controller.founderIntroParagraphs) ...[
+        const SizedBox(height: 20),
+        for (var i = 0; i < profile.bioParagraphs.length; i++) ...[
+          if (i > 0) const SizedBox(height: 12),
           Text(
-            paragraph,
-            style: GoogleFonts.dmSans(
-              fontSize: responsive.bodyFontSize,
-              height: 1.75,
-              color: const Color(0xFF4C6767),
-            ).copyWith(fontFamilyFallback: appFontFallback),
+            profile.bioParagraphs[i],
+            style: editorialTextStyle(
+              fontSize: 16,
+              color: EditorialColors.ink2,
+              height: isKorean ? 1.65 : 1.6,
+            ),
           ),
-          const SizedBox(height: 14),
         ],
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            for (final tag in controller.founderFocusTags)
-              _FounderTag(label: tag),
-          ],
+        const SizedBox(height: 28),
+        const Divider(height: 1, color: EditorialColors.line),
+        const SizedBox(height: 24),
+        for (var i = 0; i < profile.experiences.length; i++) ...[
+          if (i > 0) const SizedBox(height: 18),
+          _ExperienceRow(
+            label: profile.experiences[i].label,
+            detail: profile.experiences[i].detail,
+          ),
+        ],
+        const SizedBox(height: 18),
+        _ExperienceRow(
+          label: profile.educationLabel,
+          detail: profile.education,
         ),
       ],
     );
   }
 }
 
-class _FounderMetaLine extends StatelessWidget {
-  const _FounderMetaLine({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          margin: const EdgeInsets.only(top: 6),
-          decoration: const BoxDecoration(
-            color: Color(0xFFC86E42),
-            shape: BoxShape.circle,
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            text,
-            style: GoogleFonts.dmSans(
-              fontSize: 14,
-              height: 1.6,
-              color: Color(0xFF375455),
-              fontWeight: FontWeight.w600,
-            ).copyWith(fontFamilyFallback: appFontFallback),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _FounderTag extends StatelessWidget {
-  const _FounderTag({required this.label});
+class _ExperienceRow extends StatelessWidget {
+  const _ExperienceRow({required this.label, required this.detail});
 
   final String label;
+  final String detail;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1E6D7),
-        borderRadius: BorderRadius.circular(999),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: editorialTextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: EditorialColors.muted,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          detail,
+          style: editorialTextStyle(
+            fontSize: 15,
+            color: EditorialColors.ink,
+            height: 1.55,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class AboutClosingCtaSection extends StatelessWidget {
+  const AboutClosingCtaSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    return EditorialClosingCtaSection(
+      title: LocalizationService.pick(
+        ko: '도입 검토나 기술 상담이 필요하시면 편하게 연락해 주세요',
+        en: 'Reach out to discuss your operations or AI roadmap',
       ),
-      child: Text(
-        label,
-        style: GoogleFonts.dmSans(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          color: Color(0xFF0F2A2B),
-        ).copyWith(fontFamilyFallback: appFontFallback),
+      subtitle: LocalizationService.pick(
+        ko: '현재 환경과 해결하고 싶은 과제를 공유해 주시면 직접 검토 후 1영업일 이내에 회신드립니다.',
+        en: 'Share your current setup and goals — we review every inquiry directly and reply within one business day.',
       ),
     );
   }

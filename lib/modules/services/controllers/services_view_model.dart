@@ -1,26 +1,13 @@
-import '/modules/home/models/corporate_content_models.dart';
 import '/modules/services/data/services_content.dart';
 
 class ServicesViewModel {
-  List<CorporateInfoCardData> get overviewCards =>
-      ServicesContent.overviewCards;
+  List<ServiceDeliverableData> get coreDeliverables =>
+      ServicesContent.coreDeliverables;
 
-  List<CorporateInfoCardData> get internvlCards =>
-      ServicesContent.internvlCards;
+  List<ExtendedServiceAreaData> get extendedAreas =>
+      ServicesContent.extendedAreas;
 
-  List<CorporateInfoCardData> get llmServiceCards =>
-      ServicesContent.llmServiceCards;
+  List<ServiceTechStackData> get techStacks => ServicesContent.techStacks;
 
-  List<CorporateInfoCardData> get readyServiceCards =>
-      ServicesContent.readyServiceCards;
-
-  List<CorporateInfoCardData> get extendedServiceCards =>
-      ServicesContent.extendedServiceCards;
-
-  List<CorporateInfoCardData> get llmStackCards => ServicesContent.llmStackCards;
-
-  List<CorporateMetricData> get internvlMetrics =>
-      ServicesContent.internvlMetrics;
-
-  List<CorporateMetricData> get llmMetrics => ServicesContent.llmMetrics;
+  List<ServiceRepoLinkData> get repositories => ServicesContent.repositories;
 }
