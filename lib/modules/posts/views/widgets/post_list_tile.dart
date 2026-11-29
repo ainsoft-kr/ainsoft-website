@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/posts/data/models/post_model.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class PostListTile extends StatefulWidget {
   const PostListTile({super.key, required this.post});
@@ -26,13 +26,13 @@ class _PostListTileState extends State<PostListTile> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: Material(
-        color: EditorialColors.cream,
+        color: SiteColors.cream,
         elevation: 0,
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: _hovered ? EditorialColors.ink : EditorialColors.line,
+            color: _hovered ? SiteColors.ink : SiteColors.line,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -45,27 +45,27 @@ class _PostListTileState extends State<PostListTile> {
               children: [
                 Row(
                   children: [
-                    EditorialLanguageBadge(label: post.languageBadge),
+                    LanguageBadge(label: post.languageBadge),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         post.category,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: editorialTextStyle(
+                        style: siteTextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: EditorialColors.muted,
+                          color: SiteColors.muted,
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       post.date,
-                      style: editorialProductNameStyle(
+                      style: siteBrandTextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: EditorialColors.muted,
+                        color: SiteColors.muted,
                       ),
                     ),
                   ],
@@ -75,10 +75,10 @@ class _PostListTileState extends State<PostListTile> {
                   post.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.ink,
+                    color: SiteColors.ink,
                     height: 1.35,
                   ),
                 ),
@@ -88,15 +88,15 @@ class _PostListTileState extends State<PostListTile> {
                     post.excerpt,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 14,
-                      color: EditorialColors.muted,
+                      color: SiteColors.muted,
                       height: 1.55,
                     ),
                   ),
                 ],
                 const Spacer(),
-                const Divider(height: 24, color: EditorialColors.line),
+                const Divider(height: 24, color: SiteColors.line),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -105,12 +105,12 @@ class _PostListTileState extends State<PostListTile> {
                         ko: '읽어보기 →',
                         en: 'Read post →',
                       ),
-                      style: editorialTextStyle(
+                      style: siteTextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: _hovered
-                            ? EditorialColors.ink2
-                            : EditorialColors.ink,
+                            ? SiteColors.ink2
+                            : SiteColors.ink,
                       ),
                     ),
                   ],

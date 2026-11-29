@@ -4,7 +4,7 @@ import '/modules/locale/data/services/localization_service.dart';
 import '/modules/posts/data/models/post_model.dart';
 import '/modules/posts/data/services/post_service.dart';
 import '/modules/posts/views/widgets/posts_list_view.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class PostsPage extends StatefulWidget {
   const PostsPage({super.key, this.service});
@@ -47,7 +47,7 @@ class _PostsPageState extends State<PostsPage> {
 
     return Column(
       children: [
-        EditorialPageHero(
+        PageHero(
           eyebrow: LocalizationService.pick(ko: '기술 블로그', en: 'Blog'),
           title: LocalizationService.pick(
             ko: '작업의 맥락을 기록합니다',
@@ -59,8 +59,8 @@ class _PostsPageState extends State<PostsPage> {
           ),
           showContactCta: false,
         ),
-        EditorialSectionBand(
-          backgroundColor: EditorialColors.surface,
+        PageSection(
+          backgroundColor: SiteColors.surface,
           child: FutureBuilder<List<PostModel>>(
             future: _postsFuture,
             builder: (context, snapshot) {
@@ -69,7 +69,7 @@ class _PostsPageState extends State<PostsPage> {
                   padding: EdgeInsets.symmetric(vertical: 64),
                   child: Center(
                     child: CircularProgressIndicator(
-                      color: EditorialColors.ink,
+                      color: SiteColors.ink,
                     ),
                   ),
                 );
@@ -141,10 +141,10 @@ class _PostsStatusMessage extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: editorialTextStyle(
+                style: siteTextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: EditorialColors.ink,
+                  color: SiteColors.ink,
                   height: 1.35,
                 ),
               ),
@@ -152,9 +152,9 @@ class _PostsStatusMessage extends StatelessWidget {
               Text(
                 body,
                 textAlign: TextAlign.center,
-                style: editorialTextStyle(
+                style: siteTextStyle(
                   fontSize: 16,
-                  color: EditorialColors.muted,
+                  color: SiteColors.muted,
                   height: 1.6,
                 ),
               ),
@@ -163,8 +163,8 @@ class _PostsStatusMessage extends StatelessWidget {
                 OutlinedButton(
                   onPressed: onAction,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: EditorialColors.ink,
-                    side: const BorderSide(color: EditorialColors.ink),
+                    foregroundColor: SiteColors.ink,
+                    side: const BorderSide(color: SiteColors.ink),
                     elevation: 0,
                     shadowColor: Colors.transparent,
                     padding: const EdgeInsets.symmetric(
@@ -174,10 +174,10 @@ class _PostsStatusMessage extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    textStyle: editorialTextStyle(
+                    textStyle: siteTextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: EditorialColors.ink,
+                      color: SiteColors.ink,
                     ),
                   ),
                   child: Text(actionLabel!),

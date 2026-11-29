@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/services/controllers/services_view_model.dart';
 import '/modules/services/data/services_content.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class ServicesHeroSection extends StatelessWidget {
   const ServicesHeroSection({super.key, required this.onJumpToTechSpecs});
@@ -14,7 +14,7 @@ class ServicesHeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialPageHero(
+    return PageHero(
       eyebrow: LocalizationService.pick(ko: '맞춤 AI 구축', en: 'AI Services'),
       title: LocalizationService.pick(
         ko: '우리 현장의 문서와 영상을 읽는\n맞춤 AI를 구축합니다',
@@ -39,12 +39,12 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final deliverables = ServicesViewModel().coreDeliverables;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -53,10 +53,10 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
               ko: '바로 구축할 수 있는 3가지 핵심 영역',
               en: 'Three core delivery areas',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -66,9 +66,9 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
               ko: '현장 데이터와 업무 흐름이 분명한 과제부터 빠르게 검증하고 운영에 연결합니다.',
               en: 'Focused engagements where document, vision, or private LLM capabilities deliver immediate operational value.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -114,42 +114,42 @@ class _DeliverableCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: EditorialColors.cream,
+        color: SiteColors.cream,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: EditorialColors.line),
+        border: Border.all(color: SiteColors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             deliverable.number,
-            style: editorialProductNameStyle(
+            style: siteBrandTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             deliverable.title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.3,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             deliverable.summary,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
-              color: EditorialColors.ink2,
+              color: SiteColors.ink2,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
           const SizedBox(height: 20),
-          const Divider(height: 1, color: EditorialColors.line),
+          const Divider(height: 1, color: SiteColors.line),
           const SizedBox(height: 16),
           for (var i = 0; i < deliverable.useCases.length; i++) ...[
             if (i > 0) const SizedBox(height: 8),
@@ -158,10 +158,10 @@ class _DeliverableCard extends StatelessWidget {
               children: [
                 Text(
                   '—',
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.muted,
+                    color: SiteColors.muted,
                     height: 1.55,
                   ),
                 ),
@@ -169,9 +169,9 @@ class _DeliverableCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     deliverable.useCases[i],
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 14,
-                      color: EditorialColors.ink,
+                      color: SiteColors.ink,
                       height: 1.55,
                     ),
                   ),
@@ -191,12 +191,12 @@ class ServicesExtendedSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final areas = ServicesViewModel().extendedAreas;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -205,10 +205,10 @@ class ServicesExtendedSection extends StatelessWidget {
               ko: '확장 상담 가능 영역',
               en: 'Extended consultation areas',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -220,9 +220,9 @@ class ServicesExtendedSection extends StatelessWidget {
                 ko: '센서·제어·3D·음성 등 외부 시스템과 함께 설계해야 하는 과제도 현장 구조에 맞춰 공동 검토합니다.',
                 en: 'For workloads requiring external sensors, control systems, 3D pipelines, or audio models, we scope realistic hybrid architectures together.',
               ),
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 17,
-                color: EditorialColors.muted,
+                color: SiteColors.muted,
                 height: isKorean ? 1.6 : 1.55,
               ),
             ),
@@ -244,15 +244,15 @@ class _ExtendedAreaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 18),
       decoration: BoxDecoration(
         border: Border(
           top: isFirst
-              ? const BorderSide(color: EditorialColors.ink, width: 2)
-              : const BorderSide(color: EditorialColors.line),
-          bottom: const BorderSide(color: EditorialColors.line),
+              ? const BorderSide(color: SiteColors.ink, width: 2)
+              : const BorderSide(color: SiteColors.line),
+          bottom: const BorderSide(color: SiteColors.line),
         ),
       ),
       child: responsive.isBrowser
@@ -263,10 +263,10 @@ class _ExtendedAreaRow extends StatelessWidget {
                   flex: 4,
                   child: Text(
                     area.title,
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: EditorialColors.ink,
+                      color: SiteColors.ink,
                       height: 1.4,
                     ),
                   ),
@@ -276,9 +276,9 @@ class _ExtendedAreaRow extends StatelessWidget {
                   flex: 7,
                   child: Text(
                     area.note,
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 15,
-                      color: EditorialColors.muted,
+                      color: SiteColors.muted,
                       height: 1.6,
                     ),
                   ),
@@ -290,19 +290,19 @@ class _ExtendedAreaRow extends StatelessWidget {
               children: [
                 Text(
                   area.title,
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.ink,
+                    color: SiteColors.ink,
                     height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   area.note,
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 15,
-                    color: EditorialColors.muted,
+                    color: SiteColors.muted,
                     height: 1.6,
                   ),
                 ),
@@ -318,14 +318,14 @@ class ServicesDeveloperSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final viewModel = ServicesViewModel();
     final stacks = viewModel.techStacks;
     final repos = viewModel.repositories;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.ink,
+    return PageSection(
+      backgroundColor: SiteColors.ink,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -334,10 +334,10 @@ class ServicesDeveloperSection extends StatelessWidget {
               ko: '개발자를 위한 기술 정보',
               en: 'For Developers',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 12),
@@ -346,10 +346,10 @@ class ServicesDeveloperSection extends StatelessWidget {
               ko: '멀티모달·온프레미스 LLM 기술 스택',
               en: 'Multimodal & On-Prem LLM Stack',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
               height: 1.25,
             ),
           ),
@@ -361,9 +361,9 @@ class ServicesDeveloperSection extends StatelessWidget {
                 ko: 'InternVL 기반 멀티모달 이해와 Ollama·vLLM·BitNet·llama.cpp 기반 추론 스택을 고객 인프라에 맞춰 조합합니다.',
                 en: 'We combine InternVL multimodal pipelines with Ollama, vLLM, BitNet, and llama.cpp runtimes tailored to your hardware.',
               ),
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 17,
-                color: EditorialColors.onInkMuted,
+                color: SiteColors.onInkMuted,
                 height: isKorean ? 1.6 : 1.55,
               ),
             ),
@@ -395,10 +395,10 @@ class ServicesDeveloperSection extends StatelessWidget {
               ko: '주요 오픈소스 런타임 저장소',
               en: 'Open Source Runtime Repositories',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
             ),
           ),
           const SizedBox(height: 16),
@@ -407,7 +407,7 @@ class ServicesDeveloperSection extends StatelessWidget {
             runSpacing: 12,
             children: [
               for (final repo in repos)
-                EditorialRepoLinkButton(
+                RepoLinkButton(
                   label: repo.label,
                   subtitle: repo.subtitle,
                   url: repo.url,
@@ -432,26 +432,26 @@ class _StackBlock extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: EditorialColors.lineOnInk),
+        border: Border.all(color: SiteColors.lineOnInk),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             stack.title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             stack.summary,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
               height: 1.5,
             ),
           ),
@@ -463,10 +463,10 @@ class _StackBlock extends StatelessWidget {
               children: [
                 Text(
                   '·',
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.onInkMuted,
+                    color: SiteColors.onInkMuted,
                     height: 1.55,
                   ),
                 ),
@@ -474,9 +474,9 @@ class _StackBlock extends StatelessWidget {
                 Expanded(
                   child: Text(
                     stack.points[i],
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 14,
-                      color: EditorialColors.onInkMuted,
+                      color: SiteColors.onInkMuted,
                       height: 1.55,
                     ),
                   ),
@@ -496,7 +496,7 @@ class ServicesClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialClosingCtaSection(
+    return ClosingCtaSection(
       title: LocalizationService.pick(
         ko: '현장 데이터로 작은 PoC부터 검증해 보세요',
         en: 'Validate with a focused PoC on your real data',

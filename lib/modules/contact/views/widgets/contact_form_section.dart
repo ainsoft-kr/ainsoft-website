@@ -5,7 +5,7 @@ import '/modules/contact/controllers/contact_view_model.dart';
 import '/modules/contact/data/contact_content.dart';
 import '/modules/contact/data/models/contact_inquiry.dart';
 import '/modules/contact/data/services/contact_service.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
 
@@ -138,7 +138,7 @@ class _ContactFormSectionState extends State<ContactFormSection> {
   }
 
   Widget _buildSuccess(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final email = _email.text.trim();
 
     return Container(
@@ -204,7 +204,7 @@ class _ContactFormSectionState extends State<ContactFormSection> {
   }
 
   Widget _buildForm(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final gap = responsive.isMobile ? 14.0 : 16.0;
 

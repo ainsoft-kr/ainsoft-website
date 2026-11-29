@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/products/controllers/products_view_model.dart';
 import '/modules/products/data/products_content.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class ProductsHeroSection extends StatelessWidget {
   const ProductsHeroSection({super.key, required this.onJumpToTechSpecs});
@@ -14,7 +14,7 @@ class ProductsHeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialPageHero(
+    return PageHero(
       eyebrow: LocalizationService.pick(ko: '자체 제품', en: 'Products'),
       title: LocalizationService.pick(
         ko: '운영 자동화와 지식검색을\n바로 도입하는 제품',
@@ -39,13 +39,13 @@ class ProductsLineupSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final viewModel = ProductsViewModel();
     final products = viewModel.products;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -54,10 +54,10 @@ class ProductsLineupSection extends StatelessWidget {
               ko: '두 가지 핵심 제품',
               en: 'Two core products',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -67,9 +67,9 @@ class ProductsLineupSection extends StatelessWidget {
               ko: '실행을 맡는 제품과 검색을 맡는 제품이 역할을 분명하게 나눕니다.',
               en: 'Clear separation between workflow execution and embedded knowledge retrieval.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -111,41 +111,41 @@ class _ProductCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: EditorialColors.cream,
+        color: SiteColors.cream,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: EditorialColors.line),
+        border: Border.all(color: SiteColors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             product.role,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             product.name,
-            style: editorialProductNameStyle(
+            style: siteBrandTextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             product.summary,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 16,
-              color: EditorialColors.ink2,
+              color: SiteColors.ink2,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
           const SizedBox(height: 24),
-          const Divider(height: 1, color: EditorialColors.line),
+          const Divider(height: 1, color: SiteColors.line),
           const SizedBox(height: 20),
           for (var i = 0; i < product.highlights.length; i++) ...[
             if (i > 0) const SizedBox(height: 12),
@@ -154,10 +154,10 @@ class _ProductCard extends StatelessWidget {
               children: [
                 Text(
                   '—',
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.muted,
+                    color: SiteColors.muted,
                     height: 1.55,
                   ),
                 ),
@@ -165,9 +165,9 @@ class _ProductCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     product.highlights[i],
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 15,
-                      color: EditorialColors.ink,
+                      color: SiteColors.ink,
                       height: 1.55,
                     ),
                   ),
@@ -187,12 +187,12 @@ class ProductsAdoptionSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final modes = ProductsViewModel().adoptionModes;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -201,10 +201,10 @@ class ProductsAdoptionSection extends StatelessWidget {
               ko: '팀 상황에 맞는 3가지 도입 방식',
               en: 'Three ways to adopt',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -214,9 +214,9 @@ class ProductsAdoptionSection extends StatelessWidget {
               ko: '전체를 한 번에 바꿀 필요 없이 가장 급한 지점부터 시작합니다.',
               en: 'Start with the workflow or search problem that matters most today.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -257,35 +257,35 @@ class _AdoptionModeColumn extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 18),
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: EditorialColors.ink, width: 2)),
+        border: Border(top: BorderSide(color: SiteColors.ink, width: 2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             mode.number,
-            style: editorialProductNameStyle(
+            style: siteBrandTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             mode.title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.3,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             mode.description,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: 1.6,
             ),
           ),
@@ -301,14 +301,14 @@ class ProductsDeveloperSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final viewModel = ProductsViewModel();
     final specs = viewModel.techSpecs;
     final repos = viewModel.repositories;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.ink,
+    return PageSection(
+      backgroundColor: SiteColors.ink,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -317,10 +317,10 @@ class ProductsDeveloperSection extends StatelessWidget {
               ko: '개발자를 위한 기술 정보',
               en: 'For Developers',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 12),
@@ -329,10 +329,10 @@ class ProductsDeveloperSection extends StatelessWidget {
               ko: '아키텍처와 오픈소스 저장소',
               en: 'Architecture & Open Source Repositories',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
               height: 1.25,
             ),
           ),
@@ -344,9 +344,9 @@ class ProductsDeveloperSection extends StatelessWidget {
                 ko: '배포 경계, 확장 계약, 그리고 바로 연동해 볼 수 있는 공개 GitHub 저장소를 정리했습니다.',
                 en: 'Deployment boundaries, integration contracts, and public GitHub repositories ready for evaluation.',
               ),
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 17,
-                color: EditorialColors.onInkMuted,
+                color: SiteColors.onInkMuted,
                 height: isKorean ? 1.6 : 1.55,
               ),
             ),
@@ -378,10 +378,10 @@ class ProductsDeveloperSection extends StatelessWidget {
               ko: 'GitHub 저장소',
               en: 'GitHub Repositories',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
             ),
           ),
           const SizedBox(height: 16),
@@ -390,7 +390,7 @@ class ProductsDeveloperSection extends StatelessWidget {
             runSpacing: 12,
             children: [
               for (final repo in repos)
-                EditorialRepoLinkButton(
+                RepoLinkButton(
                   label: repo.label,
                   subtitle: repo.subtitle,
                   url: repo.url,
@@ -415,26 +415,26 @@ class _TechSpecBlock extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: EditorialColors.lineOnInk),
+        border: Border.all(color: SiteColors.lineOnInk),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             spec.productName,
-            style: editorialProductNameStyle(
+            style: siteBrandTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             spec.architectureSummary,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
               height: 1.5,
             ),
           ),
@@ -446,10 +446,10 @@ class _TechSpecBlock extends StatelessWidget {
               children: [
                 Text(
                   '·',
-                  style: editorialTextStyle(
+                  style: siteTextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.onInkMuted,
+                    color: SiteColors.onInkMuted,
                     height: 1.55,
                   ),
                 ),
@@ -457,9 +457,9 @@ class _TechSpecBlock extends StatelessWidget {
                 Expanded(
                   child: Text(
                     spec.details[i],
-                    style: editorialTextStyle(
+                    style: siteTextStyle(
                       fontSize: 14,
-                      color: EditorialColors.onInkMuted,
+                      color: SiteColors.onInkMuted,
                       height: 1.55,
                     ),
                   ),
@@ -479,7 +479,7 @@ class ProductsClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialClosingCtaSection(
+    return ClosingCtaSection(
       title: LocalizationService.pick(
         ko: '우리 환경에 맞는 제품 구성을 함께 검토해 보세요',
         en: 'Review the right product setup for your environment',

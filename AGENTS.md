@@ -14,7 +14,7 @@ AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive
 ## Where things are
 
 - App shell, header, `KO | EN` toggle, and footer: `lib/shared/modules/app_shell/`
-- Shared editorial UI tokens and flat section primitives: `lib/shared/design/editorial_primitives.dart`
+- Shared site UI tokens and components: `lib/shared/design/site_components.dart`
 - KO/EN localization state and `LocalizationService.pick(ko:, en:)`: `lib/modules/locale/`
 - Zero-dependency web external link opener (`openExternalUrl`): `lib/core/infrastructure/links/external_link_opener.dart`
 - Contact form server endpoint (`APIConfiguration.mailSenderUrl`) and inquiry payload contract: `lib/core/config/api_config.dart`, `lib/modules/contact/`
@@ -31,7 +31,7 @@ AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive
 ## Conventions that differ from defaults
 
 - Route navigation uses `RouteManager.offAll(route)` (`flutter_modular` 7) so browser URLs and `SiteShellPage` stay synchronized.
-- Reserve accent `#C86E42` (`EditorialColors.accent`) exclusively for primary Contact CTA buttons; never use box shadows, pill chips, or non-numeric metric cards.
+- Reserve accent `#C86E42` (`SiteColors.accent`) exclusively for primary Contact CTA buttons; never use box shadows, pill chips, or non-numeric metric cards.
 - `ContactInquiry.type` must always POST canonical Korean/server values (`도입 상담`, `PoC / Demo`, `Partnership`, `기타`) regardless of active UI language, and keep the hidden `website` honeypot field empty.
 - Open external URLs (e.g., GitHub repos) through `openExternalUrl(url)` instead of adding `url_launcher` or rendering raw `https://` URLs in body text.
 

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '/modules/about/controllers/about_view_model.dart';
 import '/modules/about/data/about_content.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/assets.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class AboutHeroSection extends StatelessWidget {
   const AboutHeroSection({super.key});
@@ -13,7 +13,7 @@ class AboutHeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialPageHero(
+    return PageHero(
       eyebrow: LocalizationService.pick(ko: '회사 소개', en: 'About'),
       title: LocalizationService.pick(
         ko: '현장에서 바로 쓰는 운영 자동화와\nAI 시스템을 만듭니다',
@@ -34,21 +34,21 @@ class AboutWaysOfWorkingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final items = AboutViewModel().waysOfWorking;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             LocalizationService.pick(ko: '일하는 방식', en: 'How we work'),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -58,9 +58,9 @@ class AboutWaysOfWorkingSection extends StatelessWidget {
               ko: '제품 설명보다 실제 현장에 안착하는 구조를 더 중요하게 봅니다.',
               en: 'We prioritize deployable systems that stick in daily operations over slideware.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -101,35 +101,35 @@ class _WayOfWorkingColumn extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 18),
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: EditorialColors.ink, width: 2)),
+        border: Border(top: BorderSide(color: SiteColors.ink, width: 2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             item.number,
-            style: editorialProductNameStyle(
+            style: siteBrandTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             item.title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.3,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             item.description,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: 1.6,
             ),
           ),
@@ -145,7 +145,7 @@ class AboutFounderSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final profile = AboutViewModel().founderProfile;
 
     final portrait = ClipRRect(
@@ -162,17 +162,17 @@ class AboutFounderSection extends StatelessWidget {
 
     final details = _FounderDetails(profile: profile);
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             LocalizationService.pick(ko: '대표 소개', en: 'Founder'),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -217,20 +217,20 @@ class _FounderDetails extends StatelessWidget {
       children: [
         Text(
           profile.name,
-          style: editorialTextStyle(
+          style: siteTextStyle(
             fontSize: 28,
             fontWeight: FontWeight.w800,
-            color: EditorialColors.ink,
+            color: SiteColors.ink,
             height: 1.25,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           '${profile.role} · ${profile.location}',
-          style: editorialTextStyle(
+          style: siteTextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
-            color: EditorialColors.muted,
+            color: SiteColors.muted,
             height: 1.5,
           ),
         ),
@@ -239,15 +239,15 @@ class _FounderDetails extends StatelessWidget {
           if (i > 0) const SizedBox(height: 12),
           Text(
             profile.bioParagraphs[i],
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 16,
-              color: EditorialColors.ink2,
+              color: SiteColors.ink2,
               height: isKorean ? 1.65 : 1.6,
             ),
           ),
         ],
         const SizedBox(height: 28),
-        const Divider(height: 1, color: EditorialColors.line),
+        const Divider(height: 1, color: SiteColors.line),
         const SizedBox(height: 24),
         for (var i = 0; i < profile.experiences.length; i++) ...[
           if (i > 0) const SizedBox(height: 18),
@@ -279,18 +279,18 @@ class _ExperienceRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: editorialTextStyle(
+          style: siteTextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
-            color: EditorialColors.muted,
+            color: SiteColors.muted,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           detail,
-          style: editorialTextStyle(
+          style: siteTextStyle(
             fontSize: 15,
-            color: EditorialColors.ink,
+            color: SiteColors.ink,
             height: 1.55,
           ),
         ),
@@ -305,7 +305,7 @@ class AboutClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialClosingCtaSection(
+    return ClosingCtaSection(
       title: LocalizationService.pick(
         ko: '도입 검토나 기술 상담이 필요하시면 편하게 연락해 주세요',
         en: 'Reach out to discuss your operations or AI roadmap',

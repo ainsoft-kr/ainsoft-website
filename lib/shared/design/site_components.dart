@@ -3,12 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '/core/infrastructure/links/external_link_opener.dart';
 import '/core/routing/route_manager.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
 
 /// Design tokens matching DESIGN.md.
-abstract final class EditorialColors {
+abstract final class SiteColors {
   static const ink = Color(0xFF0F2A2B);
   static const ink2 = Color(0xFF224142);
   static const muted = Color(0xFF536D6D);
@@ -24,10 +24,10 @@ abstract final class EditorialColors {
   static const shadowDark = Color(0x1C0F2A2B);
 }
 
-TextStyle editorialTextStyle({
+TextStyle siteTextStyle({
   required double fontSize,
   FontWeight fontWeight = FontWeight.w400,
-  Color color = EditorialColors.ink,
+  Color color = SiteColors.ink,
   double? height,
   double? letterSpacing,
 }) {
@@ -51,10 +51,10 @@ TextStyle editorialTextStyle({
   ).copyWith(fontFamilyFallback: appFontFallback);
 }
 
-TextStyle editorialProductNameStyle({
+TextStyle siteBrandTextStyle({
   double fontSize = 18,
   FontWeight fontWeight = FontWeight.w700,
-  Color color = EditorialColors.ink,
+  Color color = SiteColors.ink,
 }) {
   return GoogleFonts.spaceGrotesk(
     fontSize: fontSize,
@@ -63,20 +63,20 @@ TextStyle editorialProductNameStyle({
   ).copyWith(fontFamilyFallback: appFontFallback);
 }
 
-double editorialHeroTitleSize(CorporateResponsive responsive) {
+double siteHeroTitleSize(AppShellResponsive responsive) {
   if (responsive.isMobile) return 32.0;
   if (responsive.isTablet) return 44.0;
   return 54.0;
 }
 
-double editorialSectionTitleSize(CorporateResponsive responsive) {
+double siteSectionTitleSize(AppShellResponsive responsive) {
   if (responsive.isMobile) return 26.0;
   if (responsive.isTablet) return 32.0;
   return 38.0;
 }
 
-class EditorialSectionBand extends StatelessWidget {
-  const EditorialSectionBand({
+class PageSection extends StatelessWidget {
+  const PageSection({
     super.key,
     required this.backgroundColor,
     required this.child,
@@ -91,10 +91,10 @@ class EditorialSectionBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final gutter = responsive.isMobile ? 16.0 : 32.0;
 
-    final isDark = backgroundColor == EditorialColors.ink;
+    final isDark = backgroundColor == SiteColors.ink;
     final verticalMargin = responsive.isMobile ? 12.0 : 16.0;
     final innerHorizontal = responsive.isMobile ? 20.0 : 48.0;
     final innerVertical = isHero
@@ -121,12 +121,12 @@ class EditorialSectionBand extends StatelessWidget {
             decoration: BoxDecoration(
               color: backgroundColor,
               borderRadius: BorderRadius.circular(radius),
-              border: isDark ? null : Border.all(color: EditorialColors.line),
+              border: isDark ? null : Border.all(color: SiteColors.line),
               boxShadow: [
                 BoxShadow(
                   color: isDark
-                      ? EditorialColors.shadowDark
-                      : EditorialColors.shadow,
+                      ? SiteColors.shadowDark
+                      : SiteColors.shadow,
                   blurRadius: 30,
                   offset: const Offset(0, 16),
                 ),
@@ -141,8 +141,8 @@ class EditorialSectionBand extends StatelessWidget {
 }
 
 /// Primary accent CTA button — reserved exclusively for Contact actions.
-class EditorialPrimaryCtaButton extends StatelessWidget {
-  const EditorialPrimaryCtaButton({
+class PrimaryCtaButton extends StatelessWidget {
+  const PrimaryCtaButton({
     super.key,
     required this.label,
     required this.onPressed,
@@ -156,13 +156,13 @@ class EditorialPrimaryCtaButton extends StatelessWidget {
     return FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: EditorialColors.accent,
+        backgroundColor: SiteColors.accent,
         foregroundColor: Colors.white,
         elevation: 0,
         shadowColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        textStyle: editorialTextStyle(
+        textStyle: siteTextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
           color: Colors.white,
@@ -174,12 +174,12 @@ class EditorialPrimaryCtaButton extends StatelessWidget {
 }
 
 /// Underlined link-arrow for secondary navigation and in-page anchors.
-class EditorialLinkArrow extends StatelessWidget {
-  const EditorialLinkArrow({
+class TextLinkArrow extends StatelessWidget {
+  const TextLinkArrow({
     super.key,
     required this.label,
     required this.onTap,
-    this.color = EditorialColors.ink,
+    this.color = SiteColors.ink,
   });
 
   final String label;
@@ -202,7 +202,7 @@ class EditorialLinkArrow extends StatelessWidget {
             ),
             child: Text(
               label,
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: color,
@@ -216,8 +216,8 @@ class EditorialLinkArrow extends StatelessWidget {
 }
 
 /// Outlined button on dark ink surfaces for external GitHub repositories.
-class EditorialRepoLinkButton extends StatelessWidget {
-  const EditorialRepoLinkButton({
+class RepoLinkButton extends StatelessWidget {
+  const RepoLinkButton({
     super.key,
     required this.label,
     required this.url,
@@ -236,9 +236,9 @@ class EditorialRepoLinkButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: () => openExternalUrl(url),
         style: OutlinedButton.styleFrom(
-          foregroundColor: EditorialColors.onInk,
+          foregroundColor: SiteColors.onInk,
           backgroundColor: Colors.white.withValues(alpha: 0.04),
-          side: const BorderSide(color: EditorialColors.lineOnInk),
+          side: const BorderSide(color: SiteColors.lineOnInk),
           elevation: 0,
           shadowColor: Colors.transparent,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -256,19 +256,19 @@ class EditorialRepoLinkButton extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: editorialProductNameStyle(
+                    style: siteBrandTextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: EditorialColors.onInk,
+                      color: SiteColors.onInk,
                     ),
                   ),
                   if (subtitle != null && subtitle!.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     Text(
                       subtitle!,
-                      style: editorialTextStyle(
+                      style: siteTextStyle(
                         fontSize: 13,
-                        color: EditorialColors.onInkMuted,
+                        color: SiteColors.onInkMuted,
                         height: 1.4,
                       ),
                     ),
@@ -280,7 +280,7 @@ class EditorialRepoLinkButton extends StatelessWidget {
             const Icon(
               Icons.open_in_new_rounded,
               size: 16,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ],
         ),
@@ -289,8 +289,8 @@ class EditorialRepoLinkButton extends StatelessWidget {
   }
 }
 
-class EditorialPageHero extends StatelessWidget {
-  const EditorialPageHero({
+class PageHero extends StatelessWidget {
+  const PageHero({
     super.key,
     required this.eyebrow,
     required this.title,
@@ -312,14 +312,14 @@ class EditorialPageHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final heroSize = editorialHeroTitleSize(responsive);
+    final heroSize = siteHeroTitleSize(responsive);
     final leadSize = responsive.isMobile ? 17.0 : 20.0;
     final hasSecondary = secondaryLabel != null && onSecondaryTap != null;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.ink,
+    return PageSection(
+      backgroundColor: SiteColors.ink,
       isHero: true,
       compact: compact,
       child: Column(
@@ -327,19 +327,19 @@ class EditorialPageHero extends StatelessWidget {
         children: [
           Text(
             eyebrow,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 16),
           Text(
             title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: heroSize,
               fontWeight: FontWeight.w800,
-              color: EditorialColors.onInk,
+              color: SiteColors.onInk,
               height: isKorean ? 1.18 : 1.12,
               letterSpacing: -0.02 * heroSize,
             ),
@@ -347,9 +347,9 @@ class EditorialPageHero extends StatelessWidget {
           const SizedBox(height: 22),
           Text(
             lead,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: leadSize,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -361,7 +361,7 @@ class EditorialPageHero extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (showContactCta)
-                  EditorialPrimaryCtaButton(
+                  PrimaryCtaButton(
                     label: LocalizationService.pick(
                       ko: '도입 문의',
                       en: 'Contact',
@@ -369,10 +369,10 @@ class EditorialPageHero extends StatelessWidget {
                     onPressed: RouteManager.toContact,
                   ),
                 if (hasSecondary)
-                  EditorialLinkArrow(
+                  TextLinkArrow(
                     label: secondaryLabel!,
                     onTap: onSecondaryTap!,
-                    color: EditorialColors.onInk,
+                    color: SiteColors.onInk,
                   ),
               ],
             ),
@@ -383,8 +383,8 @@ class EditorialPageHero extends StatelessWidget {
   }
 }
 
-class EditorialClosingCtaSection extends StatelessWidget {
-  const EditorialClosingCtaSection({
+class ClosingCtaSection extends StatelessWidget {
+  const ClosingCtaSection({
     super.key,
     required this.title,
     required this.subtitle,
@@ -396,35 +396,35 @@ class EditorialClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final titleSize = editorialSectionTitleSize(responsive);
+    final titleSize = siteSectionTitleSize(responsive);
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: titleSize,
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
           const SizedBox(height: 14),
           Text(
             subtitle,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
           const SizedBox(height: 32),
-          EditorialPrimaryCtaButton(
+          PrimaryCtaButton(
             label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
             onPressed: RouteManager.toContact,
           ),
@@ -434,8 +434,8 @@ class EditorialClosingCtaSection extends StatelessWidget {
   }
 }
 
-class EditorialScenarioCard extends StatelessWidget {
-  const EditorialScenarioCard({
+class ScenarioCard extends StatelessWidget {
+  const ScenarioCard({
     super.key,
     required this.who,
     required this.category,
@@ -459,26 +459,26 @@ class EditorialScenarioCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 18),
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: EditorialColors.ink, width: 3)),
+        border: Border(top: BorderSide(color: SiteColors.ink, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             '$who ($category)',
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             title,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.3,
             ),
           ),
@@ -512,10 +512,10 @@ class _BeforeAfterLine extends StatelessWidget {
           width: LocalizationService.isKorean ? 28 : 52,
           child: Text(
             tag,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: isAfter ? EditorialColors.ink : EditorialColors.muted,
+              color: isAfter ? SiteColors.ink : SiteColors.muted,
               height: 1.7,
             ),
           ),
@@ -523,10 +523,10 @@ class _BeforeAfterLine extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
               fontWeight: isAfter ? FontWeight.w500 : FontWeight.w400,
-              color: isAfter ? EditorialColors.ink : EditorialColors.muted,
+              color: isAfter ? SiteColors.ink : SiteColors.muted,
               height: 1.55,
             ),
           ),
@@ -536,8 +536,8 @@ class _BeforeAfterLine extends StatelessWidget {
   }
 }
 
-class EditorialLanguageBadge extends StatelessWidget {
-  const EditorialLanguageBadge({super.key, required this.label});
+class LanguageBadge extends StatelessWidget {
+  const LanguageBadge({super.key, required this.label});
 
   final String label;
 
@@ -546,15 +546,15 @@ class EditorialLanguageBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: EditorialColors.sand,
+        color: SiteColors.sand,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         label,
-        style: editorialProductNameStyle(
+        style: siteBrandTextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w700,
-          color: EditorialColors.ink2,
+          color: SiteColors.ink2,
         ),
       ),
     );

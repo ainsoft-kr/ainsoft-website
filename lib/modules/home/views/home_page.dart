@@ -4,8 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
-import '/shared/design/editorial_primitives.dart';
-import '../widgets/corporate_responsive.dart';
+import '/shared/design/site_components.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 
 const _ink = Color(0xFF0F2A2B);
 const _ink2 = Color(0xFF224142);
@@ -106,7 +106,7 @@ class _SectionBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return EditorialSectionBand(
+    return PageSection(
       backgroundColor: backgroundColor,
       isHero: isHero,
       child: child,
@@ -190,7 +190,7 @@ class _HomeHeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final heroSize = responsive.isMobile
         ? 34.0
@@ -275,7 +275,7 @@ class _HomeOfferingsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final titleSize = responsive.isMobile
         ? 26.0
@@ -460,7 +460,7 @@ class _OfferCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
 
     return Container(
@@ -601,7 +601,7 @@ class _HomeFlowSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final titleSize = responsive.isMobile
         ? 26.0
@@ -857,7 +857,7 @@ class _HomeScenariosSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final titleSize = responsive.isMobile
         ? 26.0
@@ -1088,7 +1088,7 @@ class _HomeAssuranceSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final titleSize = responsive.isMobile
         ? 26.0
         : responsive.isTablet
@@ -1217,7 +1217,7 @@ class _HomeClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final titleSize = responsive.isMobile
         ? 26.0

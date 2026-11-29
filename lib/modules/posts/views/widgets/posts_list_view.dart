@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/posts/data/models/post_model.dart';
 import '/modules/posts/views/widgets/post_list_tile.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 import '/shared/modules/app_shell/app_shell_responsive.dart';
 
 class PostsListView extends StatefulWidget {
@@ -164,8 +164,8 @@ class _PageButton extends StatelessWidget {
               padding: EdgeInsets.zero,
               elevation: 0,
               shadowColor: Colors.transparent,
-              backgroundColor: EditorialColors.ink,
-              foregroundColor: EditorialColors.onInk,
+              backgroundColor: SiteColors.ink,
+              foregroundColor: SiteColors.onInk,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -179,8 +179,8 @@ class _PageButton extends StatelessWidget {
               padding: EdgeInsets.zero,
               elevation: 0,
               shadowColor: Colors.transparent,
-              foregroundColor: EditorialColors.ink,
-              side: const BorderSide(color: EditorialColors.line),
+              foregroundColor: SiteColors.ink,
+              side: const BorderSide(color: SiteColors.line),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),

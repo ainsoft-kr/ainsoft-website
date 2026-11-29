@@ -11,7 +11,7 @@ import 'package:ainsoft_website/modules/products/views/products_page.dart';
 import 'package:ainsoft_website/modules/services/views/services_page.dart';
 import 'package:ainsoft_website/modules/solutions/views/solutions_page.dart';
 import 'package:ainsoft_website/shared/design/assets.dart';
-import 'package:ainsoft_website/shared/design/editorial_primitives.dart';
+import 'package:ainsoft_website/shared/design/site_components.dart';
 import 'package:ainsoft_website/shared/modules/app_shell/app_shell_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -304,7 +304,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(EditorialScenarioCard), findsNWidgets(6));
+      expect(find.byType(ScenarioCard), findsNWidgets(6));
       expect(find.text('담당자별로 달라지는 일'), findsOneWidget);
       expect(find.text('운영 담당자'), findsOneWidget);
       expect(find.text('헬프데스크 담당자'), findsOneWidget);
@@ -313,7 +313,7 @@ void main() {
 
       await localeVM.selectLanguageCode('en');
       await tester.pumpAndSettle();
-      expect(find.byType(EditorialScenarioCard), findsNWidgets(6));
+      expect(find.byType(ScenarioCard), findsNWidgets(6));
       expect(find.text('What changes by role'), findsOneWidget);
       expect(find.text('Operations Lead'), findsOneWidget);
       expect(find.text('Service Desk Specialist'), findsOneWidget);

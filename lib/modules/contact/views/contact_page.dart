@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '/modules/contact/controllers/contact_view_model.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 import 'widgets/contact_form_section.dart';
 import 'widgets/contact_sections.dart';
 
@@ -15,12 +15,12 @@ class ContactPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final gutter = responsive.isMobile ? 16.0 : 32.0;
 
     return Column(
       children: [
-        EditorialPageHero(
+        PageHero(
           eyebrow: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
           title: LocalizationService.pick(
             ko: '운영 자동화·AI 도입 상담',

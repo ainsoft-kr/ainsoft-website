@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_smooth_markdown/flutter_smooth_markdown.dart';
 
 import '/core/routing/route_manager.dart';
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/posts/data/models/post_model.dart';
 import '/modules/posts/data/services/post_service.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class PostDetailPage extends StatefulWidget {
   const PostDetailPage({super.key, required this.slug, this.service});
@@ -43,26 +43,26 @@ class _PostDetailPageState extends State<PostDetailPage> {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
 
     return FutureBuilder<PostModel>(
       future: _postFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const EditorialSectionBand(
-            backgroundColor: EditorialColors.surface,
+          return const PageSection(
+            backgroundColor: SiteColors.surface,
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 80),
               child: Center(
-                child: CircularProgressIndicator(color: EditorialColors.ink),
+                child: CircularProgressIndicator(color: SiteColors.ink),
               ),
             ),
           );
         }
 
         if (snapshot.hasError || !snapshot.hasData) {
-          return const EditorialSectionBand(
-            backgroundColor: EditorialColors.surface,
+          return const PageSection(
+            backgroundColor: SiteColors.surface,
             child: _PostNotFound(),
           );
         }
@@ -75,28 +75,28 @@ class _PostDetailPageState extends State<PostDetailPage> {
 
         return Column(
           children: [
-            EditorialSectionBand(
-              backgroundColor: EditorialColors.ink,
+            PageSection(
+              backgroundColor: SiteColors.ink,
               isHero: true,
               compact: true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  EditorialLinkArrow(
+                  TextLinkArrow(
                     label: LocalizationService.pick(
                       ko: '← 모든 글',
                       en: '← All posts',
                     ),
                     onTap: RouteManager.toPosts,
-                    color: EditorialColors.onInk,
+                    color: SiteColors.onInk,
                   ),
                   const SizedBox(height: 24),
                   _PostHeader(post: post, responsive: responsive),
                 ],
               ),
             ),
-            EditorialSectionBand(
-              backgroundColor: EditorialColors.surface,
+            PageSection(
+              backgroundColor: SiteColors.surface,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -110,7 +110,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
                     styleSheet: MarkdownStyleSheet.light(),
                   ),
                   const SizedBox(height: 32),
-                  EditorialLinkArrow(
+                  TextLinkArrow(
                     label: LocalizationService.pick(
                       ko: '← 글 목록으로 돌아가기',
                       en: '← Back to Blog',
@@ -131,7 +131,7 @@ class _PostHeader extends StatelessWidget {
   const _PostHeader({required this.post, required this.responsive});
 
   final PostModel post;
-  final CorporateResponsive responsive;
+  final AppShellResponsive responsive;
 
   @override
   Widget build(BuildContext context) {
@@ -146,28 +146,28 @@ class _PostHeader extends StatelessWidget {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            EditorialLanguageBadge(label: post.languageBadge),
+            LanguageBadge(label: post.languageBadge),
             Text(
               post.category,
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: EditorialColors.onInkMuted,
+                color: SiteColors.onInkMuted,
               ),
             ),
             Text(
               '·',
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 13,
-                color: EditorialColors.onInkMuted,
+                color: SiteColors.onInkMuted,
               ),
             ),
             Text(
               post.date,
-              style: editorialProductNameStyle(
+              style: siteBrandTextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: EditorialColors.onInkMuted,
+                color: SiteColors.onInkMuted,
               ),
             ),
           ],
@@ -175,10 +175,10 @@ class _PostHeader extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           post.title,
-          style: editorialTextStyle(
+          style: siteTextStyle(
             fontSize: titleSize,
             fontWeight: FontWeight.w800,
-            color: EditorialColors.onInk,
+            color: SiteColors.onInk,
             height: isKorean ? 1.22 : 1.15,
             letterSpacing: -0.02 * titleSize,
           ),
@@ -187,9 +187,9 @@ class _PostHeader extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             post.excerpt,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.onInkMuted,
+              color: SiteColors.onInkMuted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -220,25 +220,25 @@ class _LanguageFallbackBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: EditorialColors.sand,
+        color: SiteColors.sand,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: EditorialColors.line),
+        border: Border.all(color: SiteColors.line),
       ),
       child: Row(
         children: [
           const Icon(
             Icons.translate_rounded,
             size: 18,
-            color: EditorialColors.ink2,
+            color: SiteColors.ink2,
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               message,
-              style: editorialTextStyle(
+              style: siteTextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: EditorialColors.ink2,
+                color: SiteColors.ink2,
                 height: 1.45,
               ),
             ),
@@ -264,7 +264,7 @@ class _PostNotFound extends StatelessWidget {
               const Icon(
                 Icons.article_outlined,
                 size: 40,
-                color: EditorialColors.muted,
+                color: SiteColors.muted,
               ),
               const SizedBox(height: 16),
               Text(
@@ -273,10 +273,10 @@ class _PostNotFound extends StatelessWidget {
                   en: 'Post not found.',
                 ),
                 textAlign: TextAlign.center,
-                style: editorialTextStyle(
+                style: siteTextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
-                  color: EditorialColors.ink,
+                  color: SiteColors.ink,
                 ),
               ),
               const SizedBox(height: 10),
@@ -286,9 +286,9 @@ class _PostNotFound extends StatelessWidget {
                   en: 'The post you are looking for may have been moved or removed.',
                 ),
                 textAlign: TextAlign.center,
-                style: editorialTextStyle(
+                style: siteTextStyle(
                   fontSize: 16,
-                  color: EditorialColors.muted,
+                  color: SiteColors.muted,
                   height: 1.6,
                 ),
               ),
@@ -296,8 +296,8 @@ class _PostNotFound extends StatelessWidget {
               FilledButton(
                 onPressed: RouteManager.toPosts,
                 style: FilledButton.styleFrom(
-                  backgroundColor: EditorialColors.ink,
-                  foregroundColor: EditorialColors.onInk,
+                  backgroundColor: SiteColors.ink,
+                  foregroundColor: SiteColors.onInk,
                   elevation: 0,
                   shadowColor: Colors.transparent,
                   padding: const EdgeInsets.symmetric(
@@ -307,10 +307,10 @@ class _PostNotFound extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  textStyle: editorialTextStyle(
+                  textStyle: siteTextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: EditorialColors.onInk,
+                    color: SiteColors.onInk,
                   ),
                 ),
                 child: Text(

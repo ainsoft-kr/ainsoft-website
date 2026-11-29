@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '/modules/home/widgets/corporate_responsive.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/solutions/controllers/solutions_view_model.dart';
 import '/modules/solutions/data/solutions_content.dart';
-import '/shared/design/editorial_primitives.dart';
+import '/shared/design/site_components.dart';
 
 class SolutionsHeroSection extends StatelessWidget {
   const SolutionsHeroSection({super.key});
@@ -12,7 +12,7 @@ class SolutionsHeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialPageHero(
+    return PageHero(
       eyebrow: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
       title: LocalizationService.pick(
         ko: '도입 전과 후,\n현장의 하루가 달라집니다',
@@ -32,12 +32,12 @@ class SolutionsScenariosSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final scenarios = SolutionsViewModel().scenarios;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -46,10 +46,10 @@ class SolutionsScenariosSection extends StatelessWidget {
               ko: '조직·상황별 6가지 적용 장면',
               en: 'Six operational scenarios',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -59,9 +59,9 @@ class SolutionsScenariosSection extends StatelessWidget {
               ko: '제품 적용 4가지와 현장 맞춤 AI 구축 2가지를 도입 전·후로 정리했습니다.',
               en: 'Four product deployments and two custom AI engagements compared before and after.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -78,7 +78,7 @@ class SolutionsScenariosSection extends StatelessWidget {
               children: [
                 for (var i = 0; i < scenarios.length; i++) ...[
                   if (i > 0) const SizedBox(height: 32),
-                  EditorialScenarioCard(
+                  ScenarioCard(
                     who: scenarios[i].who,
                     category: scenarios[i].category,
                     title: scenarios[i].title,
@@ -139,7 +139,7 @@ class _ScenarioRow extends StatelessWidget {
           if (i > 0) const SizedBox(width: 24),
           Expanded(
             child: i < items.length
-                ? EditorialScenarioCard(
+                ? ScenarioCard(
                     who: items[i].who,
                     category: items[i].category,
                     title: items[i].title,
@@ -160,12 +160,12 @@ class SolutionsRoleChangesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final responsive = CorporateResponsive.of(context);
+    final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
     final roles = SolutionsViewModel().roleChanges;
 
-    return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -174,10 +174,10 @@ class SolutionsRoleChangesSection extends StatelessWidget {
               ko: '담당자별로 달라지는 일',
               en: 'What changes by role',
             ),
-            style: editorialTextStyle(
-              fontSize: editorialSectionTitleSize(responsive),
+            style: siteTextStyle(
+              fontSize: siteSectionTitleSize(responsive),
               fontWeight: FontWeight.w800,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -187,9 +187,9 @@ class SolutionsRoleChangesSection extends StatelessWidget {
               ko: '실무자, 지원팀, 보안 담당자 각자의 하루에서 반복과 불안이 줄어듭니다.',
               en: 'Less manual overhead and clearer accountability for every stakeholder.',
             ),
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -233,37 +233,37 @@ class _RoleChangeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: EditorialColors.surface,
+        color: SiteColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: EditorialColors.line),
+        border: Border.all(color: SiteColors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             role.role,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             role.headline,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: EditorialColors.ink,
+              color: SiteColors.ink,
               height: 1.3,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             role.detail,
-            style: editorialTextStyle(
+            style: siteTextStyle(
               fontSize: 15,
-              color: EditorialColors.muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -279,7 +279,7 @@ class SolutionsClosingCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return EditorialClosingCtaSection(
+    return ClosingCtaSection(
       title: LocalizationService.pick(
         ko: '우리 팀과 가장 닮은 장면부터 시작해 보세요',
         en: 'Start with the scenario closest to your team',
