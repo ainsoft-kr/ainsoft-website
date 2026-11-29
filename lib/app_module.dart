@@ -4,7 +4,7 @@ import '/core/bindings/bindings.dart';
 import '/core/routing/route_manager.dart';
 import '/shared/modules/app_shell/app_shell_page.dart';
 
-/// Every page renders inside [SiteShellPage], which picks the body from the
+/// Every page renders inside [AppShellPage], which picks the body from the
 /// current route.
 final appModule = createModule(
   register: (c) {
@@ -23,7 +23,7 @@ final appModule = createModule(
     ]) {
       c.route(
         path,
-        child: (_, _) => const SiteShellPage(),
+        child: (_, _) => const AppShellPage(),
         transition: TransitionType.none,
       );
     }

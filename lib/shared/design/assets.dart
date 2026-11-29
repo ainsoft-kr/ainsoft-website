@@ -1,10 +1,7 @@
-/// A manager class to store asset paths used across the app.
-///
-/// Prevents hardcoding asset paths multiple times and centralizes
-/// the management of all images, icons, and other assets.
-class AssetsManager {
+/// Centralized asset paths used across the app.
+class AppAssets {
   // Private constructor to prevent instantiation.
-  AssetsManager._();
+  AppAssets._();
 
   // **Images**
   /// Path for the Opaala logo in white.

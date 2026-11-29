@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ainsoft_website/modules/locale/data/keys.dart';
 import 'package:ainsoft_website/modules/locale/data/services/localization_service.dart';
 
 void main() {
@@ -11,12 +12,12 @@ void main() {
     group('tr & pick', () {
       test('returns Korean and English strings for known keys', () {
         LocalizationService.changeLocale('ko');
-        expect(LocalizationService.tr('buttons.confirm'), '확인');
+        expect(LocalizationService.tr(tkConnectionLost), '연결 끊김');
         expect(LocalizationService.isKorean, isTrue);
         expect(LocalizationService.pick(ko: '도입 문의', en: 'Contact'), '도입 문의');
 
         LocalizationService.changeLocale('en');
-        expect(LocalizationService.tr('buttons.confirm'), 'Confirm');
+        expect(LocalizationService.tr(tkConnectionLost), 'CONNECTION LOST');
         expect(LocalizationService.isKorean, isFalse);
         expect(LocalizationService.pick(ko: '도입 문의', en: 'Contact'), 'Contact');
       });

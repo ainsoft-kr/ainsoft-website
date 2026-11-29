@@ -1,61 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
-import '/shared/design/app_font_config.dart';
 import '/shared/design/site_components.dart';
 import '/shared/modules/app_shell/app_shell_responsive.dart';
-
-const _ink = Color(0xFF0F2A2B);
-const _ink2 = Color(0xFF224142);
-const _muted = Color(0xFF536D6D);
-const _cream = Color(0xFFF7F2EA);
-const _sand = Color(0xFFEFE6D8);
-const _surface = Color(0xFFFFFFFF);
-const _accent = Color(0xFFC86E42);
-const _onInk = Color(0xFFF7F2EA);
-const _onInkMuted = Color(0xFFBFD0C8);
-const _line = Color(0x1A0F2A2B);
-
-TextStyle _textStyle({
-  required double fontSize,
-  FontWeight fontWeight = FontWeight.w400,
-  Color color = _ink,
-  double? height,
-  double? letterSpacing,
-}) {
-  if (LocalizationService.isKorean) {
-    return TextStyle(
-      fontFamily: 'Noto Sans KR',
-      fontFamilyFallback: appFontFallback,
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      height: height,
-      letterSpacing: letterSpacing,
-    );
-  }
-  return GoogleFonts.dmSans(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    color: color,
-    height: height,
-    letterSpacing: letterSpacing,
-  ).copyWith(fontFamilyFallback: appFontFallback);
-}
-
-TextStyle _productNameStyle({
-  double fontSize = 18,
-  FontWeight fontWeight = FontWeight.w700,
-  Color color = _onInk,
-}) {
-  return GoogleFonts.spaceGrotesk(
-    fontSize: fontSize,
-    fontWeight: fontWeight,
-    color: color,
-  ).copyWith(fontFamilyFallback: appFontFallback);
-}
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -87,98 +35,17 @@ class _HomePageState extends State<HomePage> {
         _HomeFlowSection(key: _flowSectionKey),
         const _HomeScenariosSection(),
         const _HomeAssuranceSection(),
-        const _HomeClosingCtaSection(),
-      ],
-    );
-  }
-}
-
-class _SectionBand extends StatelessWidget {
-  const _SectionBand({
-    required this.backgroundColor,
-    required this.child,
-    this.isHero = false,
-  });
-
-  final Color backgroundColor;
-  final Widget child;
-  final bool isHero;
-
-  @override
-  Widget build(BuildContext context) {
-    return PageSection(
-      backgroundColor: backgroundColor,
-      isHero: isHero,
-      child: child,
-    );
-  }
-}
-
-class _PrimaryCtaButton extends StatelessWidget {
-  const _PrimaryCtaButton({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: _accent,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        textStyle: _textStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
-        ),
-      ),
-      child: Text(label),
-    );
-  }
-}
-
-class _LinkArrow extends StatelessWidget {
-  const _LinkArrow({
-    required this.label,
-    required this.onTap,
-    this.color = _ink,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      link: true,
-      button: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(4),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Container(
-            padding: const EdgeInsets.only(bottom: 2),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: color, width: 2)),
-            ),
-            child: Text(
-              label,
-              style: _textStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: color,
-              ),
-            ),
+        ClosingCtaSection(
+          title: LocalizationService.pick(
+            ko: '우리 팀의 반복 업무부터 함께 정리해 보세요',
+            en: 'Start by mapping your team\'s most repetitive workflow',
+          ),
+          subtitle: LocalizationService.pick(
+            ko: '현재 운영 흐름이나 현장 데이터를 들려주시면, 자동화와 AI가 들어갈 지점을 같이 찾아드립니다.',
+            en: 'Share your current ops flow or data environment, and we will identify where automation and AI fit best.',
           ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -199,8 +66,8 @@ class _HomeHeroSection extends StatelessWidget {
         : 58.0;
     final leadSize = responsive.isMobile ? 17.0 : 20.0;
 
-    return _SectionBand(
-      backgroundColor: _ink,
+    return PageSection(
+      backgroundColor: SiteColors.ink,
       isHero: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,10 +77,10 @@ class _HomeHeroSection extends StatelessWidget {
               ko: '운영 자동화 제품 · 현장 맞춤 AI 구축',
               en: 'Ops Automation Products · Custom AI Delivery',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 16),
@@ -222,10 +89,10 @@ class _HomeHeroSection extends StatelessWidget {
               ko: '운영팀이 반복하던 일을\nAI 워크플로우로 바꿉니다.',
               en: 'Turn repetitive ops work into approved AI workflows.',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: heroSize,
               fontWeight: FontWeight.w800,
-              color: _onInk,
+              color: SiteColors.onInk,
               height: isKorean ? 1.18 : 1.12,
               letterSpacing: -0.02 * heroSize,
             ),
@@ -236,10 +103,10 @@ class _HomeHeroSection extends StatelessWidget {
               ko: 'AINSOFT는 운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장에 맞춘 AI 구축 서비스를 제공합니다.',
               en: 'AINSOFT delivers ops automation products (AISOpsFlow · Ainsoft RAG) and custom AI systems built for your environment.',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: leadSize,
               fontWeight: FontWeight.w400,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -249,17 +116,17 @@ class _HomeHeroSection extends StatelessWidget {
             runSpacing: 16,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _PrimaryCtaButton(
+              PrimaryCtaButton(
                 label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
                 onPressed: RouteManager.toContact,
               ),
-              _LinkArrow(
+              TextLinkArrow(
                 label: LocalizationService.pick(
                   ko: '어떻게 동작하나요 →',
                   en: 'See how it works →',
                 ),
                 onTap: onSeeHowItWorks,
-                color: _onInk,
+                color: SiteColors.onInk,
               ),
             ],
           ),
@@ -277,11 +144,7 @@ class _HomeOfferingsSection extends StatelessWidget {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final titleSize = responsive.isMobile
-        ? 26.0
-        : responsive.isTablet
-        ? 32.0
-        : 38.0;
+    final titleSize = siteSectionTitleSize(responsive);
 
     final productCard = _OfferCard(
       equalHeight: !responsive.isMobile,
@@ -369,8 +232,8 @@ class _HomeOfferingsSection extends StatelessWidget {
       onTapLink: RouteManager.toServices,
     );
 
-    return _SectionBand(
-      backgroundColor: _surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -379,10 +242,10 @@ class _HomeOfferingsSection extends StatelessWidget {
               ko: 'AINSOFT가 제공하는 두 가지',
               en: 'Two ways AINSOFT helps your team',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: titleSize,
               fontWeight: FontWeight.w800,
-              color: _ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -392,9 +255,9 @@ class _HomeOfferingsSection extends StatelessWidget {
               ko: '바로 도입하는 제품과, 우리 현장에 맞게 만드는 구축 서비스.',
               en: 'Ready-to-deploy products and custom AI built around your operations.',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: _muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -466,7 +329,7 @@ class _OfferCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: _ink,
+        color: SiteColors.ink,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
@@ -474,28 +337,28 @@ class _OfferCard extends StatelessWidget {
         children: [
           Text(
             kind,
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             title,
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              color: _onInk,
+              color: SiteColors.onInk,
               height: 1.3,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             description,
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 16,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -523,15 +386,19 @@ class _OfferCard extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             supplement,
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 14,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
               height: 1.55,
             ),
           ),
           const SizedBox(height: 20),
           if (equalHeight) const Spacer(),
-          _LinkArrow(label: linkLabel, onTap: onTapLink, color: _onInk),
+          TextLinkArrow(
+            label: linkLabel,
+            onTap: onTapLink,
+            color: SiteColors.onInk,
+          ),
         ],
       ),
     );
@@ -557,19 +424,19 @@ class _OfferSubItemBox extends StatelessWidget {
           Text(
             item.title,
             style: item.useProductFont
-                ? _productNameStyle(fontSize: 18, color: _onInk)
-                : _textStyle(
+                ? siteBrandTextStyle(fontSize: 18, color: SiteColors.onInk)
+                : siteTextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: _onInk,
+                    color: SiteColors.onInk,
                   ),
           ),
           const SizedBox(height: 6),
           Text(
             item.subtitle,
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 14,
-              color: _onInkMuted,
+              color: SiteColors.onInkMuted,
               height: 1.5,
             ),
           ),
@@ -603,11 +470,7 @@ class _HomeFlowSection extends StatelessWidget {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final titleSize = responsive.isMobile
-        ? 26.0
-        : responsive.isTablet
-        ? 32.0
-        : 38.0;
+    final titleSize = siteSectionTitleSize(responsive);
 
     final steps = [
       _FlowStepData(
@@ -658,8 +521,8 @@ class _HomeFlowSection extends StatelessWidget {
       ),
     ];
 
-    return _SectionBand(
-      backgroundColor: _cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -668,10 +531,10 @@ class _HomeFlowSection extends StatelessWidget {
               ko: '알림이 오면, 다음 일은 워크플로우가 합니다',
               en: 'When an alert fires, the workflow takes over',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: titleSize,
               fontWeight: FontWeight.w800,
-              color: _ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -681,9 +544,9 @@ class _HomeFlowSection extends StatelessWidget {
               ko: '운영팀은 반복 작업 대신 승인과 판단에만 집중합니다.',
               en: 'Your ops team focuses on judgment and approval instead of repetitive handoffs.',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: _muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -721,7 +584,7 @@ class _HomeFlowSection extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 24),
-          _LinkArrow(
+          TextLinkArrow(
             label: LocalizationService.pick(
               ko: '개발자를 위한 아키텍처 보기 →',
               en: 'Explore Product Architecture →',
@@ -758,7 +621,9 @@ class _FlowStepCard extends StatelessWidget {
           )
         : BorderRadius.circular(14);
 
-    final borderSide = BorderSide(color: step.isHuman ? _ink : _line);
+    final borderSide = BorderSide(
+      color: step.isHuman ? SiteColors.ink : SiteColors.line,
+    );
     final border = connected
         ? Border(
             top: borderSide,
@@ -777,7 +642,7 @@ class _FlowStepCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
         decoration: BoxDecoration(
-          color: step.isHuman ? _ink : _surface,
+          color: step.isHuman ? SiteColors.ink : SiteColors.surface,
           borderRadius: borderRadius,
           border: border,
         ),
@@ -786,27 +651,27 @@ class _FlowStepCard extends StatelessWidget {
           children: [
             Text(
               step.number,
-              style: _productNameStyle(
+              style: siteBrandTextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: step.isHuman ? _onInkMuted : _muted,
+                color: step.isHuman ? SiteColors.onInkMuted : SiteColors.muted,
               ),
             ),
             const SizedBox(height: 6),
             Text(
               step.title,
-              style: _textStyle(
+              style: siteTextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: step.isHuman ? _onInk : _ink,
+                color: step.isHuman ? SiteColors.onInk : SiteColors.ink,
               ),
             ),
             const SizedBox(height: 6),
             Text(
               step.description,
-              style: _textStyle(
+              style: siteTextStyle(
                 fontSize: 14,
-                color: step.isHuman ? _onInkMuted : _muted,
+                color: step.isHuman ? SiteColors.onInkMuted : SiteColors.muted,
                 height: 1.5,
               ),
             ),
@@ -816,15 +681,15 @@ class _FlowStepCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: step.isHuman
                     ? Colors.white.withValues(alpha: 0.14)
-                    : _sand,
+                    : SiteColors.sand,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
                 step.owner,
-                style: _textStyle(
+                style: siteTextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: step.isHuman ? _onInk : _ink2,
+                  color: step.isHuman ? SiteColors.onInk : SiteColors.ink2,
                 ),
               ),
             ),
@@ -835,22 +700,6 @@ class _FlowStepCard extends StatelessWidget {
   }
 }
 
-class _ScenarioData {
-  const _ScenarioData({
-    required this.who,
-    required this.category,
-    required this.title,
-    required this.before,
-    required this.after,
-  });
-
-  final String who;
-  final String category;
-  final String title;
-  final String before;
-  final String after;
-}
-
 class _HomeScenariosSection extends StatelessWidget {
   const _HomeScenariosSection();
 
@@ -859,14 +708,10 @@ class _HomeScenariosSection extends StatelessWidget {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final titleSize = responsive.isMobile
-        ? 26.0
-        : responsive.isTablet
-        ? 32.0
-        : 38.0;
+    final titleSize = siteSectionTitleSize(responsive);
 
     final scenarios = [
-      _ScenarioData(
+      ScenarioCard(
         who: LocalizationService.pick(
           ko: 'IT 운영 · 관제',
           en: 'IT Ops & Monitoring',
@@ -885,7 +730,7 @@ class _HomeScenariosSection extends StatelessWidget {
           en: 'Context and a remediation plan arrive together — one approval executes and reports.',
         ),
       ),
-      _ScenarioData(
+      ScenarioCard(
         who: LocalizationService.pick(
           ko: '제조 · 안전관제',
           en: 'Manufacturing & Safety',
@@ -904,7 +749,7 @@ class _HomeScenariosSection extends StatelessWidget {
           en: 'Vision AI flags only anomalies with visual evidence for rapid review.',
         ),
       ),
-      _ScenarioData(
+      ScenarioCard(
         who: LocalizationService.pick(
           ko: '규제 산업 · 온프레미스',
           en: 'Regulated On-Premises',
@@ -928,8 +773,8 @@ class _HomeScenariosSection extends StatelessWidget {
       ),
     ];
 
-    return _SectionBand(
-      backgroundColor: _surface,
+    return PageSection(
+      backgroundColor: SiteColors.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -938,10 +783,10 @@ class _HomeScenariosSection extends StatelessWidget {
               ko: '이런 팀에서 달라집니다',
               en: 'How daily operations change',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: titleSize,
               fontWeight: FontWeight.w800,
-              color: _ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -951,9 +796,9 @@ class _HomeScenariosSection extends StatelessWidget {
               ko: '도입 전과 후, 운영팀의 하루가 어떻게 바뀌는지.',
               en: 'Before and after adopting AINSOFT across real team workflows.',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: 17,
-              color: _muted,
+              color: SiteColors.muted,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
@@ -964,7 +809,7 @@ class _HomeScenariosSection extends StatelessWidget {
               children: [
                 for (var i = 0; i < scenarios.length; i++) ...[
                   if (i > 0) const SizedBox(width: 24),
-                  Expanded(child: _ScenarioItem(scenario: scenarios[i])),
+                  Expanded(child: scenarios[i]),
                 ],
               ],
             )
@@ -974,110 +819,12 @@ class _HomeScenariosSection extends StatelessWidget {
               children: [
                 for (var i = 0; i < scenarios.length; i++) ...[
                   if (i > 0) const SizedBox(height: 28),
-                  _ScenarioItem(scenario: scenarios[i]),
+                  scenarios[i],
                 ],
               ],
             ),
         ],
       ),
-    );
-  }
-}
-
-class _ScenarioItem extends StatelessWidget {
-  const _ScenarioItem({required this.scenario});
-
-  final _ScenarioData scenario;
-
-  @override
-  Widget build(BuildContext context) {
-    final beforeLabel = LocalizationService.pick(ko: '전', en: 'Before');
-    final afterLabel = LocalizationService.pick(ko: '후', en: 'After');
-
-    return Container(
-      padding: const EdgeInsets.only(top: 18),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _ink, width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${scenario.who} (${scenario.category})',
-            style: _textStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: _muted,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            scenario.title,
-            style: _textStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: _ink,
-              height: 1.3,
-            ),
-          ),
-          const SizedBox(height: 14),
-          _BeforeAfterRow(
-            tag: beforeLabel,
-            text: scenario.before,
-            isAfter: false,
-          ),
-          const SizedBox(height: 10),
-          _BeforeAfterRow(
-            tag: afterLabel,
-            text: scenario.after,
-            isAfter: true,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _BeforeAfterRow extends StatelessWidget {
-  const _BeforeAfterRow({
-    required this.tag,
-    required this.text,
-    required this.isAfter,
-  });
-
-  final String tag;
-  final String text;
-  final bool isAfter;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: LocalizationService.isKorean ? 28 : 52,
-          child: Text(
-            tag,
-            style: _textStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: isAfter ? _ink : _muted,
-              height: 1.7,
-            ),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            text,
-            style: _textStyle(
-              fontSize: 15,
-              fontWeight: isAfter ? FontWeight.w500 : FontWeight.w400,
-              color: isAfter ? _ink : _muted,
-              height: 1.55,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -1089,11 +836,7 @@ class _HomeAssuranceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
-    final titleSize = responsive.isMobile
-        ? 26.0
-        : responsive.isTablet
-        ? 32.0
-        : 38.0;
+    final titleSize = siteSectionTitleSize(responsive);
 
     final items = <({String title, String body})>[
       (
@@ -1128,8 +871,8 @@ class _HomeAssuranceSection extends StatelessWidget {
       ),
     ];
 
-    return _SectionBand(
-      backgroundColor: _cream,
+    return PageSection(
+      backgroundColor: SiteColors.cream,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1138,10 +881,10 @@ class _HomeAssuranceSection extends StatelessWidget {
               ko: '도입이 부담스럽지 않도록',
               en: 'Built for low-friction adoption',
             ),
-            style: _textStyle(
+            style: siteTextStyle(
               fontSize: titleSize,
               fontWeight: FontWeight.w800,
-              color: _ink,
+              color: SiteColors.ink,
               height: 1.25,
             ),
           ),
@@ -1191,76 +934,22 @@ class _AssuranceItem extends StatelessWidget {
       children: [
         Text(
           title,
-          style: _textStyle(
+          style: siteTextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: _ink,
+            color: SiteColors.ink,
           ),
         ),
         const SizedBox(height: 8),
         Text(
           body,
-          style: _textStyle(
+          style: siteTextStyle(
             fontSize: 15,
-            color: _muted,
+            color: SiteColors.muted,
             height: 1.6,
           ),
         ),
       ],
-    );
-  }
-}
-
-class _HomeClosingCtaSection extends StatelessWidget {
-  const _HomeClosingCtaSection();
-
-  @override
-  Widget build(BuildContext context) {
-    Localizations.maybeLocaleOf(context);
-    final responsive = AppShellResponsive.of(context);
-    final isKorean = LocalizationService.isKorean;
-    final titleSize = responsive.isMobile
-        ? 26.0
-        : responsive.isTablet
-        ? 32.0
-        : 38.0;
-
-    return _SectionBand(
-      backgroundColor: _surface,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            LocalizationService.pick(
-              ko: '우리 팀의 반복 업무부터 함께 정리해 보세요',
-              en: 'Start by mapping your team\'s most repetitive workflow',
-            ),
-            style: _textStyle(
-              fontSize: titleSize,
-              fontWeight: FontWeight.w800,
-              color: _ink,
-              height: 1.25,
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            LocalizationService.pick(
-              ko: '현재 운영 흐름이나 현장 데이터를 들려주시면, 자동화와 AI가 들어갈 지점을 같이 찾아드립니다.',
-              en: 'Share your current ops flow or data environment, and we will identify where automation and AI fit best.',
-            ),
-            style: _textStyle(
-              fontSize: 17,
-              color: _muted,
-              height: isKorean ? 1.6 : 1.55,
-            ),
-          ),
-          const SizedBox(height: 32),
-          _PrimaryCtaButton(
-            label: LocalizationService.pick(ko: '도입 문의', en: 'Contact'),
-            onPressed: RouteManager.toContact,
-          ),
-        ],
-      ),
     );
   }
 }

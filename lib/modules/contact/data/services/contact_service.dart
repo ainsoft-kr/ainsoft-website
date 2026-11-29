@@ -18,7 +18,7 @@ class ContactSubmitException implements Exception {
 class ContactService {
   ContactService({
     http.Client? client,
-    this.endpoint = APIConfiguration.mailSenderUrl,
+    this.endpoint = ApiConfig.mailSenderUrl,
   }) : _client = client ?? http.Client();
 
   final http.Client _client;

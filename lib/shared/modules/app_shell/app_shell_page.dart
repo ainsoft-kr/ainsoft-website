@@ -12,8 +12,8 @@ import '/modules/services/views/services_page.dart';
 import '/modules/solutions/views/solutions_page.dart';
 import 'app_shell_layout.dart';
 
-class SiteShellPage extends StatelessWidget {
-  const SiteShellPage({super.key});
+class AppShellPage extends StatelessWidget {
+  const AppShellPage({super.key});
 
   @override
   Widget build(BuildContext context) {

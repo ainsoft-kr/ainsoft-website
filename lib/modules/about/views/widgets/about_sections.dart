@@ -153,7 +153,7 @@ class AboutFounderSection extends StatelessWidget {
       child: AspectRatio(
         aspectRatio: 4 / 5,
         child: Image.asset(
-          AssetsManager.founderPortraitPath,
+          AppAssets.founderPortraitPath,
           fit: BoxFit.cover,
           semanticLabel: profile.name,
         ),

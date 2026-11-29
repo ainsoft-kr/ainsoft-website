@@ -349,7 +349,7 @@ void main() {
             w is Image &&
             w.image is AssetImage &&
             (w.image as AssetImage).assetName ==
-                AssetsManager.founderPortraitPath,
+                AppAssets.founderPortraitPath,
       );
       expect(portraitFinder, findsOneWidget);
 

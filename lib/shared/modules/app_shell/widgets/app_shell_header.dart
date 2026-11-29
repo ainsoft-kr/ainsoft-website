@@ -422,7 +422,7 @@ class BrandMark extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SvgPicture.asset(
-              AssetsManager.logoPath,
+              AppAssets.logoPath,
               width: size,
               height: size,
               colorFilter: const ColorFilter.mode(_ink, BlendMode.srcIn),
