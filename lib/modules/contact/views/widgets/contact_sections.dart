@@ -1,116 +1,243 @@
 import 'package:flutter/material.dart';
-import '/core/routing/route_manager.dart';
-import '/modules/contact/controllers/contact_view_model.dart';
-import '/modules/home/models/corporate_content_models.dart';
-import '/modules/home/widgets/corporate_page_components.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-class ContactOverviewSection extends StatelessWidget {
-  const ContactOverviewSection({super.key});
+import '/modules/contact/data/contact_content.dart';
+import '/modules/locale/data/services/localization_service.dart';
+import '/shared/design/app_font_config.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    final controller = ContactViewModel();
+const _ink = Color(0xFF0F2A2B);
+const _ink2 = Color(0xFF224142);
+const _muted = Color(0xFF536D6D);
+const _sand = Color(0xFFEFE6D8);
+const _surface = Color(0xFFFFFFFF);
+const _line = Color(0x1A0F2A2B);
 
-    return CorporatePageSection(
-      label: 'Contact',
-      title: '도입 상담, PoC, 협업 제안을 바로 시작할 수 있습니다.',
-      description:
-          '운영 자동화, 지식검색, 또는 두 제품의 조합이 필요한 경우 현재 상황과 목표를 기준으로 가장 적합한 방향을 함께 정리합니다.',
-      child: _InfoCards(cards: controller.contactCards),
+TextStyle _panelTextStyle({
+  required double fontSize,
+  FontWeight fontWeight = FontWeight.w400,
+  Color color = _ink,
+  double? height,
+}) {
+  if (LocalizationService.isKorean) {
+    return TextStyle(
+      fontFamily: 'Noto Sans KR',
+      fontFamilyFallback: appFontFallback,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
     );
   }
+  return GoogleFonts.dmSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+    height: height,
+  ).copyWith(fontFamilyFallback: appFontFallback);
 }
 
-class ContactChannelsSection extends StatelessWidget {
-  const ContactChannelsSection({super.key});
+class ContactDirectPanel extends StatelessWidget {
+  const ContactDirectPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = ContactViewModel();
+    Localizations.maybeLocaleOf(context);
+    final checklist = <({String number, String title, String description})>[
+      (
+        number: '01',
+        title: LocalizationService.pick(ko: '적용 업무', en: 'Target workflow'),
+        description: LocalizationService.pick(
+          ko: '자동화하거나 AI를 적용하려는 반복 업무나 장애 대응 흐름',
+          en: 'The recurring operational task or incident flow you want to improve',
+        ),
+      ),
+      (
+        number: '02',
+        title: LocalizationService.pick(ko: '현재 환경', en: 'Current environment'),
+        description: LocalizationService.pick(
+          ko: '사용 중인 도구(Slack, 이메일 등)와 온프레미스·보안 제약 조건',
+          en: 'Existing tools (Slack, email, internal systems) and on-prem policies',
+        ),
+      ),
+      (
+        number: '03',
+        title: LocalizationService.pick(ko: '희망 일정', en: 'Target timeline'),
+        description: LocalizationService.pick(
+          ko: '데모·PoC 검토 시기나 예상 도입 일정',
+          en: 'When you plan to evaluate a demo, run a PoC, or deploy',
+        ),
+      ),
+    ];
 
-    return CorporatePageSection(
-      label: 'Channels',
-      title: '이런 주제로 상담을 많이 시작합니다.',
-      description:
-          '운영 자동화, 지식검색, 통합 시나리오 중 어디에서부터 시작할지 정하면 더 빠르게 필요한 제품과 구조를 제안할 수 있습니다.',
-      dark: true,
-      actionLabel: 'About 보기',
-      actionRoute: RouteManager.aboutRoute,
-      child: _InfoCards(cards: controller.channelCards),
-    );
-  }
-}
-
-class ContactChecklistSection extends StatelessWidget {
-  const ContactChecklistSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = ContactViewModel();
-
-    return CorporatePageSection(
-      label: 'Checklist',
-      title: '이 세 가지만 정리되면 상담이 더 빨라집니다.',
-      description:
-          '적용하려는 업무 흐름, 현재 운영 환경, 희망 일정을 알려주시면 제품 구성과 도입 방향을 더 구체적으로 제안할 수 있습니다.',
-      child: _MetricCards(metrics: controller.checklistMetrics),
-    );
-  }
-}
-
-class ContactActionSection extends StatelessWidget {
-  const ContactActionSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const CorporateActionBanner(
-      title: 'AINSOFT와 함께 운영 자동화와 지식검색 전략을 설계해보세요.',
-      description:
-          '제품 소개부터 PoC 방향, 통합 시나리오까지 현재 환경에 맞는 현실적인 도입 방안을 함께 제안합니다.',
-      primaryLabel: '홈으로 이동',
-      primaryRoute: RouteManager.initialRoute,
-      secondaryLabel: 'Products 보기',
-      secondaryRoute: RouteManager.productsRoute,
-    );
-  }
-}
-
-class _InfoCards extends StatelessWidget {
-  const _InfoCards({required this.cards});
-
-  final List<CorporateInfoCardData> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final card in cards)
-          CorporateInfoCard(
-            title: card.title,
-            body: card.body,
-            accentLabel: card.accentLabel,
-            dark: card.dark,
+        Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: _surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _line),
           ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                LocalizationService.pick(ko: '직접 연락하기', en: 'Direct Contact'),
+                style: _panelTextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: _ink,
+                ),
+              ),
+              const SizedBox(height: 16),
+              _ContactChannelRow(
+                label: LocalizationService.pick(ko: '이메일', en: 'Email'),
+                value: ContactContent.directEmail,
+              ),
+              const SizedBox(height: 12),
+              _ContactChannelRow(
+                label: LocalizationService.pick(ko: '전화', en: 'Phone'),
+                value: ContactContent.directPhone,
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: _sand,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  LocalizationService.pick(
+                    ko: '확인 후 1영업일 이내 회신',
+                    en: 'Reply within 1 business day',
+                  ),
+                  style: _panelTextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: _ink,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                LocalizationService.pick(
+                  ko: '전라남도 나주시 그린로 154',
+                  en: '154, Green-ro, Naju-si, Jeollanam-do, Republic of Korea',
+                ),
+                style: _panelTextStyle(
+                  fontSize: 14,
+                  color: _muted,
+                  height: 1.55,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: _surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                LocalizationService.pick(
+                  ko: '적어주시면 상담이 더 빨라집니다',
+                  en: 'Helpful details to include',
+                ),
+                style: _panelTextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: _ink,
+                ),
+              ),
+              const SizedBox(height: 16),
+              for (var i = 0; i < checklist.length; i++) ...[
+                if (i > 0) const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      checklist[i].number,
+                      style: GoogleFonts.spaceGrotesk(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: _muted,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            checklist[i].title,
+                            style: _panelTextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: _ink,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            checklist[i].description,
+                            style: _panelTextStyle(
+                              fontSize: 14,
+                              color: _muted,
+                              height: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }
 }
 
-class _MetricCards extends StatelessWidget {
-  const _MetricCards({required this.metrics});
+class _ContactChannelRow extends StatelessWidget {
+  const _ContactChannelRow({required this.label, required this.value});
 
-  final List<CorporateMetricData> metrics;
+  final String label;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
-    return CorporateResponsiveWrap(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final metric in metrics)
-          CorporateMetricCard(
-            value: metric.value,
-            label: metric.label,
-            dark: metric.dark,
+        Text(
+          label,
+          style: _panelTextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: _muted,
           ),
+        ),
+        const SizedBox(height: 2),
+        SelectableText(
+          value,
+          style: GoogleFonts.spaceGrotesk(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: _ink2,
+          ).copyWith(fontFamilyFallback: appFontFallback),
+        ),
       ],
     );
   }

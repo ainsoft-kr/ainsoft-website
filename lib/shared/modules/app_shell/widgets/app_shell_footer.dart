@@ -2,13 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '/core/routing/route_manager.dart';
+import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
 import '../app_shell_responsive.dart';
+
+const _ink = Color(0xFF0F2A2B);
+const _onInk = Color(0xFFF7F2EA);
+const _onInkMuted = Color(0xFFBFD0C8);
 
 void _scrollShellToTop(BuildContext context) {
   final controller = PrimaryScrollController.maybeOf(context);
   if (controller == null || !controller.hasClients) return;
   controller.jumpTo(0);
+}
+
+TextStyle _footerTextStyle({
+  required double fontSize,
+  FontWeight fontWeight = FontWeight.w400,
+  Color color = _onInkMuted,
+  double? height,
+}) {
+  if (LocalizationService.isKorean) {
+    return TextStyle(
+      fontFamily: 'Noto Sans KR',
+      fontFamilyFallback: appFontFallback,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
+    );
+  }
+  return GoogleFonts.dmSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+    height: height,
+  ).copyWith(fontFamilyFallback: appFontFallback);
 }
 
 class AppShellFooter extends StatelessWidget {
@@ -23,33 +52,29 @@ class AppShellFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: responsive.sectionPadding.copyWith(
-        bottom: responsive.isMobile ? 20 : 28,
-      ),
+    Localizations.maybeLocaleOf(context);
+    return Container(
+      width: double.infinity,
+      color: _ink,
       child: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: responsive.maxContentWidth),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(responsive.cardPadding),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0F2A2B),
-              borderRadius: BorderRadius.circular(
-                responsive.isMobile ? 22 : 28,
-              ),
+          constraints: const BoxConstraints(maxWidth: 1120),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: responsive.isMobile ? 16 : 32,
+              vertical: responsive.isMobile ? 48 : 64,
             ),
             child: responsive.isBrowser
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Expanded(flex: 3, child: FooterBrandBlock()),
-                      SizedBox(width: responsive.gap),
+                      const SizedBox(width: 32),
                       Expanded(
                         flex: 2,
                         child: FooterLinkBlock(currentRoute: currentRoute),
                       ),
-                      SizedBox(width: responsive.gap),
+                      const SizedBox(width: 32),
                       const Expanded(flex: 2, child: FooterContactBlock()),
                     ],
                   )
@@ -57,9 +82,9 @@ class AppShellFooter extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const FooterBrandBlock(),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 28),
                       FooterLinkBlock(currentRoute: currentRoute),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 28),
                       const FooterContactBlock(),
                     ],
                   ),
@@ -75,33 +100,33 @@ class FooterBrandBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'AINSOFT',
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 24,
+            fontSize: 22,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFFF7F2EA),
+            color: _onInk,
           ).copyWith(fontFamilyFallback: appFontFallback),
         ),
         const SizedBox(height: 12),
         Text(
-          'AINSOFT는 운영 자동화, 지식검색, 멀티모달 AI 서비스를 연결해 제조와 조선 현장의 문제를 더 현실적인 구조로 해결합니다.',
-          style: GoogleFonts.dmSans(
-            fontSize: 14,
-            height: 1.7,
-            color: const Color(0xFFD7E2DC),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          LocalizationService.pick(
+            ko: '운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장 맞춤 AI 구축 서비스를 제공합니다.',
+            en: 'Ops automation products (AISOpsFlow · Ainsoft RAG) and custom on-premises AI delivery.',
+          ),
+          style: _footerTextStyle(fontSize: 14, height: 1.65),
         ),
         const SizedBox(height: 14),
         Text(
-          '사업자등록번호 206-29-47109',
-          style: GoogleFonts.dmSans(
-            fontSize: 13,
-            color: const Color(0xFFD7E2DC),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          LocalizationService.pick(
+            ko: '사업자등록번호 206-29-47109',
+            en: 'Business Reg. No. 206-29-47109',
+          ),
+          style: _footerTextStyle(fontSize: 13),
         ),
       ],
     );
@@ -115,25 +140,40 @@ class FooterLinkBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     final links = <({String label, String route})>[
-      (label: 'Home', route: RouteManager.initialRoute),
-      (label: 'About', route: RouteManager.aboutRoute),
-      (label: 'Products', route: RouteManager.productsRoute),
-      (label: 'Solutions', route: RouteManager.solutionsRoute),
-      (label: 'Services', route: RouteManager.servicesRoute),
-      (label: 'Post', route: RouteManager.postsRoute),
+      (
+        label: LocalizationService.pick(ko: '제품', en: 'Products'),
+        route: RouteManager.productsRoute,
+      ),
+      (
+        label: LocalizationService.pick(ko: 'AI 구축', en: 'AI Services'),
+        route: RouteManager.servicesRoute,
+      ),
+      (
+        label: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
+        route: RouteManager.solutionsRoute,
+      ),
+      (
+        label: LocalizationService.pick(ko: '기술 블로그', en: 'Blog'),
+        route: RouteManager.postsRoute,
+      ),
+      (
+        label: LocalizationService.pick(ko: '회사 소개', en: 'About'),
+        route: RouteManager.aboutRoute,
+      ),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quick Links',
-          style: GoogleFonts.spaceGrotesk(
-            fontSize: 18,
+          LocalizationService.pick(ko: '메뉴', en: 'Navigation'),
+          style: _footerTextStyle(
+            fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFFF7F2EA),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+            color: _onInk,
+          ),
         ),
         const SizedBox(height: 12),
         for (final link in links)
@@ -142,18 +182,32 @@ class FooterLinkBlock extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: InkWell(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(6),
                 onTap: () => _navigate(context, link.route),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
-                  child: Text(
-                    link.label,
-                    style: GoogleFonts.dmSans(
-                      color: _isActive(link.route)
-                          ? const Color(0xFFC86E42)
-                          : const Color(0xFFD7E2DC),
-                      fontWeight: FontWeight.w600,
-                    ).copyWith(fontFamilyFallback: appFontFallback),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 6,
+                    horizontal: 2,
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.only(bottom: 1),
+                    decoration: _isActive(link.route)
+                        ? const BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: _onInk, width: 1.5),
+                            ),
+                          )
+                        : null,
+                    child: Text(
+                      link.label,
+                      style: _footerTextStyle(
+                        fontSize: 14,
+                        fontWeight: _isActive(link.route)
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: _isActive(link.route) ? _onInk : _onInkMuted,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -164,10 +218,6 @@ class FooterLinkBlock extends StatelessWidget {
   }
 
   bool _isActive(String route) {
-    if (route == RouteManager.initialRoute) {
-      return currentRoute == RouteManager.initialRoute ||
-          currentRoute == RouteManager.homeRoute;
-    }
     return currentRoute == route ||
         (route == RouteManager.postsRoute &&
             currentRoute.startsWith('${RouteManager.postsRoute}/'));
@@ -176,10 +226,6 @@ class FooterLinkBlock extends StatelessWidget {
   void _navigate(BuildContext context, String route) {
     if (_isActive(route)) {
       _scrollShellToTop(context);
-      return;
-    }
-    if (route == RouteManager.initialRoute) {
-      RouteManager.toInitial();
       return;
     }
     RouteManager.offAll(route);
@@ -191,37 +237,35 @@ class FooterContactBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Contact',
-          style: GoogleFonts.spaceGrotesk(
-            fontSize: 18,
+          LocalizationService.pick(ko: '연락처', en: 'Contact'),
+          style: _footerTextStyle(
+            fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFFF7F2EA),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+            color: _onInk,
+          ),
         ),
         const SizedBox(height: 12),
-        Text(
+        SelectableText(
           'admin@ain.ai.kr',
-          style: GoogleFonts.dmSans(
-            color: const Color(0xFFD7E2DC),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          style: _footerTextStyle(fontSize: 14),
         ),
         const SizedBox(height: 8),
-        Text(
+        SelectableText(
           '+82 10-2146-0818',
-          style: GoogleFonts.dmSans(
-            color: const Color(0xFFD7E2DC),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          style: _footerTextStyle(fontSize: 14),
         ),
         const SizedBox(height: 8),
         Text(
-          '154, Green-ro, Naju-si, Jeollanam-do, Republic of Korea',
-          style: GoogleFonts.dmSans(
-            color: const Color(0xFFD7E2DC),
-          ).copyWith(fontFamilyFallback: appFontFallback),
+          LocalizationService.pick(
+            ko: '전라남도 나주시 그린로 154',
+            en: '154, Green-ro, Naju-si, Jeollanam-do, Republic of Korea',
+          ),
+          style: _footerTextStyle(fontSize: 14, height: 1.55),
         ),
       ],
     );

@@ -6,12 +6,19 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('LocalizationService', () {
-    tearDown(() => LocalizationService.changeLocale('en'));
+    tearDown(() => LocalizationService.changeLocale('ko'));
 
-    group('tr', () {
-      test('returns the English string for a known key', () {
+    group('tr & pick', () {
+      test('returns Korean and English strings for known keys', () {
+        LocalizationService.changeLocale('ko');
+        expect(LocalizationService.tr('buttons.confirm'), '확인');
+        expect(LocalizationService.isKorean, isTrue);
+        expect(LocalizationService.pick(ko: '도입 문의', en: 'Contact'), '도입 문의');
+
         LocalizationService.changeLocale('en');
         expect(LocalizationService.tr('buttons.confirm'), 'Confirm');
+        expect(LocalizationService.isKorean, isFalse);
+        expect(LocalizationService.pick(ko: '도입 문의', en: 'Contact'), 'Contact');
       });
 
       test('returns the key itself when it is unknown', () {
@@ -20,154 +27,154 @@ void main() {
     });
 
     group('supportedLocales', () {
-      test('lists every translation table', () {
+      test('contains Korean and English without Arabic', () {
+        final codes = LocalizationService.supportedLocales
+            .map((l) => l.languageCode)
+            .toList();
+        expect(codes, containsAll(['ko', 'en']));
+        expect(codes, isNot(contains('ar')));
+      });
+    });
+
+    group('resolveLanguageCode', () {
+      test('prefers valid saved language code', () {
         expect(
-          LocalizationService.supportedLocales.map((l) => l.languageCode),
-          containsAll(['en', 'ar']),
+          LocalizationService.resolveLanguageCode(
+            savedCode: 'en',
+            platformLanguageCode: 'ko-KR',
+          ),
+          equals('en'),
+        );
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: 'ko',
+            platformLanguageCode: 'en-US',
+          ),
+          equals('ko'),
+        );
+      });
+
+      test('falls back to Korean for invalid saved language code', () {
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: 'ar',
+            platformLanguageCode: 'en-US',
+          ),
+          equals('ko'),
+        );
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: 'invalid',
+            platformLanguageCode: 'en-US',
+          ),
+          equals('ko'),
+        );
+      });
+
+      test('detects platform locale on first visit', () {
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: null,
+            platformLanguageCode: 'ko-KR',
+          ),
+          equals('ko'),
+        );
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: null,
+            platformLanguageCode: 'en-US',
+          ),
+          equals('en'),
+        );
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: null,
+            platformLanguageCode: 'ja-JP',
+          ),
+          equals('en'),
+        );
+      });
+
+      test('defaults to Korean for empty or undefined platform locale', () {
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: null,
+            platformLanguageCode: '',
+          ),
+          equals('ko'),
+        );
+        expect(
+          LocalizationService.resolveLanguageCode(
+            savedCode: null,
+            platformLanguageCode: 'und',
+          ),
+          equals('ko'),
         );
       });
     });
 
     group('savedLanguageCode', () {
-      test('returns fallback locale code when no saved preference', () {
-        // When no language is saved, should return fallback (English)
-        final code = LocalizationService.savedLanguageCode;
-        expect(code, equals('en'));
+      test('falls through to platform locale when storage is unavailable', () {
+        final expected = LocalizationService.resolveLanguageCode(
+          savedCode: null,
+          platformLanguageCode:
+              WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+        );
+        expect(LocalizationService.savedLanguageCode, equals(expected));
       });
 
       test('validates saved code against supported languages', () {
-        // The service should validate against supported translations
         final code = LocalizationService.savedLanguageCode;
-        final supportedCodes = LocalizationService.translations.keys;
-        expect(supportedCodes.contains(code), isTrue);
+        expect(LocalizationService.translations.containsKey(code), isTrue);
       });
     });
 
     group('fallbackLocale', () {
-      test('is set to English', () {
-        expect(LocalizationService.fallbackLocale, equals(const Locale('en')));
+      test('is set to Korean', () {
+        expect(LocalizationService.fallbackLocale, equals(const Locale('ko')));
       });
     });
 
     group('keys', () {
-      test('contains English translations', () {
+      test('contains Korean and English translations with matching keys', () {
+        expect(LocalizationService.translations.containsKey('ko'), isTrue);
         expect(LocalizationService.translations.containsKey('en'), isTrue);
-      });
+        expect(LocalizationService.translations.containsKey('ar'), isFalse);
 
-      test('contains Arabic translations', () {
-        expect(LocalizationService.translations.containsKey('ar'), isTrue);
-      });
-
-      test('English translations are not empty', () {
-        final enTranslations = LocalizationService.translations['en'];
-        expect(enTranslations, isNotNull);
-        expect(enTranslations!.isNotEmpty, isTrue);
-      });
-
-      test('Arabic translations are not empty', () {
-        final arTranslations = LocalizationService.translations['ar'];
-        expect(arTranslations, isNotNull);
-        expect(arTranslations!.isNotEmpty, isTrue);
-      });
-
-      test('both languages have same keys', () {
+        final koKeys = LocalizationService.translations['ko']!.keys.toSet();
         final enKeys = LocalizationService.translations['en']!.keys.toSet();
-        final arKeys = LocalizationService.translations['ar']!.keys.toSet();
 
-        // Check if all English keys exist in Arabic
-        expect(
-          arKeys.containsAll(enKeys),
-          isTrue,
-          reason: 'Arabic translations should contain all English keys',
-        );
-
-        // Check if all Arabic keys exist in English
-        expect(
-          enKeys.containsAll(arKeys),
-          isTrue,
-          reason: 'English translations should contain all Arabic keys',
-        );
+        expect(koKeys, isNotEmpty);
+        expect(enKeys, isNotEmpty);
+        expect(koKeys, equals(enKeys));
       });
     });
 
     group('changeLocale', () {
       test('ignores invalid language codes', () {
-        // Should not throw when given invalid code
+        LocalizationService.changeLocale('ko');
         expect(
           () => LocalizationService.changeLocale('invalid'),
           returnsNormally,
         );
+        expect(LocalizationService.locale, equals(const Locale('ko')));
       });
 
-      test('accepts valid language codes', () {
-        // Should not throw when given valid codes
+      test('accepts ko and en', () {
+        expect(() => LocalizationService.changeLocale('ko'), returnsNormally);
+        expect(LocalizationService.locale, equals(const Locale('ko')));
         expect(() => LocalizationService.changeLocale('en'), returnsNormally);
-        expect(() => LocalizationService.changeLocale('ar'), returnsNormally);
+        expect(LocalizationService.locale, equals(const Locale('en')));
       });
     });
 
     group('init', () {
       test('does not throw when called multiple times', () {
-        // Should be idempotent
         expect(() {
           LocalizationService.init();
           LocalizationService.init();
           LocalizationService.init();
         }, returnsNormally);
-      });
-    });
-
-    group('Translation keys', () {
-      test('app name key exists in both languages', () {
-        expect(
-          LocalizationService.translations['en']!.containsKey('app.name'),
-          isTrue,
-        );
-        expect(
-          LocalizationService.translations['ar']!.containsKey('app.name'),
-          isTrue,
-        );
-      });
-
-      test('auth input keys exist', () {
-        final enKeys = LocalizationService.translations['en']!;
-
-        expect(enKeys.containsKey('auth.inputs.username'), isTrue);
-        expect(enKeys.containsKey('auth.inputs.email'), isTrue);
-        expect(enKeys.containsKey('auth.inputs.password'), isTrue);
-        expect(enKeys.containsKey('auth.inputs.phone'), isTrue);
-      });
-
-      test('validation message keys exist', () {
-        final enKeys = LocalizationService.translations['en']!;
-
-        expect(enKeys.containsKey('validations.email.empty'), isTrue);
-        expect(enKeys.containsKey('validations.email.notValid'), isTrue);
-        expect(enKeys.containsKey('validations.password.empty'), isTrue);
-      });
-
-      test('error message keys exist', () {
-        final enKeys = LocalizationService.translations['en']!;
-
-        expect(enKeys.containsKey('errors.generic'), isTrue);
-        expect(enKeys.containsKey('errors.network'), isTrue);
-        expect(enKeys.containsKey('errors.noInternet'), isTrue);
-      });
-
-      test('page title keys exist', () {
-        final enKeys = LocalizationService.translations['en']!;
-
-        expect(enKeys.containsKey('pages.home.title'), isTrue);
-        expect(enKeys.containsKey('pages.login.title'), isTrue);
-        expect(enKeys.containsKey('pages.register.title'), isTrue);
-      });
-
-      test('button label keys exist', () {
-        final enKeys = LocalizationService.translations['en']!;
-
-        expect(enKeys.containsKey('buttons.confirm'), isTrue);
-        expect(enKeys.containsKey('buttons.login'), isTrue);
-        expect(enKeys.containsKey('buttons.register'), isTrue);
       });
     });
   });

@@ -1,18 +1,79 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '/core/routing/route_manager.dart';
+import '/modules/locale/controllers/localization_view_model.dart';
+import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
 import '/shared/design/design.dart';
 import '../app_shell_responsive.dart';
 import 'contact_button.dart';
+
+const _ink = Color(0xFF0F2A2B);
+const _ink2 = Color(0xFF224142);
+const _muted = Color(0xFF536D6D);
+const _cream = Color(0xFFF7F2EA);
+const _line = Color(0x1A0F2A2B);
 
 void _scrollShellToTop(BuildContext context) {
   final controller = PrimaryScrollController.maybeOf(context);
   if (controller == null || !controller.hasClients) return;
   controller.jumpTo(0);
 }
+
+LocalizationViewModel? _maybeLocaleViewModel() {
+  try {
+    return inject<LocalizationViewModel>();
+  } catch (_) {
+    return null;
+  }
+}
+
+TextStyle _shellTextStyle({
+  required double fontSize,
+  required FontWeight fontWeight,
+  required Color color,
+}) {
+  if (LocalizationService.isKorean) {
+    return TextStyle(
+      fontFamily: 'Noto Sans KR',
+      fontFamilyFallback: appFontFallback,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+    );
+  }
+  return GoogleFonts.dmSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    color: color,
+  ).copyWith(fontFamilyFallback: appFontFallback);
+}
+
+List<AppShellNavItem> _primaryNavItems() => [
+  AppShellNavItem(
+    label: LocalizationService.pick(ko: '제품', en: 'Products'),
+    route: RouteManager.productsRoute,
+  ),
+  AppShellNavItem(
+    label: LocalizationService.pick(ko: 'AI 구축', en: 'AI Services'),
+    route: RouteManager.servicesRoute,
+  ),
+  AppShellNavItem(
+    label: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
+    route: RouteManager.solutionsRoute,
+  ),
+  AppShellNavItem(
+    label: LocalizationService.pick(ko: '기술 블로그', en: 'Blog'),
+    route: RouteManager.postsRoute,
+  ),
+  AppShellNavItem(
+    label: LocalizationService.pick(ko: '회사 소개', en: 'About'),
+    route: RouteManager.aboutRoute,
+  ),
+];
 
 class AppShellHeader extends StatelessWidget {
   const AppShellHeader({super.key, required this.currentRoute});
@@ -21,97 +82,185 @@ class AppShellHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
-    final items = <AppShellNavItem>[
-      const AppShellNavItem(label: 'Home', route: RouteManager.initialRoute),
-      const AppShellNavItem(label: 'About', route: RouteManager.aboutRoute),
-      const AppShellNavItem(
-        label: 'Products',
-        route: RouteManager.productsRoute,
-      ),
-      const AppShellNavItem(
-        label: 'Solutions',
-        route: RouteManager.solutionsRoute,
-      ),
-      const AppShellNavItem(
-        label: 'Services',
-        route: RouteManager.servicesRoute,
-      ),
-      const AppShellNavItem(
-        label: 'Post',
-        route: RouteManager.postsRoute,
-      ),
-    ];
+    final items = _primaryNavItems();
 
-    return Padding(
-      padding: responsive.pagePadding.copyWith(
-        bottom: responsive.isMobile ? 10 : 12,
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: _cream,
+        border: Border(bottom: BorderSide(color: _line)),
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: responsive.maxContentWidth),
-          child: Container(
+          constraints: const BoxConstraints(maxWidth: 1120),
+          child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: responsive.isMobile ? 14 : 18,
-              vertical: responsive.isMobile ? 12 : 14,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.84),
-              borderRadius: BorderRadius.circular(
-                responsive.isMobile ? 18 : 24,
-              ),
-              border: Border.all(
-                color: const Color(0xFF0F2A2B).withValues(alpha: 0.08),
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x140F2A2B),
-                  blurRadius: 30,
-                  offset: Offset(0, 12),
-                ),
-              ],
+              horizontal: responsive.isMobile ? 16 : 32,
+              vertical: 12,
             ),
             child: responsive.isBrowser
                 ? Row(
                     children: [
                       const BrandMark(isMobile: false),
-                      const Spacer(),
-                      for (final item in items)
-                        AppShellNavLink(
-                          label: item.label,
-                          active: _isActive(item.route),
-                          onTap: () => _navigate(context, item.route),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final item in items) ...[
+                                  AppShellNavLink(
+                                    label: item.label,
+                                    active: _isActive(item.route),
+                                    onTap: () => _navigate(context, item.route),
+                                  ),
+                                  const SizedBox(width: 4),
+                                ],
+                                const SizedBox(width: 8),
+                                const LanguageToggle(),
+                                const SizedBox(width: 12),
+                                const ContactButton(
+                                  fullWidth: false,
+                                  compact: true,
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                      const SizedBox(width: 10),
-                      const ContactButton(fullWidth: false),
+                      ),
                     ],
                   )
-                : Column(
+                : Row(
                     children: [
-                      Row(
-                        children: [
-                          BrandMark(isMobile: responsive.isMobile),
-                          const Spacer(),
-                          PopupMenuButton<String>(
-                            tooltip: 'Open navigation',
-                            onSelected: (route) => _navigate(context, route),
-                            itemBuilder: (context) => [
-                              for (final item in items)
-                                PopupMenuItem<String>(
-                                  value: item.route,
-                                  child: Text(item.label),
-                                ),
-                            ],
-                          ),
-                        ],
+                      BrandMark(isMobile: responsive.isMobile),
+                      const Spacer(),
+                      const ContactButton(fullWidth: false, compact: true),
+                      const SizedBox(width: 6),
+                      IconButton(
+                        tooltip: LocalizationService.pick(
+                          ko: '메뉴 열기',
+                          en: 'Open navigation',
+                        ),
+                        onPressed: () => _openMobileMenu(context),
+                        icon: const Icon(Icons.menu, color: _ink),
                       ),
-                      SizedBox(height: responsive.gap),
-                      const ContactButton(fullWidth: true),
                     ],
                   ),
           ),
         ),
       ),
+    );
+  }
+
+  void _openMobileMenu(BuildContext context) {
+    final localeVM = _maybeLocaleViewModel();
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: _cream,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (sheetContext) {
+        Widget buildContent() {
+          final items = [
+            AppShellNavItem(
+              label: LocalizationService.pick(ko: '홈', en: 'Home'),
+              route: RouteManager.initialRoute,
+            ),
+            ..._primaryNavItems(),
+          ];
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      BrandMark(
+                        isMobile: true,
+                        onBeforeNavigate: () =>
+                            Navigator.of(sheetContext).pop(),
+                      ),
+                      const Spacer(),
+                      const LanguageToggle(),
+                      const SizedBox(width: 4),
+                      IconButton(
+                        tooltip: LocalizationService.pick(
+                          ko: '닫기',
+                          en: 'Close',
+                        ),
+                        onPressed: () => Navigator.of(sheetContext).pop(),
+                        icon: const Icon(Icons.close, color: _ink),
+                      ),
+                    ],
+                  ),
+                  const Divider(color: _line, height: 24),
+                  for (final item in items)
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        _navigate(context, item.route);
+                      },
+                      borderRadius: BorderRadius.circular(10),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 12,
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              item.label,
+                              style: _shellTextStyle(
+                                fontSize: 16,
+                                fontWeight: _isActive(item.route)
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: _isActive(item.route) ? _ink : _ink2,
+                              ),
+                            ),
+                            if (_isActive(item.route)) ...[
+                              const SizedBox(width: 8),
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: const BoxDecoration(
+                                  color: _ink,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  ContactButton(
+                    fullWidth: true,
+                    onBeforeNavigate: () => Navigator.of(sheetContext).pop(),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (localeVM == null) return buildContent();
+        return AnimatedBuilder(
+          animation: localeVM,
+          builder: (_, _) => buildContent(),
+        );
+      },
     );
   }
 
@@ -130,45 +279,145 @@ class AppShellHeader extends StatelessWidget {
       _scrollShellToTop(context);
       return;
     }
+    if (route == RouteManager.initialRoute) {
+      RouteManager.toInitial();
+      return;
+    }
     RouteManager.offAll(route);
   }
 }
 
-class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, required this.isMobile});
-
-  final bool isMobile;
+class LanguageToggle extends StatelessWidget {
+  const LanguageToggle({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        _scrollShellToTop(context);
-        RouteManager.toInitial();
-      },
-      borderRadius: BorderRadius.circular(16),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgPicture.asset(
-            AssetsManager.logoPath,
-            height: isMobile ? 22 : 26,
-            colorFilter: const ColorFilter.mode(
-              Color(0xFF0F2A2B),
-              BlendMode.srcIn,
+    Localizations.maybeLocaleOf(context);
+    final isKorean = LocalizationService.isKorean;
+
+    return Semantics(
+      label: LocalizationService.pick(ko: '언어 전환', en: 'Switch language'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        decoration: BoxDecoration(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: _line),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _LanguageOption(
+              label: 'KO',
+              active: isKorean,
+              semanticsLabel: '한국어',
+              onTap: () => _switchTo('ko'),
+            ),
+            const Text(
+              '|',
+              style: TextStyle(fontSize: 12, color: _muted),
+            ),
+            _LanguageOption(
+              label: 'EN',
+              active: !isKorean,
+              semanticsLabel: 'English',
+              onTap: () => _switchTo('en'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _switchTo(String code) {
+    final localeVM = _maybeLocaleViewModel();
+    if (localeVM != null) {
+      localeVM.selectLanguageCode(code);
+    } else {
+      LocalizationService.changeLocale(code);
+    }
+  }
+}
+
+class _LanguageOption extends StatelessWidget {
+  const _LanguageOption({
+    required this.label,
+    required this.active,
+    required this.semanticsLabel,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool active;
+  final String semanticsLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: active,
+      label: semanticsLabel,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(4),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Text(
+            label,
+            style: GoogleFonts.spaceGrotesk(
+              fontSize: 13,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              color: active ? _ink : _muted,
             ),
           ),
-          const SizedBox(width: 10),
-          Text(
-            'AINSOFT',
-            style: GoogleFonts.spaceGrotesk(
-              fontSize: isMobile ? 16 : 18,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-              color: const Color(0xFF0F2A2B),
-            ).copyWith(fontFamilyFallback: appFontFallback),
-          ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+class BrandMark extends StatelessWidget {
+  const BrandMark({super.key, required this.isMobile, this.onBeforeNavigate});
+
+  final bool isMobile;
+  final VoidCallback? onBeforeNavigate;
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.maybeLocaleOf(context);
+    final size = isMobile ? 22.0 : 24.0;
+    return Semantics(
+      button: true,
+      label: LocalizationService.pick(ko: 'AINSOFT 홈', en: 'AINSOFT Home'),
+      child: InkWell(
+        onTap: () {
+          onBeforeNavigate?.call();
+          _scrollShellToTop(context);
+          RouteManager.toInitial();
+        },
+        borderRadius: BorderRadius.circular(8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset(
+              AssetsManager.logoPath,
+              width: size,
+              height: size,
+              colorFilter: const ColorFilter.mode(_ink, BlendMode.srcIn),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              'AINSOFT',
+              style: GoogleFonts.spaceGrotesk(
+                fontSize: isMobile ? 17 : 20,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.6,
+                color: _ink,
+              ).copyWith(fontFamilyFallback: appFontFallback),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -197,12 +446,26 @@ class AppShellNavLink extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       onPressed: onTap,
-      child: Text(
-        label,
-        style: GoogleFonts.dmSans(
-          fontWeight: FontWeight.w700,
-          color: active ? const Color(0xFFC86E42) : const Color(0xFF224142),
-        ).copyWith(fontFamilyFallback: appFontFallback),
+      style: TextButton.styleFrom(
+        foregroundColor: active ? _ink : _ink2,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 2),
+        decoration: active
+            ? const BoxDecoration(
+                border: Border(bottom: BorderSide(color: _ink, width: 2)),
+              )
+            : null,
+        child: Text(
+          label,
+          style: _shellTextStyle(
+            fontSize: 15,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+            color: active ? _ink : _ink2,
+          ),
+        ),
       ),
     );
   }

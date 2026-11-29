@@ -1,7 +1,7 @@
 import '../keys.dart';
 
 const Map<String, String> englishTranslationsMap = {
-  appName: 'App Name',
+  appName: 'AINSOFT',
   tkUsername: 'Username',
   tkEmail: 'Email',
   tkPassword: 'Password',

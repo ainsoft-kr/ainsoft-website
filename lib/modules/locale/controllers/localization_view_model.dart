@@ -10,14 +10,15 @@ class LocalizationViewModel extends ChangeNotifier {
   }
 
   static const List<LanguageModel> supportedLanguages = [
-    LanguageModel('English', 'en', 'GB'),
-    LanguageModel('العربية', 'ar', 'AE'),
+    LanguageModel('한국어', 'ko', 'KR'),
+    LanguageModel('English', 'en', 'US'),
   ];
 
   late LanguageModel _language;
 
   LanguageModel get language => _language;
   Locale get locale => LocalizationService.locale;
+  bool get isKorean => LocalizationService.isKorean;
 
   void _initializeLanguage() {
     final savedCode = LocalizationService.savedLanguageCode;
@@ -31,8 +32,19 @@ class LocalizationViewModel extends ChangeNotifier {
   Future<void> selectLanguage(LanguageModel languageModel) async {
     _language = languageModel;
     LocalizationService.changeLocale(languageModel.code);
-    await initializeDateFormatting(languageModel.code, null);
     notifyListeners();
+    try {
+      await initializeDateFormatting(languageModel.code, null);
+    } catch (_) {
+      // Fall back gracefully without blocking UI update.
+    }
+  }
+
+  Future<void> selectLanguageCode(String code) async {
+    final match = supportedLanguages.where((lang) => lang.code == code);
+    if (match.isEmpty) return;
+    if (_language.code == code && locale.languageCode == code) return;
+    await selectLanguage(match.first);
   }
 
   void onChange(LanguageModel? value) {

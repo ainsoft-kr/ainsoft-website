@@ -9,33 +9,28 @@ void main() {
   group('LocalizationViewModel', () {
     late LocalizationViewModel viewModel;
 
-    setUp(() async {
-      // Initialize LocalizationService (doesn't require storage)
+    setUp(() {
       LocalizationService.init();
-
       viewModel = LocalizationViewModel();
     });
 
     tearDown(() {
       viewModel.dispose();
+      LocalizationService.changeLocale('ko');
     });
 
     group('supportedLanguages', () {
-      test('contains English and Arabic', () {
+      test('contains Korean and English', () {
         expect(LocalizationViewModel.supportedLanguages.length, equals(2));
 
-        final codes = LocalizationViewModel.supportedLanguages.map((l) => l.code).toList();
-        expect(codes, contains('en'));
-        expect(codes, contains('ar'));
-      });
-
-      test('is a static const list', () {
-        // Should be able to access without instance
-        expect(LocalizationViewModel.supportedLanguages, isNotEmpty);
+        final codes = LocalizationViewModel.supportedLanguages
+            .map((l) => l.code)
+            .toList();
+        expect(codes, equals(['ko', 'en']));
       });
 
       test('contains valid LanguageModel objects', () {
-        for (var lang in LocalizationViewModel.supportedLanguages) {
+        for (final lang in LocalizationViewModel.supportedLanguages) {
           expect(lang.name, isNotEmpty);
           expect(lang.code, isNotEmpty);
           expect(lang.countryCode, isNotEmpty);
@@ -43,140 +38,69 @@ void main() {
       });
     });
 
-    group('language property', () {
-      test('returns current language', () {
-        expect(viewModel.language, isA<LanguageModel>());
-      });
+    group('selectLanguage & selectLanguageCode', () {
+      test('switches to English and notifies listeners', () async {
+        var notified = 0;
+        viewModel.addListener(() => notified++);
 
-      test('initial language is from supported languages', () {
-        final languageCodes = LocalizationViewModel.supportedLanguages.map((l) => l.code);
-        expect(languageCodes, contains(viewModel.language.code));
-      });
-    });
-
-    group('selectLanguage', () {
-      test('updates language property', () async {
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
-
-        await viewModel.selectLanguage(arabic);
-
-        expect(viewModel.language.code, equals('ar'));
-        expect(viewModel.language.name, equals('العربية'));
-      });
-
-      test('updates language to English', () async {
-        final english = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'en');
+        final english = LocalizationViewModel.supportedLanguages.firstWhere(
+          (lang) => lang.code == 'en',
+        );
 
         await viewModel.selectLanguage(english);
 
         expect(viewModel.language.code, equals('en'));
         expect(viewModel.language.name, equals('English'));
+        expect(viewModel.isKorean, isFalse);
+        expect(notified, greaterThan(0));
       });
 
-      test('triggers reactive update', () async {
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
+      test('switches back to Korean via selectLanguageCode', () async {
+        await viewModel.selectLanguageCode('en');
+        expect(viewModel.language.code, equals('en'));
 
-        final initialCode = viewModel.language.code;
-
-        await viewModel.selectLanguage(arabic);
-
-        // Verify language was updated (proves reactivity worked)
-        expect(viewModel.language.code, equals('ar'));
-        expect(viewModel.language.code, isNot(equals(initialCode)));
+        await viewModel.selectLanguageCode('ko');
+        expect(viewModel.language.code, equals('ko'));
+        expect(viewModel.language.name, equals('한국어'));
+        expect(viewModel.isKorean, isTrue);
       });
     });
 
-    group('onChange', () {
-      test('updates language when valid value provided', () {
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
+    group('onChange, saveLanguageChange & dismiss', () {
+      test('updates language on onChange and reverts on dismiss', () async {
+        await viewModel.selectLanguageCode('ko');
+        final english = LocalizationViewModel.supportedLanguages.firstWhere(
+          (lang) => lang.code == 'en',
+        );
 
-        viewModel.onChange(arabic);
-
-        expect(viewModel.language.code, equals('ar'));
-      });
-
-      test('does nothing when null provided', () {
-        final initialCode = viewModel.language.code;
+        viewModel.onChange(english);
+        expect(viewModel.language.code, equals('en'));
 
         viewModel.onChange(null);
+        expect(viewModel.language.code, equals('en'));
 
-        expect(viewModel.language.code, equals(initialCode));
-      });
-    });
-
-    group('saveLanguageChange', () {
-      test('persists current language selection', () {
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
-
-        viewModel.onChange(arabic);
-        viewModel.saveLanguageChange();
-
-        // After save, the language should be persisted
-        // We can't easily verify PreferencesStorage in tests without mocking,
-        // but we can verify the method executes without error
-        expect(() => viewModel.saveLanguageChange(), returnsNormally);
-      });
-    });
-
-    group('dismiss', () {
-      test('reverts to current locale language', () {
-        // Change to Arabic
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
-        viewModel.onChange(arabic);
-
-        // Dismiss should revert to current locale
         viewModel.dismiss();
-
-        // Language should be from supported languages
-        final languageCodes = LocalizationViewModel.supportedLanguages.map((l) => l.code);
-        expect(languageCodes, contains(viewModel.language.code));
+        expect(viewModel.language.code, equals('ko'));
       });
 
-      test('does not throw when current locale is unavailable', () {
-        // Should handle edge case gracefully with orElse fallback
-        expect(() => viewModel.dismiss(), returnsNormally);
+      test('saveLanguageChange updates active locale without throwing', () {
+        final english = LocalizationViewModel.supportedLanguages.firstWhere(
+          (lang) => lang.code == 'en',
+        );
+
+        viewModel.onChange(english);
+        expect(() => viewModel.saveLanguageChange(), returnsNormally);
+        expect(LocalizationService.locale.languageCode, equals('en'));
       });
     });
 
     group('initialization', () {
-      test('constructor sets up language from saved preferences', () {
-        // The ViewModel should initialize with saved or default language
-        expect(viewModel.language, isNotNull);
-        expect(viewModel.language.code, isNotEmpty);
-      });
-
-      test('defaults to first supported language if no saved preference', () {
-        final newViewModel = LocalizationViewModel();
-        addTearDown(newViewModel.dispose);
-
-        // Should have a valid language set
-        expect(newViewModel.language, isNotNull);
-
-        final languageCodes = LocalizationViewModel.supportedLanguages.map((l) => l.code);
-        expect(languageCodes, contains(newViewModel.language.code));
-      });
-    });
-
-    group('reactivity', () {
-      test('language is observable', () {
-        // The language property should be reactive
+      test('initializes with supported LanguageModel', () {
         expect(viewModel.language, isA<LanguageModel>());
-
-        final initialCode = viewModel.language.code;
-
-        final arabic = LocalizationViewModel.supportedLanguages
-            .firstWhere((lang) => lang.code == 'ar');
-        viewModel.onChange(arabic);
-
-        // Verify change was applied (proves reactivity)
-        expect(viewModel.language.code, equals('ar'));
-        expect(viewModel.language.code, isNot(equals(initialCode)));
+        final codes = LocalizationViewModel.supportedLanguages.map(
+          (l) => l.code,
+        );
+        expect(codes, contains(viewModel.language.code));
       });
     });
   });
