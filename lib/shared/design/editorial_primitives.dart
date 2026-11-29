@@ -18,8 +18,10 @@ abstract final class EditorialColors {
   static const accent = Color(0xFFC86E42);
   static const onInk = Color(0xFFF7F2EA);
   static const onInkMuted = Color(0xFFBFD0C8);
-  static const line = Color(0x1A0F2A2B);
+  static const line = Color(0x140F2A2B);
   static const lineOnInk = Color(0x29F7F2EA);
+  static const shadow = Color(0x140F2A2B);
+  static const shadowDark = Color(0x1C0F2A2B);
 }
 
 TextStyle editorialTextStyle({
@@ -79,31 +81,75 @@ class EditorialSectionBand extends StatelessWidget {
     required this.backgroundColor,
     required this.child,
     this.isHero = false,
+    this.compact = false,
   });
 
   final Color backgroundColor;
   final Widget child;
   final bool isHero;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final responsive = CorporateResponsive.of(context);
-    final horizontal = responsive.isMobile ? 16.0 : 32.0;
-    final top = isHero
-        ? (responsive.isBrowser ? 112.0 : 72.0)
-        : (responsive.isBrowser ? 104.0 : 72.0);
-    final bottom = isHero
-        ? (responsive.isBrowser ? 112.0 : 76.0)
-        : (responsive.isBrowser ? 104.0 : 72.0);
+    final gutter = responsive.isMobile ? 16.0 : 32.0;
 
-    return Container(
-      width: double.infinity,
-      color: backgroundColor,
+    if (isHero) {
+      final top = compact
+          ? (responsive.isBrowser ? 52.0 : 32.0)
+          : (responsive.isBrowser ? 88.0 : 48.0);
+      final bottom = compact
+          ? (responsive.isBrowser ? 36.0 : 24.0)
+          : (responsive.isBrowser ? 64.0 : 40.0);
+
+      return SizedBox(
+        width: double.infinity,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1120),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(gutter, top, gutter, bottom),
+              child: child,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final isDark = backgroundColor == EditorialColors.ink;
+    final verticalMargin = responsive.isMobile ? 12.0 : 16.0;
+    final innerHorizontal = responsive.isMobile ? 20.0 : 48.0;
+    final innerVertical = responsive.isMobile ? 36.0 : 56.0;
+    final radius = responsive.isMobile ? 24.0 : 32.0;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: gutter,
+        vertical: verticalMargin,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(horizontal, top, horizontal, bottom),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(
+              horizontal: innerHorizontal,
+              vertical: innerVertical,
+            ),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(radius),
+              border: isDark ? null : Border.all(color: EditorialColors.line),
+              boxShadow: [
+                BoxShadow(
+                  color: isDark
+                      ? EditorialColors.shadowDark
+                      : EditorialColors.shadow,
+                  blurRadius: 30,
+                  offset: const Offset(0, 16),
+                ),
+              ],
+            ),
             child: child,
           ),
         ),
@@ -268,6 +314,7 @@ class EditorialPageHero extends StatelessWidget {
     required this.title,
     required this.lead,
     this.showContactCta = true,
+    this.compact = false,
     this.secondaryLabel,
     this.onSecondaryTap,
   });
@@ -276,6 +323,7 @@ class EditorialPageHero extends StatelessWidget {
   final String title;
   final String lead;
   final bool showContactCta;
+  final bool compact;
   final String? secondaryLabel;
   final VoidCallback? onSecondaryTap;
 
@@ -289,8 +337,9 @@ class EditorialPageHero extends StatelessWidget {
     final hasSecondary = secondaryLabel != null && onSecondaryTap != null;
 
     return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+      backgroundColor: Colors.transparent,
       isHero: true,
+      compact: compact,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

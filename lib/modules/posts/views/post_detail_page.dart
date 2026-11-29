@@ -46,7 +46,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
     final responsive = CorporateResponsive.of(context);
 
     return EditorialSectionBand(
-      backgroundColor: EditorialColors.cream,
+      backgroundColor: Colors.transparent,
       isHero: true,
       child: FutureBuilder<PostModel>(
         future: _postFuture,
@@ -95,8 +95,17 @@ class _PostDetailPageState extends State<PostDetailPage> {
                     padding: EdgeInsets.all(responsive.isMobile ? 20 : 40),
                     decoration: BoxDecoration(
                       color: EditorialColors.surface,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(
+                        responsive.isMobile ? 24 : 32,
+                      ),
                       border: Border.all(color: EditorialColors.line),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: EditorialColors.shadow,
+                          blurRadius: 30,
+                          offset: Offset(0, 16),
+                        ),
+                      ],
                     ),
                     child: SmoothMarkdown(
                       data: post.markdown,

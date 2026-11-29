@@ -8,6 +8,7 @@ import 'package:ainsoft_website/modules/contact/views/widgets/contact_form_secti
 import 'package:ainsoft_website/modules/home/views/home_page.dart';
 import 'package:ainsoft_website/modules/locale/controllers/localization_view_model.dart';
 import 'package:ainsoft_website/modules/locale/data/services/localization_service.dart';
+import 'package:ainsoft_website/shared/modules/app_shell/app_shell_bottom_nav_bar.dart';
 import 'package:ainsoft_website/shared/modules/app_shell/app_shell_layout.dart';
 import 'package:ainsoft_website/shared/modules/app_shell/widgets/app_shell_header.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +112,8 @@ void main() {
       findsOneWidget,
     );
 
-    // No bottom navigation bar
+    // No bottom navigation bar on desktop (>=1024px)
+    expect(find.byType(AppShellBottomNavBar), findsNothing);
     expect(find.byType(BottomNavigationBar), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
 
@@ -140,53 +142,94 @@ void main() {
     expect(find.text('알림이 오면, 다음 일은 워크플로우가 합니다'), findsOneWidget);
   });
 
-  testWidgets('Mobile shell removes bottom bar and opens unified menu', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'Mobile shell shows floating bottom nav bar with 5 tabs and live KO/EN switch',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(
-      _buildShellApp(
-        localeVM: localeVM,
-        currentRoute: RouteManager.initialRoute,
-        child: const HomePage(),
-      ),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        _buildShellApp(
+          localeVM: localeVM,
+          currentRoute: RouteManager.initialRoute,
+          child: const HomePage(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.byType(BottomNavigationBar), findsNothing);
-    expect(find.byType(NavigationBar), findsNothing);
+      final bottomBar = find.byType(AppShellBottomNavBar);
+      expect(bottomBar, findsOneWidget);
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('홈')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('제품')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('AI 구축')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('적용 사례')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('블로그')),
+        findsOneWidget,
+      );
 
-    final header = find.byType(AppShellHeader);
-    expect(
-      find.descendant(of: header, matching: find.text('도입 문의')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: header, matching: find.byIcon(Icons.menu)),
-      findsOneWidget,
-    );
+      final header = find.byType(AppShellHeader);
+      expect(
+        find.descendant(of: header, matching: find.text('도입 문의')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: header, matching: find.byIcon(Icons.menu)),
+        findsOneWidget,
+      );
 
-    await tester.tap(find.byIcon(Icons.menu));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
 
-    expect(find.text('홈'), findsOneWidget);
-    expect(find.text('제품'), findsWidgets);
-    expect(find.text('AI 구축'), findsWidgets);
-    expect(find.text('적용 사례'), findsWidgets);
-    expect(find.text('기술 블로그'), findsWidgets);
-    expect(find.text('회사 소개'), findsWidgets);
-    expect(find.text('KO'), findsOneWidget);
-    expect(find.text('EN'), findsOneWidget);
+      expect(find.text('홈'), findsWidgets);
+      expect(find.text('제품'), findsWidgets);
+      expect(find.text('AI 구축'), findsWidgets);
+      expect(find.text('적용 사례'), findsWidgets);
+      expect(find.text('기술 블로그'), findsWidgets);
+      expect(find.text('회사 소개'), findsWidgets);
+      expect(find.text('KO'), findsOneWidget);
+      expect(find.text('EN'), findsOneWidget);
 
-    // Tapping EN inside open mobile menu sheet updates menu labels live
-    await tester.tap(find.text('EN'));
-    await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Products'), findsWidgets);
-  });
+      // Tapping EN inside open mobile menu sheet updates menu and bottom bar labels live
+      await tester.tap(find.text('EN'));
+      await tester.pumpAndSettle();
+      expect(find.text('Home'), findsWidgets);
+      expect(find.text('Products'), findsWidgets);
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('Home')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('Products')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('AI')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('Cases')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('Blog')),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('Live KO/EN toggle updates Contact copy and preserves scroll offset', (
     tester,

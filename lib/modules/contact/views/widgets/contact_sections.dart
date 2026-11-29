@@ -10,7 +10,8 @@ const _ink2 = Color(0xFF224142);
 const _muted = Color(0xFF536D6D);
 const _sand = Color(0xFFEFE6D8);
 const _surface = Color(0xFFFFFFFF);
-const _line = Color(0x1A0F2A2B);
+const _line = Color(0x140F2A2B);
+const _shadow = Color(0x140F2A2B);
 
 TextStyle _panelTextStyle({
   required double fontSize,
@@ -73,11 +74,18 @@ class ContactDirectPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(26),
           decoration: BoxDecoration(
             color: _surface,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: _line),
+            boxShadow: const [
+              BoxShadow(
+                color: _shadow,
+                blurRadius: 30,
+                offset: Offset(0, 16),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,11 +148,18 @@ class ContactDirectPanel extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(26),
           decoration: BoxDecoration(
             color: _surface,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: _line),
+            boxShadow: const [
+              BoxShadow(
+                color: _shadow,
+                blurRadius: 30,
+                offset: Offset(0, 16),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

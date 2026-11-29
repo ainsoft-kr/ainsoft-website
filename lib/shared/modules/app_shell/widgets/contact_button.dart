@@ -52,9 +52,11 @@ class ContactButton extends StatelessWidget {
         elevation: 0,
         shadowColor: Colors.transparent,
         padding: EdgeInsets.symmetric(
-          horizontal: compact ? 16 : 22,
-          vertical: compact ? 10 : 14,
+          horizontal: compact ? 14 : 22,
+          vertical: compact ? 9 : 14,
         ),
+        minimumSize: compact ? Size.zero : null,
+        tapTargetSize: compact ? MaterialTapTargetSize.shrinkWrap : null,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         textStyle: textStyle,
       ),

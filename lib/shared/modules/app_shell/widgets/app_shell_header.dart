@@ -15,7 +15,7 @@ const _ink = Color(0xFF0F2A2B);
 const _ink2 = Color(0xFF224142);
 const _muted = Color(0xFF536D6D);
 const _cream = Color(0xFFF7F2EA);
-const _line = Color(0x1A0F2A2B);
+const _line = Color(0x140F2A2B);
 
 void _scrollShellToTop(BuildContext context) {
   final controller = PrimaryScrollController.maybeOf(context);
@@ -86,19 +86,34 @@ class AppShellHeader extends StatelessWidget {
     final responsive = AppShellResponsive.of(context);
     final items = _primaryNavItems();
 
-    return Container(
-      width: double.infinity,
-      decoration: const BoxDecoration(
-        color: _cream,
-        border: Border(bottom: BorderSide(color: _line)),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        responsive.isMobile ? 16 : 32,
+        responsive.isMobile ? 12 : 16,
+        responsive.isMobile ? 16 : 32,
+        responsive.isMobile ? 8 : 12,
       ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
+          child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: responsive.isMobile ? 16 : 32,
-              vertical: 12,
+              horizontal: responsive.isMobile ? 12 : 20,
+              vertical: responsive.isMobile ? 8 : 12,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.84),
+              borderRadius: BorderRadius.circular(
+                responsive.isMobile ? 18 : 24,
+              ),
+              border: Border.all(color: _line),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x140F2A2B),
+                  blurRadius: 30,
+                  offset: Offset(0, 12),
+                ),
+              ],
             ),
             child: responsive.isBrowser
                 ? Row(
@@ -140,11 +155,17 @@ class AppShellHeader extends StatelessWidget {
                       BrandMark(isMobile: responsive.isMobile),
                       const Spacer(),
                       const ContactButton(fullWidth: false, compact: true),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 4),
                       IconButton(
                         tooltip: LocalizationService.pick(
                           ko: '메뉴 열기',
                           en: 'Open navigation',
+                        ),
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.all(6),
+                        constraints: const BoxConstraints(
+                          minWidth: 36,
+                          minHeight: 36,
                         ),
                         onPressed: () => _openMobileMenu(context),
                         icon: const Icon(Icons.menu, color: _ink),

@@ -13,7 +13,8 @@ const _ink = Color(0xFF0F2A2B);
 const _accent = Color(0xFFC86E42);
 const _muted = Color(0xFF536D6D);
 const _cream = Color(0xFFF7F2EA);
-const _line = Color(0x1A0F2A2B);
+const _line = Color(0x140F2A2B);
+const _shadow = Color(0x140F2A2B);
 
 class ContactFormSection extends StatefulWidget {
   const ContactFormSection({super.key, this.viewModel});
@@ -142,11 +143,18 @@ class _ContactFormSectionState extends State<ContactFormSection> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(responsive.isMobile ? 20 : 28),
+      padding: EdgeInsets.all(responsive.isMobile ? 22 : 32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(responsive.isMobile ? 24 : 32),
         border: Border.all(color: _line),
+        boxShadow: const [
+          BoxShadow(
+            color: _shadow,
+            blurRadius: 30,
+            offset: Offset(0, 16),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,11 +211,18 @@ class _ContactFormSectionState extends State<ContactFormSection> {
     return Form(
       key: _formKey,
       child: Container(
-        padding: EdgeInsets.all(responsive.isMobile ? 20 : 28),
+        padding: EdgeInsets.all(responsive.isMobile ? 22 : 32),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(responsive.isMobile ? 24 : 32),
           border: Border.all(color: _line),
+          boxShadow: const [
+            BoxShadow(
+              color: _shadow,
+              blurRadius: 30,
+              offset: Offset(0, 16),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

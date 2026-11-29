@@ -53,16 +53,34 @@ class AppShellFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    return Container(
-      width: double.infinity,
-      color: _ink,
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        responsive.isMobile ? 16 : 32,
+        responsive.isMobile ? 16 : 24,
+        responsive.isMobile ? 16 : 32,
+        responsive.isMobile ? 20 : 32,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
+          child: Container(
+            width: double.infinity,
             padding: EdgeInsets.symmetric(
-              horizontal: responsive.isMobile ? 16 : 32,
-              vertical: responsive.isMobile ? 48 : 64,
+              horizontal: responsive.isMobile ? 24 : 40,
+              vertical: responsive.isMobile ? 36 : 48,
+            ),
+            decoration: BoxDecoration(
+              color: _ink,
+              borderRadius: BorderRadius.circular(
+                responsive.isMobile ? 24 : 32,
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x180F2A2B),
+                  blurRadius: 32,
+                  offset: Offset(0, 16),
+                ),
+              ],
             ),
             child: responsive.isBrowser
                 ? Row(

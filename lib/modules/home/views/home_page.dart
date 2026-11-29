@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/shared/design/app_font_config.dart';
+import '/shared/design/editorial_primitives.dart';
 import '../widgets/corporate_responsive.dart';
 
 const _ink = Color(0xFF0F2A2B);
@@ -105,27 +106,10 @@ class _SectionBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = CorporateResponsive.of(context);
-    final horizontal = responsive.isMobile ? 16.0 : 32.0;
-    final top = isHero
-        ? (responsive.isBrowser ? 112.0 : 72.0)
-        : (responsive.isBrowser ? 104.0 : 72.0);
-    final bottom = isHero
-        ? (responsive.isBrowser ? 120.0 : 80.0)
-        : (responsive.isBrowser ? 104.0 : 72.0);
-
-    return Container(
-      width: double.infinity,
-      color: backgroundColor,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(horizontal, top, horizontal, bottom),
-            child: child,
-          ),
-        ),
-      ),
+    return EditorialSectionBand(
+      backgroundColor: isHero ? Colors.transparent : backgroundColor,
+      isHero: isHero,
+      child: child,
     );
   }
 }
@@ -488,7 +472,7 @@ class _OfferCard extends StatelessWidget {
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: _ink,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
