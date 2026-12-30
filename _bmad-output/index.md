@@ -1,6 +1,12 @@
 # Homepage BMAD Output
 
-Updated: 2026-03-12
+Updated: 2026-12-30
+
+## Current Source of Truth
+
+- [Project Context (AGENTS.md)](../AGENTS.md)
+- [UX Experience Spine](./planning-artifacts/ux-designs/ux-homepage-2026-10-25/EXPERIENCE.md)
+- [UX Visual Design](./planning-artifacts/ux-designs/ux-homepage-2026-10-25/DESIGN.md)
 
 ## BMAD Artifact Order
 

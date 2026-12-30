@@ -1,9 +1,9 @@
 <!-- bmad:context -->
-<!-- Verified 2026-11-29 against c09db91. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-30 against 61ef918. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## ainsoft_website
 
-AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive_framework`, `google_fonts`, `flutter_smooth_markdown`). Supports Korean (`ko`, default) and English (`en`) via live header switching. UX visual and behavioral contracts live in `_bmad-output/planning-artifacts/ux-designs/ux-homepage-2026-10-25/DESIGN.md` and `EXPERIENCE.md`; implementation specs live in `_bmad-output/implementation-artifacts/`.
+AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive_framework`, `google_fonts`, `flutter_smooth_markdown`). Supports Korean (`ko`, default) and English (`en`) via live header switching, organized around a 4-menu IA (`서비스`, `솔루션`, `기술 블로그`, `회사 소개`) plus `KO | EN` and `도입 문의` CTA. UX visual and behavioral contracts live in `_bmad-output/planning-artifacts/ux-designs/ux-homepage-2026-10-25/DESIGN.md` and `EXPERIENCE.md`; implementation specs live in `_bmad-output/implementation-artifacts/`.
 
 ## Policy
 
@@ -13,7 +13,9 @@ AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive
 
 ## Where things are
 
-- App shell, header, `KO | EN` toggle, and footer: `lib/shared/modules/app_shell/`
+- App shell, header, `KO | EN` toggle, mobile bottom nav, and footer: `lib/shared/modules/app_shell/`
+- Live platforms page (`/services` — `onsai`, `Hive Madang`): `lib/modules/services/`
+- Enterprise AI agent execution & governance platform (`/solutions` — `AISOpsFlow`, `Ainsoft RAG`, and `/products` route alias): `lib/modules/solutions/`
 - Shared site UI tokens and components: `lib/shared/design/site_components.dart`
 - KO/EN localization state and `LocalizationService.pick(ko:, en:)`: `lib/modules/locale/`
 - Zero-dependency web external link opener (`openExternalUrl`): `lib/core/infrastructure/links/external_link_opener.dart`
@@ -30,7 +32,7 @@ AINSOFT corporate website built with Flutter Web (`flutter_modular`, `responsive
 
 ## Conventions that differ from defaults
 
-- Route navigation uses `RouteManager.offAll(route)` (`flutter_modular` 7) so browser URLs and `AppShellPage` stay synchronized.
+- Route navigation uses `RouteManager.offAll(route)` (`flutter_modular` 7) so browser URLs and `AppShellPage` stay synchronized; `/products` remains registered in `lib/app_module.dart` and aliases to `SolutionsPage` in `AppShellPage`.
 - Reserve accent `#C86E42` (`SiteColors.accent`) exclusively for primary Contact CTA buttons; never use box shadows, pill chips, or non-numeric metric cards.
 - `ContactInquiry.type` must always POST canonical Korean/server values (`도입 상담`, `PoC / Demo`, `Partnership`, `기타`) regardless of active UI language, and keep the hidden `website` honeypot field empty.
 - Open external URLs (e.g., GitHub repos) through `openExternalUrl(url)` instead of adding `url_launcher` or rendering raw `https://` URLs in body text.
