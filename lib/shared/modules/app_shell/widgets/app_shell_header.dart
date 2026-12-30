@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -509,7 +511,7 @@ class AppShellNavItem {
   final List<AppShellNavItem> children;
 }
 
-class _AppShellNavDropdown extends StatelessWidget {
+class _AppShellNavDropdown extends StatefulWidget {
   const _AppShellNavDropdown({
     required this.item,
     required this.active,
@@ -523,74 +525,157 @@ class _AppShellNavDropdown extends StatelessWidget {
   final ValueChanged<String> onSelectRoute;
 
   @override
+  State<_AppShellNavDropdown> createState() => _AppShellNavDropdownState();
+}
+
+class _AppShellNavDropdownState extends State<_AppShellNavDropdown> {
+  final OverlayPortalController _portalController = OverlayPortalController();
+  final LayerLink _layerLink = LayerLink();
+  Timer? _closeTimer;
+
+  @override
+  void dispose() {
+    _closeTimer?.cancel();
+    super.dispose();
+  }
+
+  void _openMenu() {
+    _closeTimer?.cancel();
+    if (!_portalController.isShowing) {
+      _portalController.show();
+    }
+  }
+
+  void _scheduleClose() {
+    _closeTimer?.cancel();
+    _closeTimer = Timer(const Duration(milliseconds: 120), () {
+      if (mounted && _portalController.isShowing) {
+        _portalController.hide();
+      }
+    });
+  }
+
+  void _toggleMenu() {
+    _closeTimer?.cancel();
+    if (_portalController.isShowing) {
+      _portalController.hide();
+    } else {
+      _portalController.show();
+    }
+  }
+
+  void _selectChild(String route) {
+    _closeTimer?.cancel();
+    _portalController.hide();
+    widget.onSelectRoute(route);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<String>(
-      tooltip: item.label,
-      offset: const Offset(0, 44),
-      color: Colors.white,
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: _line),
-      ),
-      onSelected: onSelectRoute,
-      itemBuilder: (context) => [
-        PopupMenuItem<String>(
-          value: item.route,
-          child: Text(
-            LocalizationService.pick(ko: '서비스 전체 보기', en: 'All Services'),
-            style: _shellTextStyle(
-              fontSize: 14,
-              fontWeight: currentRoute == item.route
-                  ? FontWeight.w700
-                  : FontWeight.w500,
-              color: currentRoute == item.route ? _ink : _ink2,
+    return CompositedTransformTarget(
+      link: _layerLink,
+      child: OverlayPortal(
+        controller: _portalController,
+        overlayChildBuilder: (overlayContext) => CompositedTransformFollower(
+          link: _layerLink,
+          showWhenUnlinked: false,
+          targetAnchor: Alignment.bottomLeft,
+          followerAnchor: Alignment.topLeft,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: MouseRegion(
+              onEnter: (_) => _openMenu(),
+              onExit: (_) => _scheduleClose(),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Material(
+                  color: Colors.white,
+                  elevation: 4,
+                  shadowColor: const Color(0x180F2A2B),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: const BorderSide(color: _line),
+                  ),
+                  child: IntrinsicWidth(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final child in widget.item.children)
+                            InkWell(
+                              onTap: () => _selectChild(child.route),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 10,
+                                ),
+                                child: Text(
+                                  child.label,
+                                  style: _shellTextStyle(
+                                    fontSize: 14,
+                                    fontWeight:
+                                        widget.currentRoute == child.route
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: widget.currentRoute == child.route
+                                        ? _ink
+                                        : _ink2,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
-        const PopupMenuDivider(height: 1),
-        for (final child in item.children)
-          PopupMenuItem<String>(
-            value: child.route,
-            child: Text(
-              child.label,
-              style: _shellTextStyle(
-                fontSize: 14,
-                fontWeight: currentRoute == child.route
-                    ? FontWeight.w700
-                    : FontWeight.w500,
-                color: currentRoute == child.route ? _ink : _ink2,
+        child: MouseRegion(
+          onEnter: (_) => _openMenu(),
+          onExit: (_) => _scheduleClose(),
+          child: TextButton(
+            onPressed: _toggleMenu,
+            style: TextButton.styleFrom(
+              foregroundColor: widget.active ? _ink : _ink2,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
               ),
             ),
-          ),
-      ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Container(
-          padding: const EdgeInsets.only(bottom: 2),
-          decoration: active
-              ? const BoxDecoration(
-                  border: Border(bottom: BorderSide(color: _ink, width: 2)),
-                )
-              : null,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                item.label,
-                style: _shellTextStyle(
-                  fontSize: 15,
-                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                  color: active ? _ink : _ink2,
-                ),
+            child: Container(
+              padding: const EdgeInsets.only(bottom: 2),
+              decoration: widget.active
+                  ? const BoxDecoration(
+                      border: Border(bottom: BorderSide(color: _ink, width: 2)),
+                    )
+                  : null,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.item.label,
+                    style: _shellTextStyle(
+                      fontSize: 15,
+                      fontWeight: widget.active
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: widget.active ? _ink : _ink2,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 16,
+                    color: widget.active ? _ink : _ink2,
+                  ),
+                ],
               ),
-              const SizedBox(width: 2),
-              Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: 16,
-                color: active ? _ink : _ink2,
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:ainsoft_website/core/routing/route_manager.dart';
 import 'package:ainsoft_website/modules/contact/controllers/contact_view_model.dart';
@@ -149,13 +150,18 @@ void main() {
     expect(scrollable.controller!.offset, greaterThan(0));
     expect(find.text('에이전트가 준비하고, 사람은 승인만 합니다'), findsOneWidget);
 
-    // Desktop Services dropdown displays overview + onsai + Hive Madang submenus
-    await tester.ensureVisible(
-      find.descendant(of: header, matching: find.text('서비스')),
+    // Hovering desktop Services nav shows onsai and Hive Madang submenus without "서비스 전체 보기"
+    final servicesNav = find.descendant(
+      of: header,
+      matching: find.text('서비스'),
     );
-    await tester.tap(find.descendant(of: header, matching: find.text('서비스')));
+    await tester.ensureVisible(servicesNav);
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    await gesture.moveTo(tester.getCenter(servicesNav));
     await tester.pumpAndSettle();
-    expect(find.text('서비스 전체 보기'), findsOneWidget);
+    expect(find.text('서비스 전체 보기'), findsNothing);
     expect(find.text('onsai (온사이)'), findsOneWidget);
     expect(find.text('하이브마당'), findsWidgets);
   });
