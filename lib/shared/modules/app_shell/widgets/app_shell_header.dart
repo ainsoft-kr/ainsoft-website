@@ -54,15 +54,11 @@ TextStyle _shellTextStyle({
 
 List<AppShellNavItem> _primaryNavItems() => [
   AppShellNavItem(
-    label: LocalizationService.pick(ko: '제품', en: 'Products'),
-    route: RouteManager.productsRoute,
-  ),
-  AppShellNavItem(
-    label: LocalizationService.pick(ko: 'AI 구축', en: 'AI Services'),
+    label: LocalizationService.pick(ko: '서비스', en: 'Services'),
     route: RouteManager.servicesRoute,
   ),
   AppShellNavItem(
-    label: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
+    label: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
     route: RouteManager.solutionsRoute,
   ),
   AppShellNavItem(
@@ -289,6 +285,10 @@ class AppShellHeader extends StatelessWidget {
     if (route == RouteManager.initialRoute) {
       return currentRoute == RouteManager.initialRoute ||
           currentRoute == RouteManager.homeRoute;
+    }
+    if (route == RouteManager.solutionsRoute &&
+        currentRoute == RouteManager.productsRoute) {
+      return true;
     }
     return currentRoute == route ||
         (route == RouteManager.postsRoute &&

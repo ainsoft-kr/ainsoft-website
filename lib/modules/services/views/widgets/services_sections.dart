@@ -1,47 +1,42 @@
 import 'package:flutter/material.dart';
 
-import '/shared/modules/app_shell/app_shell_responsive.dart';
+import '/core/infrastructure/links/external_link_opener.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/services/controllers/services_view_model.dart';
 import '/modules/services/data/services_content.dart';
 import '/shared/design/site_components.dart';
+import '/shared/modules/app_shell/app_shell_responsive.dart';
 
 class ServicesHeroSection extends StatelessWidget {
-  const ServicesHeroSection({super.key, required this.onJumpToTechSpecs});
-
-  final VoidCallback onJumpToTechSpecs;
+  const ServicesHeroSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
     return PageHero(
-      eyebrow: LocalizationService.pick(ko: '맞춤 AI 구축', en: 'AI Services'),
+      eyebrow: LocalizationService.pick(ko: '서비스', en: 'Services'),
       title: LocalizationService.pick(
-        ko: '우리 현장의 문서와 영상을 읽는\n맞춤 AI를 구축합니다',
-        en: 'Custom AI built for your documents, imagery, and infrastructure',
+        ko: 'AINSOFT가 직접 만들고\n운영하는 서비스',
+        en: 'Platforms built and operated by AINSOFT',
       ),
       lead: LocalizationService.pick(
-        ko: '범용 데모가 아니라 고객사의 데이터와 보안 환경 안에서 실제 업무를 줄여주는 AI를 설계합니다. 짧은 PoC로 효과를 먼저 확인한 뒤 사내 운영 환경까지 단계적으로 구축합니다.',
-        en: 'We design and deploy multimodal and on-premises LLM systems around your real data and security boundaries — starting with a scoped PoC before production rollout.',
+        ko: '사람과 AI가 안전하게 공존하는 E2EE 메신저 온사이(onsai)와 Hive 생태계 기반 한국어 커뮤니티 하이브마당을 직접 설계하고 운영합니다.',
+        en: 'We build and operate live platforms including onsai, an E2EE messenger where humans and AI personas coexist, and Hive Madang, a Korean social community.',
       ),
-      secondaryLabel: LocalizationService.pick(
-        ko: '개발자 기술 정보 바로 보기 →',
-        en: 'Jump to Technical Specs →',
-      ),
-      onSecondaryTap: onJumpToTechSpecs,
+      showContactCta: true,
     );
   }
 }
 
-class ServicesCoreDeliverablesSection extends StatelessWidget {
-  const ServicesCoreDeliverablesSection({super.key});
+class ServicesLineupSection extends StatelessWidget {
+  const ServicesLineupSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final deliverables = ServicesViewModel().coreDeliverables;
+    final services = ServicesViewModel().services;
 
     return PageSection(
       backgroundColor: SiteColors.surface,
@@ -50,8 +45,8 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
         children: [
           Text(
             LocalizationService.pick(
-              ko: '바로 구축할 수 있는 3가지 핵심 영역',
-              en: 'Three core delivery areas',
+              ko: '운영 중인 두 가지 플랫폼',
+              en: 'Two live platforms',
             ),
             style: siteTextStyle(
               fontSize: siteSectionTitleSize(responsive),
@@ -63,8 +58,8 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             LocalizationService.pick(
-              ko: '현장 데이터와 업무 흐름이 분명한 과제부터 빠르게 검증하고 운영에 연결합니다.',
-              en: 'Focused engagements where document, vision, or private LLM capabilities deliver immediate operational value.',
+              ko: '프라이버시 중심 AI 메신저와 개방형 웹 커뮤니티를 실제 서비스로 운영하고 있습니다.',
+              en: 'Privacy-first AI messaging and an open web community running in production.',
             ),
             style: siteTextStyle(
               fontSize: 17,
@@ -73,29 +68,32 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 40),
-          if (responsive.isBrowser)
+          if (responsive.isMobile)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < services.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 20),
+                  _LiveServiceCard(service: services[i], equalHeight: false),
+                ],
+              ],
+            )
+          else
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (var i = 0; i < deliverables.length; i++) ...[
+                  for (var i = 0; i < services.length; i++) ...[
                     if (i > 0) const SizedBox(width: 20),
                     Expanded(
-                      child: _DeliverableCard(deliverable: deliverables[i]),
+                      child: _LiveServiceCard(
+                        service: services[i],
+                        equalHeight: true,
+                      ),
                     ),
                   ],
                 ],
               ),
-            )
-          else
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < deliverables.length; i++) ...[
-                  if (i > 0) const SizedBox(height: 20),
-                  _DeliverableCard(deliverable: deliverables[i]),
-                ],
-              ],
             ),
         ],
       ),
@@ -103,10 +101,14 @@ class ServicesCoreDeliverablesSection extends StatelessWidget {
   }
 }
 
-class _DeliverableCard extends StatelessWidget {
-  const _DeliverableCard({required this.deliverable});
+class _LiveServiceCard extends StatelessWidget {
+  const _LiveServiceCard({
+    required this.service,
+    required this.equalHeight,
+  });
 
-  final ServiceDeliverableData deliverable;
+  final LiveServiceItemData service;
+  final bool equalHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -122,55 +124,55 @@ class _DeliverableCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            deliverable.number,
-            style: siteBrandTextStyle(
+            service.category,
+            style: siteTextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
               color: SiteColors.muted,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
-            deliverable.title,
+            service.name,
             style: siteTextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
               color: SiteColors.ink,
-              height: 1.3,
+              height: 1.25,
             ),
           ),
           const SizedBox(height: 12),
           Text(
-            deliverable.summary,
+            service.summary,
             style: siteTextStyle(
-              fontSize: 15,
+              fontSize: 16,
               color: SiteColors.ink2,
               height: isKorean ? 1.6 : 1.55,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
           const Divider(height: 1, color: SiteColors.line),
-          const SizedBox(height: 16),
-          for (var i = 0; i < deliverable.useCases.length; i++) ...[
-            if (i > 0) const SizedBox(height: 8),
+          const SizedBox(height: 20),
+          for (var i = 0; i < service.highlights.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '—',
                   style: siteTextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: SiteColors.muted,
                     height: 1.55,
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    deliverable.useCases[i],
+                    service.highlights[i],
                     style: siteTextStyle(
-                      fontSize: 14,
+                      fontSize: 15,
                       color: SiteColors.ink,
                       height: 1.55,
                     ),
@@ -179,21 +181,27 @@ class _DeliverableCard extends StatelessWidget {
               ],
             ),
           ],
+          const SizedBox(height: 24),
+          if (equalHeight) const Spacer(),
+          TextLinkArrow(
+            label: service.actionLabel,
+            onTap: () => openExternalUrl(service.url),
+          ),
         ],
       ),
     );
   }
 }
 
-class ServicesExtendedSection extends StatelessWidget {
-  const ServicesExtendedSection({super.key});
+class ServicesPrinciplesSection extends StatelessWidget {
+  const ServicesPrinciplesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
     final responsive = AppShellResponsive.of(context);
     final isKorean = LocalizationService.isKorean;
-    final areas = ServicesViewModel().extendedAreas;
+    final principles = ServicesViewModel().principles;
 
     return PageSection(
       backgroundColor: SiteColors.cream,
@@ -202,8 +210,8 @@ class ServicesExtendedSection extends StatelessWidget {
         children: [
           Text(
             LocalizationService.pick(
-              ko: '확장 상담 가능 영역',
-              en: 'Extended consultation areas',
+              ko: '서비스를 운영하는 원칙',
+              en: 'Principles behind our platforms',
             ),
             style: siteTextStyle(
               fontSize: siteSectionTitleSize(responsive),
@@ -213,277 +221,86 @@ class ServicesExtendedSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 700),
-            child: Text(
-              LocalizationService.pick(
-                ko: '센서·제어·3D·음성 등 외부 시스템과 함께 설계해야 하는 과제도 현장 구조에 맞춰 공동 검토합니다.',
-                en: 'For workloads requiring external sensors, control systems, 3D pipelines, or audio models, we scope realistic hybrid architectures together.',
-              ),
-              style: siteTextStyle(
-                fontSize: 17,
-                color: SiteColors.muted,
-                height: isKorean ? 1.6 : 1.55,
-              ),
-            ),
-          ),
-          const SizedBox(height: 36),
-          for (var i = 0; i < areas.length; i++)
-            _ExtendedAreaRow(area: areas[i], isFirst: i == 0),
-        ],
-      ),
-    );
-  }
-}
-
-class _ExtendedAreaRow extends StatelessWidget {
-  const _ExtendedAreaRow({required this.area, required this.isFirst});
-
-  final ExtendedServiceAreaData area;
-  final bool isFirst;
-
-  @override
-  Widget build(BuildContext context) {
-    final responsive = AppShellResponsive.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 18),
-      decoration: BoxDecoration(
-        border: Border(
-          top: isFirst
-              ? const BorderSide(color: SiteColors.ink, width: 2)
-              : const BorderSide(color: SiteColors.line),
-          bottom: const BorderSide(color: SiteColors.line),
-        ),
-      ),
-      child: responsive.isBrowser
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 4,
-                  child: Text(
-                    area.title,
-                    style: siteTextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      color: SiteColors.ink,
-                      height: 1.4,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 24),
-                Expanded(
-                  flex: 7,
-                  child: Text(
-                    area.note,
-                    style: siteTextStyle(
-                      fontSize: 15,
-                      color: SiteColors.muted,
-                      height: 1.6,
-                    ),
-                  ),
-                ),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  area.title,
-                  style: siteTextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: SiteColors.ink,
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  area.note,
-                  style: siteTextStyle(
-                    fontSize: 15,
-                    color: SiteColors.muted,
-                    height: 1.6,
-                  ),
-                ),
-              ],
-            ),
-    );
-  }
-}
-
-class ServicesDeveloperSection extends StatelessWidget {
-  const ServicesDeveloperSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    Localizations.maybeLocaleOf(context);
-    final responsive = AppShellResponsive.of(context);
-    final isKorean = LocalizationService.isKorean;
-    final viewModel = ServicesViewModel();
-    final stacks = viewModel.techStacks;
-    final repos = viewModel.repositories;
-
-    return PageSection(
-      backgroundColor: SiteColors.ink,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
           Text(
             LocalizationService.pick(
-              ko: '개발자를 위한 기술 정보',
-              en: 'For Developers',
+              ko: '사용자의 신뢰와 개방형 연결성을 중심으로 서비스를 발전시킵니다.',
+              en: 'Built around user trust, explicit AI boundaries, and open integration.',
             ),
             style: siteTextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: SiteColors.onInkMuted,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            LocalizationService.pick(
-              ko: '멀티모달·온프레미스 LLM 기술 스택',
-              en: 'Multimodal & On-Prem LLM Stack',
-            ),
-            style: siteTextStyle(
-              fontSize: siteSectionTitleSize(responsive),
-              fontWeight: FontWeight.w800,
-              color: SiteColors.onInk,
-              height: 1.25,
-            ),
-          ),
-          const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
-            child: Text(
-              LocalizationService.pick(
-                ko: 'InternVL 기반 멀티모달 이해와 Ollama·vLLM·BitNet·llama.cpp 기반 추론 스택을 고객 인프라에 맞춰 조합합니다.',
-                en: 'We combine InternVL multimodal pipelines with Ollama, vLLM, BitNet, and llama.cpp runtimes tailored to your hardware.',
-              ),
-              style: siteTextStyle(
-                fontSize: 17,
-                color: SiteColors.onInkMuted,
-                height: isKorean ? 1.6 : 1.55,
-              ),
+              fontSize: 17,
+              color: SiteColors.muted,
+              height: isKorean ? 1.6 : 1.55,
             ),
           ),
           const SizedBox(height: 40),
-          if (responsive.isMobile)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _StackBlock(stack: stacks[0]),
-                const SizedBox(height: 20),
-                _StackBlock(stack: stacks[1]),
-              ],
-            )
-          else
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: _StackBlock(stack: stacks[0])),
-                  const SizedBox(width: 20),
-                  Expanded(child: _StackBlock(stack: stacks[1])),
-                ],
-              ),
-            ),
-          const SizedBox(height: 40),
-          Text(
-            LocalizationService.pick(
-              ko: '주요 오픈소스 런타임 저장소',
-              en: 'Open Source Runtime Repositories',
-            ),
-            style: siteTextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: SiteColors.onInk,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              for (final repo in repos)
-                RepoLinkButton(
-                  label: repo.label,
-                  subtitle: repo.subtitle,
-                  url: repo.url,
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StackBlock extends StatelessWidget {
-  const _StackBlock({required this.stack});
-
-  final ServiceTechStackData stack;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: SiteColors.lineOnInk),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            stack.title,
-            style: siteTextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: SiteColors.onInk,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            stack.summary,
-            style: siteTextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: SiteColors.onInkMuted,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 18),
-          for (var i = 0; i < stack.points.length; i++) ...[
-            if (i > 0) const SizedBox(height: 10),
+          if (responsive.isBrowser)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '·',
-                  style: siteTextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: SiteColors.onInkMuted,
-                    height: 1.55,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    stack.points[i],
-                    style: siteTextStyle(
-                      fontSize: 14,
-                      color: SiteColors.onInkMuted,
-                      height: 1.55,
-                    ),
-                  ),
-                ),
+                for (var i = 0; i < principles.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 24),
+                  Expanded(child: _PrincipleColumn(principle: principles[i])),
+                ],
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < principles.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 28),
+                  _PrincipleColumn(principle: principles[i]),
+                ],
               ],
             ),
-          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PrincipleColumn extends StatelessWidget {
+  const _PrincipleColumn({required this.principle});
+
+  final ServicePrincipleData principle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(top: 18),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: SiteColors.ink, width: 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            principle.number,
+            style: siteBrandTextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: SiteColors.muted,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            principle.title,
+            style: siteTextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: SiteColors.ink,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            principle.description,
+            style: siteTextStyle(
+              fontSize: 15,
+              color: SiteColors.muted,
+              height: 1.6,
+            ),
+          ),
         ],
       ),
     );
@@ -498,12 +315,12 @@ class ServicesClosingCtaSection extends StatelessWidget {
     Localizations.maybeLocaleOf(context);
     return ClosingCtaSection(
       title: LocalizationService.pick(
-        ko: '현장 데이터로 작은 PoC부터 검증해 보세요',
-        en: 'Validate with a focused PoC on your real data',
+        ko: '서비스 제휴나 연동이 필요하신가요?',
+        en: 'Interested in partnering or integrating with our platforms?',
       ),
       subtitle: LocalizationService.pick(
-        ko: '다루고 싶은 문서·이미지 유형과 사내 인프라 조건을 알려주시면 현실적인 구축 범위를 제안해 드립니다.',
-        en: 'Tell us about your document or visual data and infrastructure constraints, and we will propose a realistic rollout scope.',
+        ko: '온사이 AI 페르소나 연동이나 플랫폼 협업에 대해 편하게 문의해 주세요.',
+        en: 'Reach out to discuss onsai AI integrations, custom deployments, or platform partnerships.',
       ),
     );
   }

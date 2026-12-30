@@ -1,5 +1,31 @@
 import '/modules/locale/data/services/localization_service.dart';
 
+class SolutionEngineData {
+  const SolutionEngineData({
+    required this.name,
+    required this.role,
+    required this.summary,
+    required this.highlights,
+  });
+
+  final String name;
+  final String role;
+  final String summary;
+  final List<String> highlights;
+}
+
+class SolutionAdoptionModeData {
+  const SolutionAdoptionModeData({
+    required this.number,
+    required this.title,
+    required this.description,
+  });
+
+  final String number;
+  final String title;
+  final String description;
+}
+
 class SolutionScenarioData {
   const SolutionScenarioData({
     required this.who,
@@ -16,191 +42,263 @@ class SolutionScenarioData {
   final String after;
 }
 
-class RoleChangeData {
-  const RoleChangeData({
-    required this.role,
-    required this.headline,
-    required this.detail,
+class SolutionTechSpecData {
+  const SolutionTechSpecData({
+    required this.productName,
+    required this.architectureSummary,
+    required this.details,
   });
 
-  final String role;
-  final String headline;
-  final String detail;
+  final String productName;
+  final String architectureSummary;
+  final List<String> details;
+}
+
+class SolutionRepoLinkData {
+  const SolutionRepoLinkData({
+    required this.label,
+    required this.subtitle,
+    required this.url,
+  });
+
+  final String label;
+  final String subtitle;
+  final String url;
 }
 
 class SolutionsContent {
   SolutionsContent._();
 
-  static List<SolutionScenarioData> get scenarios {
-    final productsCategory = LocalizationService.pick(
-      ko: '제품',
-      en: 'Products',
-    );
-    final aiServicesCategory = LocalizationService.pick(
-      ko: 'AI 구축',
-      en: 'AI Services',
-    );
+  static List<SolutionEngineData> get engines => [
+        SolutionEngineData(
+          name: 'AISOpsFlow',
+          role: LocalizationService.pick(
+            ko: '에이전트 실행·승인 거버넌스 엔진',
+            en: 'Agent Execution & Approval Engine',
+          ),
+          summary: LocalizationService.pick(
+            ko: '에이전트가 장애·티켓·운영 이벤트를 감지해도 실제 명령은 담당자의 승인 게이트를 통과한 뒤 고객망 내부 Runner에서만 실행됩니다.',
+            en: 'Agents prepare diagnoses and action plans, but production commands execute only on your on-prem Runner after human approval.',
+          ),
+          highlights: [
+            LocalizationService.pick(
+              ko: '감지 → 승인 → 실행 → 보고 상태 머신으로 Human-in-the-loop 통제와 감사 로그를 기본 제공합니다.',
+              en: 'Built-in human-in-the-loop approval gates and audit trails across detect, approve, execute, and report stages.',
+            ),
+            LocalizationService.pick(
+              ko: '실행 주체인 Runner가 고객사 사내망 내부에서 동작해 민감한 인프라와 자격 증명을 외부에 노출하지 않습니다.',
+              en: 'On-premises Runner executes inside your network boundary so infrastructure credentials never leave your environment.',
+            ),
+            LocalizationService.pick(
+              ko: 'Slack, 이메일, Telegram, Kakao 등 기존 업무 채널에서 바로 승인하고 처리 결과를 받아볼 수 있습니다.',
+              en: 'Approve actions and receive execution reports directly in Slack, email, Telegram, Kakao, and existing ops channels.',
+            ),
+          ],
+        ),
+        SolutionEngineData(
+          name: 'Ainsoft RAG',
+          role: LocalizationService.pick(
+            ko: '권한 인식 내장형 지식 레이어',
+            en: 'Permission-Aware Knowledge Layer',
+          ),
+          summary: LocalizationService.pick(
+            ko: '별도 외부 벡터DB나 검색 서버 없이 사내 앱과 에이전트 백엔드에 직접 내장되어, 사용자 권한에 맞는 근거 문서만 안전하게 찾아줍니다.',
+            en: 'Embeds directly into internal apps and agent backends without external search clusters, enforcing document-level ACLs.',
+          ),
+          highlights: [
+            LocalizationService.pick(
+              ko: '외부 검색 클러스터 운영 부담 없이 JVM·Spring 기반 사내 시스템에 바로 내장할 수 있습니다.',
+              en: 'Embeds directly into JVM and Spring services without operating a separate vector or search cluster.',
+            ),
+            LocalizationService.pick(
+              ko: '문서 단위 접근 권한(ACL)을 검색 시점에 강제해 권한 없는 에이전트나 사용자의 정보 열람을 차단합니다.',
+              en: 'Enforces document-level ACLs at retrieval time so agents only surface sources the requester is authorized to view.',
+            ),
+            LocalizationService.pick(
+              ko: '하이브리드 검색·재정렬·검증 검색으로 출처가 분명한 근거 문서를 제시해 에이전트 환각을 최소화합니다.',
+              en: 'Combines hybrid retrieval, reranking, and corrective retrieval to ground agent responses in verifiable sources.',
+            ),
+          ],
+        ),
+      ];
 
-    return [
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: 'IT 운영 · 관제',
-          en: 'IT Ops & Monitoring',
+  static List<SolutionAdoptionModeData> get adoptionModes => [
+        SolutionAdoptionModeData(
+          number: '01',
+          title: LocalizationService.pick(
+            ko: '에이전트 실행·지식 통합 도입',
+            en: 'Unified Execution & Knowledge',
+          ),
+          description: LocalizationService.pick(
+            ko: 'Ainsoft RAG가 권한에 맞는 근거와 과거 이력을 찾고, AISOpsFlow가 승인·실행·보고까지 통제하는 완결형 에이전트 거버넌스 구성입니다.',
+            en: 'Combine Ainsoft RAG for permission-aware context with AISOpsFlow for human-approved execution and audit logging.',
+          ),
         ),
-        category: productsCategory,
-        title: LocalizationService.pick(
-          ko: '새벽 장애 알림 대응',
-          en: '3 AM Incident Response',
+        SolutionAdoptionModeData(
+          number: '02',
+          title: LocalizationService.pick(
+            ko: 'AISOpsFlow 승인·실행 레이어 단독 도입',
+            en: 'Start with AISOpsFlow',
+          ),
+          description: LocalizationService.pick(
+            ko: '이미 사용 중인 LLM이나 에이전트에 안전한 승인 게이트와 온프레미스 실행 통제만 먼저 붙이고 싶을 때 적합합니다.',
+            en: 'Best when you already have models or scripts and need human approval gates and on-prem execution guardrails first.',
+          ),
         ),
-        before: LocalizationService.pick(
-          ko: '당직자가 매뉴얼을 뒤지고, 담당자에게 연락해 직접 복구한 뒤 보고서를 따로 작성합니다.',
-          en: 'On-call engineers search manuals, escalate by phone, run fixes manually, and write reports afterward.',
+        SolutionAdoptionModeData(
+          number: '03',
+          title: LocalizationService.pick(
+            ko: 'Ainsoft RAG 권한 검색 레이어 단독 도입',
+            en: 'Start with Ainsoft RAG',
+          ),
+          description: LocalizationService.pick(
+            ko: '사내 포털이나 에이전트 API에 권한 기반 문서 검색을 먼저 내장하고, 이후 승인 기반 실행 워크플로우로 확장할 수 있습니다.',
+            en: 'Best when you want permission-aware retrieval inside an existing Java backend before adding automated execution.',
+          ),
         ),
-        after: LocalizationService.pick(
-          ko: '관련 매뉴얼·유사 이력과 조치안이 함께 도착하고, 승인 한 번으로 복구와 채널 보고까지 끝납니다.',
-          en: 'Relevant runbooks and a remediation plan arrive together — one approval executes and reports back.',
-        ),
-      ),
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: '서비스데스크 · 헬프데스크',
-          en: 'Service & Help Desk',
-        ),
-        category: productsCategory,
-        title: LocalizationService.pick(
-          ko: '반복 티켓과 정책 예외 문의',
-          en: 'Recurring Tickets & Policy Exceptions',
-        ),
-        before: LocalizationService.pick(
-          ko: '단순 요청을 수동으로 분기하느라 시간이 밀리고, 복잡한 문의마다 사내 정책 문서를 찾아다닙니다.',
-          en: 'Agents triage routine requests by hand and hunt through scattered policy docs for edge cases.',
-        ),
-        after: LocalizationService.pick(
-          ko: '반복 요청은 워크플로우가 자동 처리하고, 예외 문의는 근거 문서를 바로 띄워 정확하게 답합니다.',
-          en: 'Routine tickets route automatically while complex inquiries surface exact policy passages instantly.',
-        ),
-      ),
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: '사내 업무 포털 · 관리자',
-          en: 'Internal Portals & Admin',
-        ),
-        category: productsCategory,
-        title: LocalizationService.pick(
-          ko: '권한별 매뉴얼·이력 조회',
-          en: 'Permission-Aware Knowledge Lookup',
-        ),
-        before: LocalizationService.pick(
-          ko: '운영 문서와 변경 이력이 여러 저장소에 흩어져 있어 담당자마다 구두로 물어보며 일합니다.',
-          en: 'Procedures and change logs live across siloed folders, forcing teams to rely on tribal knowledge.',
-        ),
-        after: LocalizationService.pick(
-          ko: '기존 포털 안에서 권한에 맞는 문서만 바로 검색하고, 필요한 작업 요청·승인까지 한 화면에서 이어집니다.',
-          en: 'Teams search authorized documents inside existing portals and trigger follow-up approvals in place.',
-        ),
-      ),
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: '규제 산업 · 온프레미스',
-          en: 'Regulated On-Premises',
-        ),
-        category: productsCategory,
-        title: LocalizationService.pick(
-          ko: '외부 반출 불가 환경의 자동화',
-          en: 'Air-Gapped Operations Automation',
-        ),
-        before: LocalizationService.pick(
-          ko: '보안 규정 때문에 클라우드 SaaS 자동화나 외부 AI 검색을 도입하지 못하고 수작업에 머뭅니다.',
-          en: 'Strict compliance rules block cloud automation tools, leaving critical operations manual.',
-        ),
-        after: LocalizationService.pick(
-          ko: '실행 엔진과 지식검색 모두 고객사 내부망과 기존 권한 통제 안에서 안전하게 동작합니다.',
-          en: 'Both execution runners and knowledge retrieval stay inside your network under existing access controls.',
-        ),
-      ),
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: '제조 · 품질 검사',
-          en: 'Manufacturing & QA',
-        ),
-        category: aiServicesCategory,
-        title: LocalizationService.pick(
-          ko: '매일 쌓이는 검사 이미지와 공정 리포트',
-          en: 'Daily Inspection Imagery & Reports',
-        ),
-        before: LocalizationService.pick(
-          ko: '검사자가 수천 장의 사진과 공정 문서를 눈으로 대조하느라 이상 패턴 파악이 늦어집니다.',
-          en: 'Inspectors review thousands of photos and shift reports manually, delaying root-cause discovery.',
-        ),
-        after: LocalizationService.pick(
-          ko: '멀티모달 AI가 이상 징후와 관련 기준 문서를 먼저 추려 근거와 함께 담당자에게 알립니다.',
-          en: 'Multimodal AI flags anomalies alongside reference specs so engineers review only what matters.',
-        ),
-      ),
-      SolutionScenarioData(
-        who: LocalizationService.pick(
-          ko: '현장 안전관제',
-          en: 'Site Safety Monitoring',
-        ),
-        category: aiServicesCategory,
-        title: LocalizationService.pick(
-          ko: '작업 현장 영상과 설비 점검 확인',
-          en: 'Safety Feeds & Equipment Checks',
-        ),
-        before: LocalizationService.pick(
-          ko: '관제 인력이 여러 CCTV 화면과 점검 사진을 동시에 지켜보며 위험 순간을 놓칠 부담이 큽니다.',
-          en: 'Operators monitor multiple camera feeds and inspection photos simultaneously with high alert fatigue.',
-        ),
-        after: LocalizationService.pick(
-          ko: '현장 영상과 설비 이미지에서 위험 접근·외관 이상만 골라 요약과 함께 즉시 공유합니다.',
-          en: 'Vision AI highlights proximity hazards and equipment anomalies with concise event summaries.',
-        ),
-      ),
-    ];
-  }
+      ];
 
-  static List<RoleChangeData> get roleChanges => [
-        RoleChangeData(
-          role: LocalizationService.pick(
-            ko: '운영 담당자',
-            en: 'Operations Lead',
+  static List<SolutionScenarioData> get scenarios => [
+        SolutionScenarioData(
+          who: LocalizationService.pick(
+            ko: 'IT 운영 · 관제',
+            en: 'IT Ops & Monitoring',
           ),
-          headline: LocalizationService.pick(
-            ko: '반복 복구 대신 판단과 승인에 집중합니다',
-            en: 'Focus on judgment and approval instead of manual fixes',
+          category: 'AISOpsFlow + Ainsoft RAG',
+          title: LocalizationService.pick(
+            ko: '야간 장애 에이전트 대응',
+            en: 'After-Hours Incident Agent',
           ),
-          detail: LocalizationService.pick(
-            ko: '알림이 오면 근거 문서와 과거 처리 이력이 함께 정리되므로, 확인 후 승인 한 번으로 대응과 공유를 마무리할 수 있습니다.',
-            en: 'Alerts arrive paired with runbooks and past outcomes, letting leads approve verified actions in seconds.',
+          before: LocalizationService.pick(
+            ko: '알림이 울리면 당직자가 매뉴얼을 뒤지고 직접 명령을 실행하느라 대응이 지연되거나 실수 위험이 큼',
+            en: 'On-call engineers manually hunt through runbooks and execute risky commands under time pressure.',
           ),
-        ),
-        RoleChangeData(
-          role: LocalizationService.pick(
-            ko: '헬프데스크 담당자',
-            en: 'Service Desk Specialist',
-          ),
-          headline: LocalizationService.pick(
-            ko: '단순 분류는 맡기고 복잡한 문의 품질을 높입니다',
-            en: 'Automate routine triage and raise complex answer quality',
-          ),
-          detail: LocalizationService.pick(
-            ko: '반복 티켓은 정해진 흐름으로 자동 분기되고, 까다로운 문의는 최신 정책과 매뉴얼 근거를 바탕으로 일관되게 응대합니다.',
-            en: 'Routine requests flow automatically while exceptions get grounded, consistent answers from internal policies.',
+          after: LocalizationService.pick(
+            ko: '에이전트가 근거 문서와 조치안을 정리해 올리고, 담당자 승인 한 번으로 사내 Runner가 안전하게 실행·보고',
+            en: 'The agent surfaces runbook context and a remediation plan; one human approval triggers governed execution and reporting.',
           ),
         ),
-        RoleChangeData(
-          role: LocalizationService.pick(
-            ko: '보안·컴플라이언스 담당자',
-            en: 'Security & Compliance Lead',
+        SolutionScenarioData(
+          who: LocalizationService.pick(
+            ko: '사내 서비스데스크',
+            en: 'Internal Service Desk',
           ),
-          headline: LocalizationService.pick(
-            ko: '실행과 지식 접근을 모두 정책 통제 안에 둡니다',
-            en: 'Keep both execution and knowledge access within policy',
+          category: 'Ainsoft RAG',
+          title: LocalizationService.pick(
+            ko: '권한 기반 사내 정책·매뉴얼 응답',
+            en: 'Permission-Scoped Policy Q&A',
           ),
-          detail: LocalizationService.pick(
-            ko: '내부망 실행 경계와 문서 권한 제어, 승인 이력이 그대로 남아 감사 대응과 보안 심사가 수월해집니다.',
-            en: 'On-premises execution boundaries, document ACLs, and approval trails keep audits straightforward.',
+          before: LocalizationService.pick(
+            ko: '부서별 권한이 다른 문서를 챗봇에 넣기 어려워 반복 문의가 그대로 담당자에게 몰림',
+            en: 'Teams avoid connecting sensitive internal docs to bots because of permission leaks, leaving tickets to pile up.',
           ),
+          after: LocalizationService.pick(
+            ko: '요청자 권한에 맞는 문서만 검색해 출처와 함께 답하고, 필요한 승인 요청만 담당 팀으로 전달',
+            en: 'Retrieval honors existing ACLs with verifiable citations, escalating only genuine approval requests.',
+          ),
+        ),
+        SolutionScenarioData(
+          who: LocalizationService.pick(
+            ko: '규제 산업 · 온프레미스',
+            en: 'Regulated On-Premises',
+          ),
+          category: LocalizationService.pick(
+            ko: '통합 거버넌스',
+            en: 'Unified Governance',
+          ),
+          title: LocalizationService.pick(
+            ko: '망분리·사내망 에이전트 실행',
+            en: 'Air-Gapped Agent Execution',
+          ),
+          before: LocalizationService.pick(
+            ko: '외부 클라우드 에이전트 호출과 데이터 반출 우려 때문에 AI 자동화 도입 자체를 보류',
+            en: 'Data-residency and audit rules block cloud-hosted agent tools from touching internal systems.',
+          ),
+          after: LocalizationService.pick(
+            ko: '검색과 실행 모두 고객망 내부에서 동작하고, 모든 승인·실행 이력이 감사 로그로 남아 안심하고 운영',
+            en: 'Both retrieval and execution stay inside your network boundary with complete approval and action audit logs.',
+          ),
+        ),
+      ];
+
+  static List<SolutionTechSpecData> get techSpecs => [
+        SolutionTechSpecData(
+          productName: 'AISOpsFlow',
+          architectureSummary: LocalizationService.pick(
+            ko: 'Haskell Core + 온프레미스 Runner 하이브리드 런타임',
+            en: 'Haskell Core + On-Premises Runner Hybrid Runtime',
+          ),
+          details: [
+            LocalizationService.pick(
+              ko: '제어·정책을 담당하는 Core와 고객망 내부 실행을 담당하는 Runner를 gRPC streaming + mTLS로 연결',
+              en: 'Separates control-plane Core from on-prem execution Runner over gRPC streaming with mTLS',
+            ),
+            LocalizationService.pick(
+              ko: 'alerts → approval → actions → reporting 상태 머신을 선언형 워크플로우로 관리',
+              en: 'Declarative workflow state machine for alerts → approval → actions → reporting lifecycles',
+            ),
+            LocalizationService.pick(
+              ko: 'Slack, Email, Telegram, Kakao 등 채널·도구 확장을 HTTP/JSON 기반 Plugin SDK & Catalog로 분리',
+              en: 'HTTP/JSON contract-based Plugin SDK and Plugin Catalog for Slack, Email, Telegram, and Kakao',
+            ),
+          ],
+        ),
+        SolutionTechSpecData(
+          productName: 'Ainsoft RAG',
+          architectureSummary: LocalizationService.pick(
+            ko: 'Apache Lucene 임베디드 엔진 + Spring Boot Starter',
+            en: 'Apache Lucene Embedded Engine + Spring Boot Starter',
+          ),
+          details: [
+            LocalizationService.pick(
+              ko: 'Lucene 기반 임베디드 엔진으로 외부 검색 서버 의존성 없이 애플리케이션 내부에 직접 통합',
+              en: 'Lucene-based embedded retrieval engine that runs directly inside your JVM application',
+            ),
+            LocalizationService.pick(
+              ko: 'Hybrid retrieval, ACL, snapshot/restore, contextual indexing, reranker, corrective retrieval, hierarchical summaries 지원',
+              en: 'Supports hybrid retrieval, ACL filtering, snapshot/restore, contextual indexing, reranking, corrective retrieval, and hierarchical summaries',
+            ),
+            LocalizationService.pick(
+              ko: 'chunker·embedding·parser·reranker 모듈 조합 또는 Spring Boot Autoconfigure / Starter로 즉시 연동',
+              en: 'Composable chunker, embedding, parser, and reranker modules with drop-in Spring Boot autoconfiguration',
+            ),
+          ],
+        ),
+      ];
+
+  static List<SolutionRepoLinkData> get repositories => [
+        SolutionRepoLinkData(
+          label: 'aisopsflow-plugin-sdk',
+          subtitle: LocalizationService.pick(
+            ko: 'AISOpsFlow 채널·도구 플러그인 SDK',
+            en: 'AISOpsFlow channel & tool Plugin SDK',
+          ),
+          url: 'https://github.com/ainsoft-kr/aisopsflow-plugin-sdk',
+        ),
+        SolutionRepoLinkData(
+          label: 'aisopsflow-plugin-catalog',
+          subtitle: LocalizationService.pick(
+            ko: 'AISOpsFlow 공식 플러그인 카탈로그',
+            en: 'AISOpsFlow official Plugin Catalog',
+          ),
+          url: 'https://github.com/ainsoft-kr/aisopsflow-plugin-catalog',
+        ),
+        SolutionRepoLinkData(
+          label: 'ainsoft-rag-spring-boot-autoconfigure',
+          subtitle: LocalizationService.pick(
+            ko: 'Ainsoft RAG Spring Boot 자동 구성 모듈',
+            en: 'Ainsoft RAG Spring Boot autoconfiguration',
+          ),
+          url:
+              'https://github.com/ainsoft-kr/ainsoft-rag-spring-boot-autoconfigure',
+        ),
+        SolutionRepoLinkData(
+          label: 'ainsoft-rag-spring-boot-starter',
+          subtitle: LocalizationService.pick(
+            ko: 'Ainsoft RAG Spring Boot 스타터',
+            en: 'Ainsoft RAG Spring Boot starter',
+          ),
+          url: 'https://github.com/ainsoft-kr/ainsoft-rag-spring-boot-starter',
         ),
       ];
 }

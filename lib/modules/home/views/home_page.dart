@@ -37,12 +37,12 @@ class _HomePageState extends State<HomePage> {
         const _HomeAssuranceSection(),
         ClosingCtaSection(
           title: LocalizationService.pick(
-            ko: '우리 팀의 반복 업무부터 함께 정리해 보세요',
-            en: 'Start by mapping your team\'s most repetitive workflow',
+            ko: '우리 조직의 첫 에이전트 워크플로우부터 함께 설계해 보세요',
+            en: 'Design your first governed agent workflow with us',
           ),
           subtitle: LocalizationService.pick(
-            ko: '현재 운영 흐름이나 현장 데이터를 들려주시면, 자동화와 AI가 들어갈 지점을 같이 찾아드립니다.',
-            en: 'Share your current ops flow or data environment, and we will identify where automation and AI fit best.',
+            ko: '현재 운영 흐름이나 사내 문서·권한 구조를 들려주시면, 에이전트 거버넌스가 들어갈 지점을 같이 찾아드립니다.',
+            en: 'Share your current ops flow and permission boundaries, and we will identify where governed AI agents fit best.',
           ),
         ),
       ],
@@ -74,8 +74,8 @@ class _HomeHeroSection extends StatelessWidget {
         children: [
           Text(
             LocalizationService.pick(
-              ko: '운영 자동화 제품 · 현장 맞춤 AI 구축',
-              en: 'Ops Automation Products · Custom AI Delivery',
+              ko: '엔터프라이즈 에이전트 솔루션 · 자체 운영 서비스',
+              en: 'Enterprise Agent Solutions · Live Platforms',
             ),
             style: siteTextStyle(
               fontSize: 13,
@@ -86,8 +86,8 @@ class _HomeHeroSection extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             LocalizationService.pick(
-              ko: '운영팀이 반복하던 일을\nAI 워크플로우로 바꿉니다.',
-              en: 'Turn repetitive ops work into approved AI workflows.',
+              ko: '통제 가능한 AI 에이전트,\n직접 운영하는 서비스.',
+              en: 'Governed AI agents and live platforms built for real work.',
             ),
             style: siteTextStyle(
               fontSize: heroSize,
@@ -100,8 +100,8 @@ class _HomeHeroSection extends StatelessWidget {
           const SizedBox(height: 24),
           Text(
             LocalizationService.pick(
-              ko: 'AINSOFT는 운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장에 맞춘 AI 구축 서비스를 제공합니다.',
-              en: 'AINSOFT delivers ops automation products (AISOpsFlow · Ainsoft RAG) and custom AI systems built for your environment.',
+              ko: 'AINSOFT는 기업용 에이전트 실행·거버넌스 솔루션(AISOpsFlow · Ainsoft RAG)을 제공하고, 온사이·하이브마당 같은 자체 서비스를 직접 운영합니다.',
+              en: 'AINSOFT delivers an enterprise AI agent execution and governance platform (AISOpsFlow · Ainsoft RAG) alongside live services including onsai and Hive Madang.',
             ),
             style: siteTextStyle(
               fontSize: leadSize,
@@ -146,88 +146,85 @@ class _HomeOfferingsSection extends StatelessWidget {
     final isKorean = LocalizationService.isKorean;
     final titleSize = siteSectionTitleSize(responsive);
 
-    final productCard = _OfferCard(
+    final solutionCard = _OfferCard(
       equalHeight: !responsive.isMobile,
-      kind: LocalizationService.pick(ko: '자체 제품', en: 'Products'),
+      kind: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
       title: LocalizationService.pick(
-        ko: '운영 자동화·지식검색 제품',
-        en: 'Ops Automation & Embedded RAG Products',
+        ko: '엔터프라이즈 에이전트 실행·거버넌스',
+        en: 'Enterprise Agent Execution & Governance',
       ),
       description: LocalizationService.pick(
-        ko: '반복되는 대응 절차는 자동으로 실행하고, 필요한 판단 근거는 바로 찾아줍니다.',
-        en: 'Automate recurring response workflows and surface the operational context your team needs.',
+        ko: '에이전트가 안전하게 데이터를 찾고 승인된 작업만 실행하도록 통제하는 온프레미스 플랫폼입니다.',
+        en: 'An on-premises runtime that governs how AI agents retrieve authorized data and execute approved actions.',
       ),
       items: [
         _OfferSubItem(
           title: 'AISOpsFlow',
           useProductFont: true,
           subtitle: LocalizationService.pick(
-            ko: '알림 → 승인 → 실행 → 보고 자동화',
-            en: 'Alert → Approval → Execution → Report automation',
+            ko: '감지 → 승인 → 실행 → 보고 거버넌스',
+            en: 'Detect → Approve → Execute → Report governance',
           ),
         ),
         _OfferSubItem(
           title: 'Ainsoft RAG',
           useProductFont: true,
           subtitle: LocalizationService.pick(
-            ko: '매뉴얼 · 정책 · 장애 이력 검색',
-            en: 'Manuals, policies & incident history search',
+            ko: '권한 인식 내장형 지식 검색',
+            en: 'Permission-aware embedded retrieval',
           ),
         ),
       ],
       supplement: LocalizationService.pick(
-        ko: '함께 쓸 때 가장 강력하고, 하나씩 도입할 수도 있습니다.',
-        en: 'Strongest together, or adopt either product independently.',
+        ko: '통합 플랫폼으로 도입하거나 필요한 엔진부터 시작할 수 있습니다.',
+        en: 'Adopt both together or start with either governance layer.',
       ),
       linkLabel: LocalizationService.pick(
-        ko: '제품 자세히 보기 →',
-        en: 'Explore Products →',
+        ko: '솔루션 자세히 보기 →',
+        en: 'Explore Solutions →',
       ),
-      onTapLink: RouteManager.toProducts,
+      onTapLink: RouteManager.toSolutions,
     );
 
     final serviceCard = _OfferCard(
       equalHeight: !responsive.isMobile,
-      kind: LocalizationService.pick(ko: '맞춤 AI 구축', en: 'AI Services'),
+      kind: LocalizationService.pick(ko: '서비스', en: 'Services'),
       title: LocalizationService.pick(
-        ko: '현장 맞춤 AI 구축',
-        en: 'Custom On-Prem & Multimodal AI Delivery',
+        ko: '직접 만들고 운영하는 서비스',
+        en: 'Platforms Built & Operated by AINSOFT',
       ),
       description: LocalizationService.pick(
-        ko: '이미지, 영상, 문서를 읽는 AI를 고객 현장과 데이터에 맞춰 설계하고 구축합니다.',
-        en: 'Design and deploy vision, video, and document AI tailored to your data and infrastructure.',
+        ko: '프라이버시 중심의 AI 메신저와 개방형 웹 커뮤니티 플랫폼을 직접 운영합니다.',
+        en: 'We operate privacy-first AI messaging and open web community platforms in production.',
       ),
       items: [
         _OfferSubItem(
-          title: LocalizationService.pick(
-            ko: '현장 시각 AI',
-            en: 'Industrial Vision AI',
-          ),
-          useProductFont: false,
+          title: 'onsai',
+          useProductFont: true,
           subtitle: LocalizationService.pick(
-            ko: '공정 이상 징후 · 안전관제 영상 분석',
-            en: 'Process anomaly & safety video analysis',
+            ko: 'E2EE 보안 메신저 · AI 페르소나 플랫폼',
+            en: 'E2EE messenger & AI persona platform',
           ),
         ),
         _OfferSubItem(
           title: LocalizationService.pick(
-            ko: '문서 · 도면 AI',
-            en: 'Document & Drawing AI',
+            ko: '하이브마당',
+            en: 'Hive Madang',
           ),
           useProductFont: false,
           subtitle: LocalizationService.pick(
-            ko: '기술 문서 · 검사 리포트 질의응답',
-            en: 'Technical manual & inspection report Q&A',
+            ko: 'Hive 기반 한국어 커뮤니티 · 블로그 · 스레드',
+            en: 'Korean Hive community, blogs & threads',
           ),
         ),
       ],
       supplement: LocalizationService.pick(
-        ko: 'PoC부터 사내 구축까지 단계별로 진행합니다.',
-        en: 'Delivered step by step from scoped PoC to on-prem production.',
+        ko: '실서비스 운영 경험이 엔터프라이즈 솔루션의 안정성으로 이어집니다.',
+        en: 'Live platform operations directly inform the reliability of our enterprise stack.',
       ),
       linkLabel: LocalizationService.pick(
-        ko: 'AI 구축 자세히 보기 →',
-        en: 'Explore AI Services →',
+        ko: '서비스 자세히 보기 →',
+        en: 'Explore Services →',
       ),
       onTapLink: RouteManager.toServices,
     );
@@ -239,8 +236,8 @@ class _HomeOfferingsSection extends StatelessWidget {
         children: [
           Text(
             LocalizationService.pick(
-              ko: 'AINSOFT가 제공하는 두 가지',
-              en: 'Two ways AINSOFT helps your team',
+              ko: 'AINSOFT가 하는 두 가지',
+              en: 'Two pillars of AINSOFT',
             ),
             style: siteTextStyle(
               fontSize: titleSize,
@@ -252,8 +249,8 @@ class _HomeOfferingsSection extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             LocalizationService.pick(
-              ko: '바로 도입하는 제품과, 우리 현장에 맞게 만드는 구축 서비스.',
-              en: 'Ready-to-deploy products and custom AI built around your operations.',
+              ko: '기업용 AI 에이전트 거버넌스 솔루션과, 직접 운영하는 플랫폼 서비스.',
+              en: 'Enterprise AI agent governance solutions and live platforms we operate ourselves.',
             ),
             style: siteTextStyle(
               fontSize: 17,
@@ -266,7 +263,7 @@ class _HomeOfferingsSection extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                productCard,
+                solutionCard,
                 const SizedBox(height: 20),
                 serviceCard,
               ],
@@ -276,7 +273,7 @@ class _HomeOfferingsSection extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: productCard),
+                  Expanded(child: solutionCard),
                   const SizedBox(width: 20),
                   Expanded(child: serviceCard),
                 ],
@@ -528,8 +525,8 @@ class _HomeFlowSection extends StatelessWidget {
         children: [
           Text(
             LocalizationService.pick(
-              ko: '알림이 오면, 다음 일은 워크플로우가 합니다',
-              en: 'When an alert fires, the workflow takes over',
+              ko: '에이전트가 준비하고, 사람은 승인만 합니다',
+              en: 'Agents do the legwork; humans stay in control',
             ),
             style: siteTextStyle(
               fontSize: titleSize,
@@ -587,9 +584,9 @@ class _HomeFlowSection extends StatelessWidget {
           TextLinkArrow(
             label: LocalizationService.pick(
               ko: '개발자를 위한 아키텍처 보기 →',
-              en: 'Explore Product Architecture →',
+              en: 'Explore Solution Architecture →',
             ),
-            onTap: RouteManager.toProducts,
+            onTap: RouteManager.toSolutions,
           ),
         ],
       ),
@@ -716,37 +713,37 @@ class _HomeScenariosSection extends StatelessWidget {
           ko: 'IT 운영 · 관제',
           en: 'IT Ops & Monitoring',
         ),
-        category: LocalizationService.pick(ko: '제품', en: 'Products'),
+        category: 'AISOpsFlow + Ainsoft RAG',
         title: LocalizationService.pick(
-          ko: '새벽 장애 알림',
-          en: '3 AM Incident Alerts',
+          ko: '새벽 장애 에이전트 대응',
+          en: '3 AM Incident Agent',
         ),
         before: LocalizationService.pick(
           ko: '당직자가 매뉴얼을 찾고, 담당자에게 전화하고, 직접 조치',
           en: 'On-call engineers dig through manuals, call owners, and run fixes manually.',
         ),
         after: LocalizationService.pick(
-          ko: '근거와 조치안이 함께 도착하고, 승인 한 번으로 실행',
-          en: 'Context and a remediation plan arrive together — one approval executes and reports.',
+          ko: '에이전트가 근거와 조치안을 준비하고, 승인 한 번으로 실행·보고',
+          en: 'The agent prepares context and a remediation plan — one approval executes and reports.',
         ),
       ),
       ScenarioCard(
         who: LocalizationService.pick(
-          ko: '제조 · 안전관제',
-          en: 'Manufacturing & Safety',
+          ko: '사내 서비스데스크',
+          en: 'Internal Service Desk',
         ),
-        category: LocalizationService.pick(ko: 'AI 구축', en: 'AI Services'),
+        category: 'Ainsoft RAG',
         title: LocalizationService.pick(
-          ko: '매일 쌓이는 검사 이미지',
-          en: 'Daily Inspection Imagery',
+          ko: '권한 기반 사내 정책·매뉴얼 응답',
+          en: 'Permission-Scoped Policy Q&A',
         ),
         before: LocalizationService.pick(
-          ko: '검사자가 이미지와 영상을 하나씩 눈으로 확인',
-          en: 'Inspectors manually review thousands of images and video feeds frame by frame.',
+          ko: '권한 분리 때문에 사내 문서를 AI에 연결하지 못해 반복 문의가 누적',
+          en: 'Permission boundaries keep internal docs out of bots, leaving repetitive tickets to pile up.',
         ),
         after: LocalizationService.pick(
-          ko: 'AI가 이상 징후만 골라 근거와 함께 알림',
-          en: 'Vision AI flags only anomalies with visual evidence for rapid review.',
+          ko: '요청자 권한에 맞는 문서만 근거로 답하고 승인 요청만 담당 팀으로 전달',
+          en: 'Retrieval honors existing ACLs with verifiable citations and escalates only real approvals.',
         ),
       ),
       ScenarioCard(
@@ -755,20 +752,20 @@ class _HomeScenariosSection extends StatelessWidget {
           en: 'Regulated On-Premises',
         ),
         category: LocalizationService.pick(
-          ko: '제품 + AI 구축',
-          en: 'Products + AI Services',
+          ko: '통합 거버넌스',
+          en: 'Unified Governance',
         ),
         title: LocalizationService.pick(
           ko: '데이터를 밖으로 못 내보내는 환경',
           en: 'Air-Gapped & Restricted Data',
         ),
         before: LocalizationService.pick(
-          ko: '보안 정책 때문에 자동화와 AI 도입을 미룸',
-          en: 'Strict data policies stall automation and AI initiatives indefinitely.',
+          ko: '보안 정책과 감사 요건 때문에 클라우드 에이전트 도입을 미룸',
+          en: 'Strict data residency and audit rules stall cloud agent adoption indefinitely.',
         ),
         after: LocalizationService.pick(
-          ko: '실행과 검색 모두 사내에서, 권한 통제 안에서',
-          en: 'Execution and search run inside your network under existing access controls.',
+          ko: '실행과 검색 모두 사내망에서 동작하고 승인·실행 감사 로그를 자동 기록',
+          en: 'Execution and search stay inside your network with complete approval and action audit logs.',
         ),
       ),
     ];

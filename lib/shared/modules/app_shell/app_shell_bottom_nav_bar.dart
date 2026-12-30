@@ -30,24 +30,24 @@ class AppShellBottomNavBar extends StatelessWidget {
         icon: Icons.home_rounded,
       ),
       BottomNavItem(
-        label: LocalizationService.pick(ko: '제품', en: 'Products'),
-        route: RouteManager.productsRoute,
-        icon: Icons.grid_view_rounded,
-      ),
-      BottomNavItem(
-        label: LocalizationService.pick(ko: 'AI 구축', en: 'AI'),
+        label: LocalizationService.pick(ko: '서비스', en: 'Services'),
         route: RouteManager.servicesRoute,
-        icon: Icons.auto_awesome_rounded,
+        icon: Icons.apps_rounded,
       ),
       BottomNavItem(
-        label: LocalizationService.pick(ko: '적용 사례', en: 'Cases'),
+        label: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
         route: RouteManager.solutionsRoute,
-        icon: Icons.lightbulb_rounded,
+        icon: Icons.verified_user_rounded,
       ),
       BottomNavItem(
         label: LocalizationService.pick(ko: '블로그', en: 'Blog'),
         route: RouteManager.postsRoute,
         icon: Icons.article_rounded,
+      ),
+      BottomNavItem(
+        label: LocalizationService.pick(ko: '회사 소개', en: 'About'),
+        route: RouteManager.aboutRoute,
+        icon: Icons.info_outline_rounded,
       ),
     ];
 
@@ -126,6 +126,10 @@ class AppShellBottomNavBar extends StatelessWidget {
     if (route == RouteManager.initialRoute) {
       return currentRoute == RouteManager.initialRoute ||
           currentRoute == RouteManager.homeRoute;
+    }
+    if (route == RouteManager.solutionsRoute &&
+        currentRoute == RouteManager.productsRoute) {
+      return true;
     }
     return currentRoute == route ||
         (route == RouteManager.postsRoute &&

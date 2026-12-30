@@ -7,7 +7,6 @@ import 'package:ainsoft_website/modules/posts/data/models/post_model.dart';
 import 'package:ainsoft_website/modules/posts/data/services/post_service.dart';
 import 'package:ainsoft_website/modules/posts/views/post_detail_page.dart';
 import 'package:ainsoft_website/modules/posts/views/posts_page.dart';
-import 'package:ainsoft_website/modules/products/views/products_page.dart';
 import 'package:ainsoft_website/modules/services/views/services_page.dart';
 import 'package:ainsoft_website/modules/solutions/views/solutions_page.dart';
 import 'package:ainsoft_website/shared/design/assets.dart';
@@ -151,7 +150,7 @@ void main() {
   });
 
   testWidgets(
-    'ProductsPage renders KO/EN, scrolls to developer section, and opens 4 GitHub repos',
+    'ServicesPage renders onsai and Hive Madang in KO/EN and opens external URLs',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1.0;
@@ -163,21 +162,74 @@ void main() {
       await tester.pumpWidget(
         _buildShellApp(
           localeVM: localeVM,
-          currentRoute: RouteManager.productsRoute,
-          child: const ProductsPage(),
+          currentRoute: RouteManager.servicesRoute,
+          child: const ServicesPage(),
         ),
       );
       await tester.pumpAndSettle();
 
-      // Korean content & no raw URLs
-      expect(find.text('운영 자동화와 지식검색을\n바로 도입하는 제품'), findsOneWidget);
+      expect(find.text('AINSOFT가 직접 만들고\n운영하는 서비스'), findsOneWidget);
+      expect(find.text('onsai (온사이)'), findsOneWidget);
+      expect(find.text('하이브마당 (Hive Madang)'), findsOneWidget);
+      expect(find.text('서비스를 운영하는 원칙'), findsOneWidget);
+      _expectNoRawHttpsText(tester);
+
+      await tester.ensureVisible(find.text('온사이 바로가기 →'));
+      await tester.tap(find.text('온사이 바로가기 →'));
+      await tester.pump();
+
+      await tester.ensureVisible(find.text('하이브마당 바로가기 →'));
+      await tester.tap(find.text('하이브마당 바로가기 →'));
+      await tester.pump();
+
+      expect(
+        openedUrls,
+        equals([
+          'https://onsai.ain.ai.kr',
+          'https://hive.ain.ai.kr',
+        ]),
+      );
+
+      await localeVM.selectLanguageCode('en');
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Platforms built and operated by AINSOFT'),
+        findsOneWidget,
+      );
+      expect(find.text('Visit onsai →'), findsOneWidget);
+      expect(find.text('Visit Hive Madang →'), findsOneWidget);
+      _expectNoRawHttpsText(tester);
+    },
+  );
+
+  testWidgets(
+    'SolutionsPage renders agent governance engines, 3 scenarios, scrolls to developer section, and opens 4 GitHub repos in KO/EN',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final openedUrls = <String>[];
+      externalUrlOpenerOverride = openedUrls.add;
+
+      await tester.pumpWidget(
+        _buildShellApp(
+          localeVM: localeVM,
+          currentRoute: RouteManager.solutionsRoute,
+          child: const SolutionsPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('기업이 안심하고 도입하는\n에이전트 실행·거버넌스 플랫폼'), findsOneWidget);
       expect(find.text('AISOpsFlow'), findsWidgets);
       expect(find.text('Ainsoft RAG'), findsWidgets);
-      expect(find.text('팀 상황에 맞는 3가지 도입 방식'), findsOneWidget);
+      expect(find.text('조직 상황에 맞는 3가지 도입 방식'), findsOneWidget);
+      expect(find.byType(ScenarioCard), findsNWidgets(3));
       expect(find.text('개발자를 위한 기술 정보'), findsOneWidget);
       _expectNoRawHttpsText(tester);
 
-      // Anchor scroll moves scroll offset down
+      // Anchor scroll to dark developer section
       final scrollable = tester.widget<SingleChildScrollView>(
         find.byWidgetPredicate(
           (w) => w is SingleChildScrollView && w.scrollDirection == Axis.vertical,
@@ -212,112 +264,13 @@ void main() {
       await localeVM.selectLanguageCode('en');
       await tester.pumpAndSettle();
       expect(
-        find.text(
-          'Ready-to-deploy products for ops automation and knowledge search',
-        ),
+        find.text('The governed runtime for enterprise AI agents'),
         findsOneWidget,
       );
       expect(find.text('Jump to Technical Specs →'), findsOneWidget);
       expect(find.text('For Developers'), findsOneWidget);
+      expect(find.byType(ScenarioCard), findsNWidgets(3));
       _expectNoRawHttpsText(tester);
-    },
-  );
-
-  testWidgets(
-    'ServicesPage renders 3 core offerings, scrolls to developer section, and opens 4 GitHub repos',
-    (tester) async {
-      tester.view.physicalSize = const Size(1280, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-
-      final openedUrls = <String>[];
-      externalUrlOpenerOverride = openedUrls.add;
-
-      await tester.pumpWidget(
-        _buildShellApp(
-          localeVM: localeVM,
-          currentRoute: RouteManager.servicesRoute,
-          child: const ServicesPage(),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      // 3 core deliverables & extended consultation list
-      expect(find.text('문서·도면 이해 AI'), findsOneWidget);
-      expect(find.text('현장 안전·공정 시각지능'), findsOneWidget);
-      expect(find.text('사내 온프레미스 LLM'), findsOneWidget);
-      expect(find.text('확장 상담 가능 영역'), findsOneWidget);
-      expect(find.text('개발자를 위한 기술 정보'), findsOneWidget);
-      _expectNoRawHttpsText(tester);
-
-      // Anchor scroll to dark developer section
-      final scrollable = tester.widget<SingleChildScrollView>(
-        find.byWidgetPredicate(
-          (w) => w is SingleChildScrollView && w.scrollDirection == Axis.vertical,
-        ),
-      );
-      expect(scrollable.controller!.offset, equals(0));
-      await tester.tap(find.text('개발자 기술 정보 바로 보기 →'));
-      await tester.pumpAndSettle();
-      expect(scrollable.controller!.offset, greaterThan(0));
-
-      // Tap all 4 GitHub repo buttons
-      const expectedRepos = <String, String>{
-        'ollama/ollama': 'https://github.com/ollama/ollama',
-        'vllm-project/vllm': 'https://github.com/vllm-project/vllm',
-        'microsoft/BitNet': 'https://github.com/microsoft/BitNet',
-        'ggml-org/llama.cpp': 'https://github.com/ggml-org/llama.cpp',
-      };
-
-      for (final entry in expectedRepos.entries) {
-        final button = find.text(entry.key);
-        await tester.ensureVisible(button);
-        await tester.tap(button);
-        await tester.pump();
-      }
-      expect(openedUrls, equals(expectedRepos.values.toList()));
-
-      // Switch to EN
-      await localeVM.selectLanguageCode('en');
-      await tester.pumpAndSettle();
-      expect(find.text('Document & Drawing AI'), findsOneWidget);
-      expect(find.text('Safety & Process Vision AI'), findsOneWidget);
-      expect(find.text('On-Premises Enterprise LLM'), findsOneWidget);
-      expect(find.text('Jump to Technical Specs →'), findsOneWidget);
-      _expectNoRawHttpsText(tester);
-    },
-  );
-
-  testWidgets(
-    'SolutionsPage renders 6 Before/After scenes and 3 role changes in KO & EN',
-    (tester) async {
-      tester.view.physicalSize = const Size(1280, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-
-      await tester.pumpWidget(
-        _buildShellApp(
-          localeVM: localeVM,
-          currentRoute: RouteManager.solutionsRoute,
-          child: const SolutionsPage(),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ScenarioCard), findsNWidgets(6));
-      expect(find.text('담당자별로 달라지는 일'), findsOneWidget);
-      expect(find.text('운영 담당자'), findsOneWidget);
-      expect(find.text('헬프데스크 담당자'), findsOneWidget);
-      expect(find.text('보안·컴플라이언스 담당자'), findsOneWidget);
-      expect(find.text('개발자를 위한 기술 정보'), findsNothing);
-
-      await localeVM.selectLanguageCode('en');
-      await tester.pumpAndSettle();
-      expect(find.byType(ScenarioCard), findsNWidgets(6));
-      expect(find.text('What changes by role'), findsOneWidget);
-      expect(find.text('Operations Lead'), findsOneWidget);
-      expect(find.text('Service Desk Specialist'), findsOneWidget);
-      expect(find.text('Security & Compliance Lead'), findsOneWidget);
     },
   );
 

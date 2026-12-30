@@ -133,8 +133,8 @@ class FooterBrandBlock extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           LocalizationService.pick(
-            ko: '운영 자동화 제품(AISOpsFlow · Ainsoft RAG)과 현장 맞춤 AI 구축 서비스를 제공합니다.',
-            en: 'Ops automation products (AISOpsFlow · Ainsoft RAG) and custom on-premises AI delivery.',
+            ko: '엔터프라이즈 AI 에이전트 솔루션(AISOpsFlow · Ainsoft RAG)과 자체 서비스(온사이 · 하이브마당)를 만듭니다.',
+            en: 'Enterprise AI agent solutions (AISOpsFlow · Ainsoft RAG) and live services (onsai · Hive Madang).',
           ),
           style: _footerTextStyle(fontSize: 14, height: 1.65),
         ),
@@ -161,15 +161,11 @@ class FooterLinkBlock extends StatelessWidget {
     Localizations.maybeLocaleOf(context);
     final links = <({String label, String route})>[
       (
-        label: LocalizationService.pick(ko: '제품', en: 'Products'),
-        route: RouteManager.productsRoute,
-      ),
-      (
-        label: LocalizationService.pick(ko: 'AI 구축', en: 'AI Services'),
+        label: LocalizationService.pick(ko: '서비스', en: 'Services'),
         route: RouteManager.servicesRoute,
       ),
       (
-        label: LocalizationService.pick(ko: '적용 사례', en: 'Use Cases'),
+        label: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
         route: RouteManager.solutionsRoute,
       ),
       (
@@ -236,6 +232,10 @@ class FooterLinkBlock extends StatelessWidget {
   }
 
   bool _isActive(String route) {
+    if (route == RouteManager.solutionsRoute &&
+        currentRoute == RouteManager.productsRoute) {
+      return true;
+    }
     return currentRoute == route ||
         (route == RouteManager.postsRoute &&
             currentRoute.startsWith('${RouteManager.postsRoute}/'));

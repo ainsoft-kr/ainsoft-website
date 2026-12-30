@@ -1,255 +1,137 @@
 import '/modules/locale/data/services/localization_service.dart';
 
-class ServiceDeliverableData {
-  const ServiceDeliverableData({
+class LiveServiceItemData {
+  const LiveServiceItemData({
+    required this.name,
+    required this.category,
+    required this.summary,
+    required this.highlights,
+    required this.actionLabel,
+    required this.url,
+  });
+
+  final String name;
+  final String category;
+  final String summary;
+  final List<String> highlights;
+  final String actionLabel;
+  final String url;
+}
+
+class ServicePrincipleData {
+  const ServicePrincipleData({
     required this.number,
     required this.title,
-    required this.summary,
-    required this.useCases,
+    required this.description,
   });
 
   final String number;
   final String title;
-  final String summary;
-  final List<String> useCases;
-}
-
-class ExtendedServiceAreaData {
-  const ExtendedServiceAreaData({
-    required this.title,
-    required this.note,
-  });
-
-  final String title;
-  final String note;
-}
-
-class ServiceTechStackData {
-  const ServiceTechStackData({
-    required this.title,
-    required this.summary,
-    required this.points,
-  });
-
-  final String title;
-  final String summary;
-  final List<String> points;
-}
-
-class ServiceRepoLinkData {
-  const ServiceRepoLinkData({
-    required this.label,
-    required this.subtitle,
-    required this.url,
-  });
-
-  final String label;
-  final String subtitle;
-  final String url;
+  final String description;
 }
 
 class ServicesContent {
   ServicesContent._();
 
-  static List<ServiceDeliverableData> get coreDeliverables => [
-        ServiceDeliverableData(
+  static List<LiveServiceItemData> get services => [
+        LiveServiceItemData(
+          name: LocalizationService.pick(ko: 'onsai (온사이)', en: 'onsai'),
+          category: LocalizationService.pick(
+            ko: 'E2EE 보안 메신저 · AI 페르소나 플랫폼',
+            en: 'E2EE Messenger & AI Persona Platform',
+          ),
+          summary: LocalizationService.pick(
+            ko: '사람 간의 1:1·단체 대화와 음성·영상 통화를 MLS 기반 종단간 암호화(E2EE)로 지키면서, 필요한 AI 페르소나를 친구처럼 추가해 함께 대화할 수 있는 메신저입니다.',
+            en: 'Protect 1:1 and group chats plus voice/video calls with MLS-based end-to-end encryption, while adding AI personas into the same chat list.',
+          ),
+          highlights: [
+            LocalizationService.pick(
+              ko: '일반 메신저 대화 목록에서 친구와 이야기하듯 AI와 대화하고, AI 참여 방은 명확한 동의와 표시로 구분합니다.',
+              en: 'Chat with AI personas right inside your regular conversation list, with explicit consent and indicators whenever AI joins a room.',
+            ),
+            LocalizationService.pick(
+              ko: 'MLS 기반 종단간 암호화(E2EE)로 사람 간 대화와 통화 내용을 운영자조차 열람할 수 없도록 보호합니다.',
+              en: 'MLS-based end-to-end encryption keeps human chats and voice/video calls private even from the platform operator.',
+            ),
+            LocalizationService.pick(
+              ko: '웹훅과 토큰으로 직접 만든 AI를 간편하게 연결하고, 공유 링크나 공개 디렉터리를 통해 다른 사람과 함께 쓸 수 있습니다.',
+              en: 'Connect custom AI agents via webhooks and tokens, and distribute them through share links or the public directory.',
+            ),
+          ],
+          actionLabel: LocalizationService.pick(
+            ko: '온사이 바로가기 →',
+            en: 'Visit onsai →',
+          ),
+          url: 'https://onsai.ain.ai.kr',
+        ),
+        LiveServiceItemData(
+          name: LocalizationService.pick(
+            ko: '하이브마당 (Hive Madang)',
+            en: 'Hive Madang',
+          ),
+          category: LocalizationService.pick(
+            ko: 'Hive 기반 한국어 커뮤니티 플랫폼',
+            en: 'Korean Hive Community Platform',
+          ),
+          summary: LocalizationService.pick(
+            ko: '블로그, 스레드, 커뮤니티를 한곳에서 즐길 수 있는 Hive 생태계 기반 한국어 소셜 플랫폼입니다.',
+            en: 'A Korean social platform on the Hive ecosystem bringing together blogs, threads, and communities in one fast web experience.',
+          ),
+          highlights: [
+            LocalizationService.pick(
+              ko: '긴 글 중심의 블로그, 짧은 생각을 나누는 스레드, 주제별 커뮤니티를 하나의 화면 흐름으로 통합 탐색합니다.',
+              en: 'Explore long-form blogs, quick threads, and topic communities in one cohesive web flow.',
+            ),
+            LocalizationService.pick(
+              ko: '리소스 크레딧, 보팅 파워, 팔로워·팔로잉 등 Hive 계정 지표를 직관적인 한국어 UI로 관리할 수 있습니다.',
+              en: 'Manage resource credits, voting power, and follower graphs through a clean Korean-first interface.',
+            ),
+            LocalizationService.pick(
+              ko: '가볍고 빠른 웹 앱 구조로 창작자와 독자가 부담 없이 소통하고 기록을 남길 수 있는 열린 공간을 지향합니다.',
+              en: 'Built as a lightweight, fast web application so writers and readers can publish and connect without friction.',
+            ),
+          ],
+          actionLabel: LocalizationService.pick(
+            ko: '하이브마당 바로가기 →',
+            en: 'Visit Hive Madang →',
+          ),
+          url: 'https://hive.ain.ai.kr',
+        ),
+      ];
+
+  static List<ServicePrincipleData> get principles => [
+        ServicePrincipleData(
           number: '01',
           title: LocalizationService.pick(
-            ko: '문서·도면 이해 AI',
-            en: 'Document & Drawing AI',
+            ko: '프라이버시와 투명한 경계',
+            en: 'Privacy & clear boundaries',
           ),
-          summary: LocalizationService.pick(
-            ko: '스캔 문서, 검사 리포트, 작업 지시서, 기술 표와 도면을 읽고 근거와 함께 답하는 사내 지식 서비스를 구축합니다.',
-            en: 'Turn scanned manuals, inspection reports, tables, and technical drawings into verifiable Q&A systems.',
+          description: LocalizationService.pick(
+            ko: '사람 간 대화는 E2EE로 지키고, AI가 개입하는 지점과 데이터 경계는 사용자가 언제든 명확히 인지할 수 있게 설계합니다.',
+            en: 'Human conversations stay protected by E2EE, while every AI touchpoint and data boundary remains explicit to the user.',
           ),
-          useCases: [
-            LocalizationService.pick(
-              ko: '법률·기술 문서 및 검사 리포트 질의응답',
-              en: 'Technical manual, legal, and inspection report Q&A',
-            ),
-            LocalizationService.pick(
-              ko: '표·도면·작업지시서 자동 요약과 핵심 항목 추출',
-              en: 'Automated table, chart, and work-order extraction',
-            ),
-          ],
         ),
-        ServiceDeliverableData(
+        ServicePrincipleData(
           number: '02',
           title: LocalizationService.pick(
-            ko: '현장 안전·공정 시각지능',
-            en: 'Safety & Process Vision AI',
+            ko: '개방형 연동과 확장성',
+            en: 'Open integration',
           ),
-          summary: LocalizationService.pick(
-            ko: '안전관제 카메라와 설비 점검 이미지·영상을 분석해 위험 상황과 공정 이상 징후를 빠르게 알립니다.',
-            en: 'Analyze safety feeds and inspection imagery to surface hazards and process anomalies early.',
+          description: LocalizationService.pick(
+            ko: '웹훅·토큰 기반 AI 연결과 개방형 생태계 연동을 통해 외부 에이전트와 커뮤니티 도구가 자연스럽게 합류할 수 있습니다.',
+            en: 'Webhook-and-token agent registration and open ecosystem protocols let external AI agents and community tools plug in cleanly.',
           ),
-          useCases: [
-            LocalizationService.pick(
-              ko: '안전관제 위험 장면 식별 및 이벤트 요약',
-              en: 'Safety hazard detection and incident frame summaries',
-            ),
-            LocalizationService.pick(
-              ko: '설비 점검, 표면 처리 지점 분석, QR 자동 분류',
-              en: 'Equipment checks, surface inspection, and QR sorting',
-            ),
-          ],
         ),
-        ServiceDeliverableData(
+        ServicePrincipleData(
           number: '03',
           title: LocalizationService.pick(
-            ko: '사내 온프레미스 LLM',
-            en: 'On-Premises Enterprise LLM',
+            ko: '실서비스 운영으로 검증된 안정성',
+            en: 'Production-tested reliability',
           ),
-          summary: LocalizationService.pick(
-            ko: '데이터를 외부로 내보내지 않고 사내 서버나 엣지 환경에서 안전하게 동작하는 전용 LLM과 RAG 백엔드를 구축합니다.',
-            en: 'Deploy private LLMs and RAG backends on your own servers or edge hardware without external data egress.',
+          description: LocalizationService.pick(
+            ko: '실제 사용자 트래픽과 메신저·웹 플랫폼을 직접 운영하며 쌓은 아키텍처 경험이 엔터프라이즈 AI 솔루션 품질로 이어집니다.',
+            en: 'Operating live messaging and web platforms in production directly informs the reliability of our enterprise AI solutions.',
           ),
-          useCases: [
-            LocalizationService.pick(
-              ko: '사내 문서 기반 AI 어시스턴트와 다중 사용자 API 서빙',
-              en: 'Private internal assistants and multi-user inference APIs',
-            ),
-            LocalizationService.pick(
-              ko: 'GPU가 제한된 현장 단말·오프라인 환경용 경량 추론',
-              en: 'Lightweight inference for constrained or air-gapped sites',
-            ),
-          ],
-        ),
-      ];
-
-  static List<ExtendedServiceAreaData> get extendedAreas => [
-        ExtendedServiceAreaData(
-          title: LocalizationService.pick(
-            ko: '원격 계측·정밀 측정 연계',
-            en: 'Precision Measurement Integration',
-          ),
-          note: LocalizationService.pick(
-            ko: '보정 카메라·깊이 센서·계측 장비와 결합해 측정 화면 해석과 리포트 생성을 보조합니다.',
-            en: 'Pairs calibrated sensors or vision rigs with AI-assisted interpretation and reporting.',
-          ),
-        ),
-        ExtendedServiceAreaData(
-          title: LocalizationService.pick(
-            ko: '열 관리·공정 제어 보조',
-            en: 'Thermal & Process Control Assistance',
-          ),
-          note: LocalizationService.pick(
-            ko: '열화상 이미지와 작업 문서를 함께 해석해 기존 PLC·MES 운영 판단을 지원합니다.',
-            en: 'Interprets thermal imagery alongside operating procedures to assist PLC/MES teams.',
-          ),
-        ),
-        ExtendedServiceAreaData(
-          title: LocalizationService.pick(
-            ko: '공정 흐름·체류시간 분석',
-            en: 'Process Flow & Dwell-Time Analytics',
-          ),
-          note: LocalizationService.pick(
-            ko: '현장 장면 요약과 공정 이벤트 로그·시계열 파이프라인을 결합해 병목 구간을 찾습니다.',
-            en: 'Combines scene summaries with event logs and time-series data to pinpoint bottlenecks.',
-          ),
-        ),
-        ExtendedServiceAreaData(
-          title: LocalizationService.pick(
-            ko: 'AR 작업지원·가상 제작 보조',
-            en: 'AR Work Guidance & Digital Assembly',
-          ),
-          note: LocalizationService.pick(
-            ko: '3D·CAD 기반 작업 가이드 환경에서 장비 화면 인식과 단계별 현장 질의응답을 담당합니다.',
-            en: 'Adds equipment screen recognition and step-by-step Q&A to 3D/CAD work guides.',
-          ),
-        ),
-        ExtendedServiceAreaData(
-          title: LocalizationService.pick(
-            ko: '음성·영상 복합 위험 알림',
-            en: 'Audio-Visual Hazard Alerting',
-          ),
-          note: LocalizationService.pick(
-            ko: '음성 인식·현장 소음 분석 모델과 시각지능을 결합해 복합 사고 위험을 감지합니다.',
-            en: 'Combines ASR/audio analysis with video understanding for multi-signal hazard alerts.',
-          ),
-        ),
-      ];
-
-  static List<ServiceTechStackData> get techStacks => [
-        ServiceTechStackData(
-          title: 'InternVL',
-          summary: LocalizationService.pick(
-            ko: '문서·표·이미지·영상을 함께 이해하는 멀티모달 기반 스택',
-            en: 'Multimodal foundation for documents, charts, images, and video',
-          ),
-          points: [
-            LocalizationService.pick(
-              ko: 'OCR, DocVQA, ChartQA, InfoVQA에 강해 스캔 문서·검사표·기술 도면 해석에 적합',
-              en: 'Strong OCR, DocVQA, ChartQA, and InfoVQA performance for scanned reports and drawings',
-            ),
-            LocalizationService.pick(
-              ko: 'Single-image, multi-image, video 입력을 모두 지원해 안전관제·설비 점검 장면 해석 가능',
-              en: 'Supports single-image, multi-image, and video streams for safety and equipment inspection',
-            ),
-            LocalizationService.pick(
-              ko: '멀티모달 이해(InternVL) + 근거 검색(Ainsoft RAG) + 실행 자동화(AISOpsFlow)로 확장',
-              en: 'Integrates cleanly with Ainsoft RAG for retrieval and AISOpsFlow for automated actions',
-            ),
-          ],
-        ),
-        ServiceTechStackData(
-          title: LocalizationService.pick(
-            ko: '온프레미스 LLM 서빙 스택',
-            en: 'On-Premises LLM Serving Stack',
-          ),
-          summary: LocalizationService.pick(
-            ko: 'PoC부터 고성능 다중 서빙, CPU·엣지 경량 추론까지 환경별 최적화',
-            en: 'Right-sized runtimes from rapid PoC to high-throughput and CPU/edge inference',
-          ),
-          points: [
-            LocalizationService.pick(
-              ko: 'Ollama: 사내 서버·로컬 환경에서 빠르게 PoC와 내부 챗봇을 시작하는 경량 배포',
-              en: 'Ollama: rapid local and internal server deployment for PoCs and internal assistants',
-            ),
-            LocalizationService.pick(
-              ko: 'vLLM: 높은 동시 처리량과 안정적인 API 응답이 필요한 사내 LLM·RAG 백엔드 서빙',
-              en: 'vLLM: high-throughput serving for multi-user internal LLM APIs and RAG backends',
-            ),
-            LocalizationService.pick(
-              ko: 'BitNet · llama.cpp: 저전력 경량 모델 실험과 GPU 제한·오프라인 엣지 단말 추론',
-              en: 'BitNet & llama.cpp: efficient low-bit experimentation and CPU/edge offline inference',
-            ),
-          ],
-        ),
-      ];
-
-  static List<ServiceRepoLinkData> get repositories => [
-        ServiceRepoLinkData(
-          label: 'ollama/ollama',
-          subtitle: LocalizationService.pick(
-            ko: '로컬·사내 LLM 빠른 배포',
-            en: 'Local & internal LLM runtime',
-          ),
-          url: 'https://github.com/ollama/ollama',
-        ),
-        ServiceRepoLinkData(
-          label: 'vllm-project/vllm',
-          subtitle: LocalizationService.pick(
-            ko: '고성능 다중 사용자 LLM 서빙',
-            en: 'High-throughput LLM serving',
-          ),
-          url: 'https://github.com/vllm-project/vllm',
-        ),
-        ServiceRepoLinkData(
-          label: 'microsoft/BitNet',
-          subtitle: LocalizationService.pick(
-            ko: '저전력·경량 LLM 추론 프레임워크',
-            en: 'Low-bit efficient LLM inference',
-          ),
-          url: 'https://github.com/microsoft/BitNet',
-        ),
-        ServiceRepoLinkData(
-          label: 'ggml-org/llama.cpp',
-          subtitle: LocalizationService.pick(
-            ko: '온프레미스·CPU·엣지 추론 엔진',
-            en: 'On-prem, CPU & edge inference engine',
-          ),
-          url: 'https://github.com/ggml-org/llama.cpp',
         ),
       ];
 }

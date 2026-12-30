@@ -101,19 +101,19 @@ class AboutContent {
             en: 'Experienced across JVM and Python backends, cloud and DevOps infrastructure, data-intensive systems, and enterprise platforms built for both public and private organizations.',
           ),
           LocalizationService.pick(
-            ko: '현재 AINSOFT에서 AISOpsFlow와 Ainsoft RAG를 직접 설계·구현하며, 현장에 실제로 안착하는 운영 자동화와 맞춤 AI 구축에 집중하고 있습니다.',
-            en: 'At AINSOFT, he leads the architecture and engineering of AISOpsFlow, Ainsoft RAG, and custom on-premises AI systems.',
+            ko: '현재 AINSOFT에서 엔터프라이즈 AI 에이전트 솔루션(AISOpsFlow · Ainsoft RAG)을 설계·구현하고, 온사이(onsai)와 하이브마당(Hive Madang) 같은 자체 서비스를 직접 운영하고 있습니다.',
+            en: 'At AINSOFT, he leads the architecture of enterprise AI agent solutions (AISOpsFlow · Ainsoft RAG) and operates live platforms including onsai and Hive Madang.',
           ),
         ],
         experiences: [
           FounderExperienceData(
             label: LocalizationService.pick(
-              ko: '제품 설계 및 개발',
-              en: 'Product Engineering',
+              ko: '솔루션 및 서비스 개발',
+              en: 'Solutions & Platform Engineering',
             ),
             detail: LocalizationService.pick(
-              ko: 'AINSOFT(AISOpsFlow · Ainsoft RAG), FavoriteMedium에서 운영 자동화, 지식검색, 시뮬레이션, 예약·시설 관리 제품 설계 및 구현',
-              en: 'Led product architecture and delivery at AINSOFT (AISOpsFlow, Ainsoft RAG) and FavoriteMedium across automation, search, simulation, and facility platforms.',
+              ko: 'AINSOFT(AISOpsFlow · Ainsoft RAG · onsai · 하이브마당) 및 FavoriteMedium에서 에이전트 거버넌스, 지식검색, E2EE 메신저, 웹 커뮤니티 플랫폼 설계 및 구현',
+              en: 'Led architecture and delivery at AINSOFT (AISOpsFlow, Ainsoft RAG, onsai, Hive Madang) and FavoriteMedium across agent governance, search, E2EE messaging, and web platforms.',
             ),
           ),
           FounderExperienceData(

@@ -85,15 +85,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Header has 5 nav links + KO|EN + CTA, and no Home link in desktop header
+    // Header has 4 nav links + KO|EN + CTA, and no Home/legacy links in desktop header
     final header = find.byType(AppShellHeader);
-    expect(find.descendant(of: header, matching: find.text('제품')), findsOneWidget);
     expect(
-      find.descendant(of: header, matching: find.text('AI 구축')),
+      find.descendant(of: header, matching: find.text('서비스')),
       findsOneWidget,
     );
     expect(
-      find.descendant(of: header, matching: find.text('적용 사례')),
+      find.descendant(of: header, matching: find.text('솔루션')),
       findsOneWidget,
     );
     expect(
@@ -103,6 +102,15 @@ void main() {
     expect(
       find.descendant(of: header, matching: find.text('회사 소개')),
       findsOneWidget,
+    );
+    expect(find.descendant(of: header, matching: find.text('제품')), findsNothing);
+    expect(
+      find.descendant(of: header, matching: find.text('AI 구축')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: header, matching: find.text('적용 사례')),
+      findsNothing,
     );
     expect(find.descendant(of: header, matching: find.text('Home')), findsNothing);
     expect(find.descendant(of: header, matching: find.text('KO')), findsOneWidget);
@@ -118,13 +126,13 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
 
     // 6 sections on Home, zero legacy fake metric cards or pill chips
-    expect(find.text('운영팀이 반복하던 일을\nAI 워크플로우로 바꿉니다.'), findsOneWidget);
-    expect(find.text('AINSOFT가 제공하는 두 가지'), findsOneWidget);
-    expect(find.text('알림이 오면, 다음 일은 워크플로우가 합니다'), findsOneWidget);
+    expect(find.text('통제 가능한 AI 에이전트,\n직접 운영하는 서비스.'), findsOneWidget);
+    expect(find.text('AINSOFT가 하는 두 가지'), findsOneWidget);
+    expect(find.text('에이전트가 준비하고, 사람은 승인만 합니다'), findsOneWidget);
     expect(find.text('승인'), findsOneWidget);
     expect(find.text('이런 팀에서 달라집니다'), findsOneWidget);
     expect(find.text('도입이 부담스럽지 않도록'), findsOneWidget);
-    expect(find.text('우리 팀의 반복 업무부터 함께 정리해 보세요'), findsOneWidget);
+    expect(find.text('우리 조직의 첫 에이전트 워크플로우부터 함께 설계해 보세요'), findsOneWidget);
 
     expect(find.text('AINSOFT PRODUCT SUITE'), findsNothing);
     expect(find.text('From Alert'), findsNothing);
@@ -139,7 +147,7 @@ void main() {
     await tester.tap(find.text('어떻게 동작하나요 →'));
     await tester.pumpAndSettle();
     expect(scrollable.controller!.offset, greaterThan(0));
-    expect(find.text('알림이 오면, 다음 일은 워크플로우가 합니다'), findsOneWidget);
+    expect(find.text('에이전트가 준비하고, 사람은 승인만 합니다'), findsOneWidget);
   });
 
   testWidgets(
@@ -165,19 +173,19 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bottomBar, matching: find.text('제품')),
+        find.descendant(of: bottomBar, matching: find.text('서비스')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bottomBar, matching: find.text('AI 구축')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: bottomBar, matching: find.text('적용 사례')),
+        find.descendant(of: bottomBar, matching: find.text('솔루션')),
         findsOneWidget,
       );
       expect(
         find.descendant(of: bottomBar, matching: find.text('블로그')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('회사 소개')),
         findsOneWidget,
       );
 
@@ -195,9 +203,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('홈'), findsWidgets);
-      expect(find.text('제품'), findsWidgets);
-      expect(find.text('AI 구축'), findsWidgets);
-      expect(find.text('적용 사례'), findsWidgets);
+      expect(find.text('서비스'), findsWidgets);
+      expect(find.text('솔루션'), findsWidgets);
       expect(find.text('기술 블로그'), findsWidgets);
       expect(find.text('회사 소개'), findsWidgets);
       expect(find.text('KO'), findsOneWidget);
@@ -207,25 +214,25 @@ void main() {
       await tester.tap(find.text('EN'));
       await tester.pumpAndSettle();
       expect(find.text('Home'), findsWidgets);
-      expect(find.text('Products'), findsWidgets);
+      expect(find.text('Services'), findsWidgets);
       expect(
         find.descendant(of: bottomBar, matching: find.text('Home')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bottomBar, matching: find.text('Products')),
+        find.descendant(of: bottomBar, matching: find.text('Services')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: bottomBar, matching: find.text('AI')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: bottomBar, matching: find.text('Cases')),
+        find.descendant(of: bottomBar, matching: find.text('Solutions')),
         findsOneWidget,
       );
       expect(
         find.descendant(of: bottomBar, matching: find.text('Blog')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: bottomBar, matching: find.text('About')),
         findsOneWidget,
       );
     },

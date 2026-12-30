@@ -5,7 +5,6 @@ import '/core/routing/route_manager.dart';
 import '/modules/about/views/about_page.dart';
 import '/modules/contact/views/contact_page.dart';
 import '/modules/home/views/home_page.dart';
-import '/modules/products/views/products_page.dart';
 import '/modules/posts/views/post_detail_page.dart';
 import '/modules/posts/views/posts_page.dart';
 import '/modules/services/views/services_page.dart';
@@ -24,7 +23,7 @@ class AppShellPage extends StatelessWidget {
       child: switch (currentRoute) {
         RouteManager.initialRoute || RouteManager.homeRoute => const HomePage(),
         RouteManager.aboutRoute => const AboutPage(),
-        RouteManager.productsRoute => const ProductsPage(),
+        RouteManager.productsRoute ||
         RouteManager.solutionsRoute => const SolutionsPage(),
         RouteManager.servicesRoute => const ServicesPage(),
         RouteManager.postsRoute => const PostsPage(),
