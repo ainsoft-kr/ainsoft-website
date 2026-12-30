@@ -1,4 +1,6 @@
+import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
+import '/shared/design/assets.dart';
 
 class LiveServiceItemData {
   const LiveServiceItemData({
@@ -6,16 +8,22 @@ class LiveServiceItemData {
     required this.category,
     required this.summary,
     required this.highlights,
+    required this.detailLabel,
+    required this.detailRoute,
     required this.actionLabel,
     required this.url,
+    required this.screenshotAssetPath,
   });
 
   final String name;
   final String category;
   final String summary;
   final List<String> highlights;
+  final String detailLabel;
+  final String detailRoute;
   final String actionLabel;
   final String url;
+  final String screenshotAssetPath;
 }
 
 class ServicePrincipleData {
@@ -58,11 +66,17 @@ class ServicesContent {
               en: 'Connect custom AI agents via webhooks and tokens, and distribute them through share links or the public directory.',
             ),
           ],
+          detailLabel: LocalizationService.pick(
+            ko: '자세히 보기 →',
+            en: 'View details →',
+          ),
+          detailRoute: RouteManager.onsaiServiceRoute,
           actionLabel: LocalizationService.pick(
-            ko: '온사이 바로가기 →',
-            en: 'Visit onsai →',
+            ko: '사이트 바로가기 ↗',
+            en: 'Open site ↗',
           ),
           url: 'https://onsai.ain.ai.kr',
+          screenshotAssetPath: AppAssets.onsaiHomeScreenshotPath,
         ),
         LiveServiceItemData(
           name: LocalizationService.pick(
@@ -91,11 +105,17 @@ class ServicesContent {
               en: 'Built as a lightweight, fast web application so writers and readers can publish and connect without friction.',
             ),
           ],
+          detailLabel: LocalizationService.pick(
+            ko: '자세히 보기 →',
+            en: 'View details →',
+          ),
+          detailRoute: RouteManager.hiveServiceRoute,
           actionLabel: LocalizationService.pick(
-            ko: '하이브마당 바로가기 →',
-            en: 'Visit Hive Madang →',
+            ko: '사이트 바로가기 ↗',
+            en: 'Open site ↗',
           ),
           url: 'https://hive.ain.ai.kr',
+          screenshotAssetPath: AppAssets.hiveHomeScreenshotPath,
         ),
       ];
 

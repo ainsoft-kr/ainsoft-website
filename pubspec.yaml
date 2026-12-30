@@ -35,5 +35,6 @@ flutter:
 
   assets:
     - assets/icons/
+    - assets/images/services/
     - assets/posts/
     - google_fonts/

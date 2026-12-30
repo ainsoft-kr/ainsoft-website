@@ -56,6 +56,16 @@ List<AppShellNavItem> _primaryNavItems() => [
   AppShellNavItem(
     label: LocalizationService.pick(ko: '서비스', en: 'Services'),
     route: RouteManager.servicesRoute,
+    children: [
+      AppShellNavItem(
+        label: LocalizationService.pick(ko: 'onsai (온사이)', en: 'onsai'),
+        route: RouteManager.onsaiServiceRoute,
+      ),
+      AppShellNavItem(
+        label: LocalizationService.pick(ko: '하이브마당', en: 'Hive Madang'),
+        route: RouteManager.hiveServiceRoute,
+      ),
+    ],
   ),
   AppShellNavItem(
     label: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
@@ -125,11 +135,21 @@ class AppShellHeader extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 for (final item in items) ...[
-                                  AppShellNavLink(
-                                    label: item.label,
-                                    active: _isActive(item.route),
-                                    onTap: () => _navigate(context, item.route),
-                                  ),
+                                  if (item.children.isNotEmpty)
+                                    _AppShellNavDropdown(
+                                      item: item,
+                                      active: _isActive(item.route),
+                                      currentRoute: currentRoute,
+                                      onSelectRoute: (route) =>
+                                          _navigate(context, route),
+                                    )
+                                  else
+                                    AppShellNavLink(
+                                      label: item.label,
+                                      active: _isActive(item.route),
+                                      onTap: () =>
+                                          _navigate(context, item.route),
+                                    ),
                                   const SizedBox(width: 4),
                                 ],
                                 const SizedBox(width: 8),
@@ -222,7 +242,7 @@ class AppShellHeader extends StatelessWidget {
                     ],
                   ),
                   const Divider(color: _line, height: 24),
-                  for (final item in items)
+                  for (final item in items) ...[
                     InkWell(
                       onTap: () {
                         Navigator.of(sheetContext).pop();
@@ -261,6 +281,34 @@ class AppShellHeader extends StatelessWidget {
                         ),
                       ),
                     ),
+                    for (final child in item.children)
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(sheetContext).pop();
+                          _navigate(context, child.route);
+                        },
+                        borderRadius: BorderRadius.circular(10),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 8, 8, 8),
+                          child: Row(
+                            children: [
+                              Text(
+                                '└  ${child.label}',
+                                style: _shellTextStyle(
+                                  fontSize: 14,
+                                  fontWeight: currentRoute == child.route
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                  color: currentRoute == child.route
+                                      ? _ink
+                                      : _muted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
                   const SizedBox(height: 16),
                   ContactButton(
                     fullWidth: true,
@@ -285,6 +333,11 @@ class AppShellHeader extends StatelessWidget {
     if (route == RouteManager.initialRoute) {
       return currentRoute == RouteManager.initialRoute ||
           currentRoute == RouteManager.homeRoute;
+    }
+    if (route == RouteManager.servicesRoute &&
+        (currentRoute == RouteManager.servicesRoute ||
+            currentRoute.startsWith('${RouteManager.servicesRoute}/'))) {
+      return true;
     }
     if (route == RouteManager.solutionsRoute &&
         currentRoute == RouteManager.productsRoute) {
@@ -445,10 +498,104 @@ class BrandMark extends StatelessWidget {
 }
 
 class AppShellNavItem {
-  const AppShellNavItem({required this.label, required this.route});
+  const AppShellNavItem({
+    required this.label,
+    required this.route,
+    this.children = const [],
+  });
 
   final String label;
   final String route;
+  final List<AppShellNavItem> children;
+}
+
+class _AppShellNavDropdown extends StatelessWidget {
+  const _AppShellNavDropdown({
+    required this.item,
+    required this.active,
+    required this.currentRoute,
+    required this.onSelectRoute,
+  });
+
+  final AppShellNavItem item;
+  final bool active;
+  final String currentRoute;
+  final ValueChanged<String> onSelectRoute;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      tooltip: item.label,
+      offset: const Offset(0, 44),
+      color: Colors.white,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: _line),
+      ),
+      onSelected: onSelectRoute,
+      itemBuilder: (context) => [
+        PopupMenuItem<String>(
+          value: item.route,
+          child: Text(
+            LocalizationService.pick(ko: '서비스 전체 보기', en: 'All Services'),
+            style: _shellTextStyle(
+              fontSize: 14,
+              fontWeight: currentRoute == item.route
+                  ? FontWeight.w700
+                  : FontWeight.w500,
+              color: currentRoute == item.route ? _ink : _ink2,
+            ),
+          ),
+        ),
+        const PopupMenuDivider(height: 1),
+        for (final child in item.children)
+          PopupMenuItem<String>(
+            value: child.route,
+            child: Text(
+              child.label,
+              style: _shellTextStyle(
+                fontSize: 14,
+                fontWeight: currentRoute == child.route
+                    ? FontWeight.w700
+                    : FontWeight.w500,
+                color: currentRoute == child.route ? _ink : _ink2,
+              ),
+            ),
+          ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        child: Container(
+          padding: const EdgeInsets.only(bottom: 2),
+          decoration: active
+              ? const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: _ink, width: 2)),
+                )
+              : null,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                item.label,
+                style: _shellTextStyle(
+                  fontSize: 15,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  color: active ? _ink : _ink2,
+                ),
+              ),
+              const SizedBox(width: 2),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 16,
+                color: active ? _ink : _ink2,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class AppShellNavLink extends StatelessWidget {

@@ -17,6 +17,8 @@ final appModule = createModule(
       RouteManager.productsRoute,
       RouteManager.solutionsRoute,
       RouteManager.servicesRoute,
+      RouteManager.onsaiServiceRoute,
+      RouteManager.hiveServiceRoute,
       RouteManager.postsRoute,
       '${RouteManager.postsRoute}/:slug',
       RouteManager.contactRoute,

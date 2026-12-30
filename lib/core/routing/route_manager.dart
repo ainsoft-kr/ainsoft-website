@@ -10,6 +10,8 @@ class RouteManager {
   static const String productsRoute = '/products';
   static const String solutionsRoute = '/solutions';
   static const String servicesRoute = '/services';
+  static const String onsaiServiceRoute = '/services/onsai';
+  static const String hiveServiceRoute = '/services/hive';
   static const String postsRoute = '/posts';
   static const String contactRoute = '/contact';
   static const String authRoute = '/auth';
@@ -55,6 +57,8 @@ class RouteManager {
   static Future<dynamic>? toProducts() => offAll(productsRoute);
   static Future<dynamic>? toSolutions() => offAll(solutionsRoute);
   static Future<dynamic>? toServices() => offAll(servicesRoute);
+  static Future<dynamic>? toOnsaiService() => offAll(onsaiServiceRoute);
+  static Future<dynamic>? toHiveService() => offAll(hiveServiceRoute);
   static Future<dynamic>? toPosts() => offAll(postsRoute);
   static Future<dynamic>? toPost(String slug) => offAll('$postsRoute/$slug');
   static Future<dynamic>? toContact() => offAll(contactRoute);

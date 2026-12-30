@@ -159,22 +159,36 @@ class FooterLinkBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Localizations.maybeLocaleOf(context);
-    final links = <({String label, String route})>[
+    final links = <({String label, String route, bool indented})>[
       (
         label: LocalizationService.pick(ko: '서비스', en: 'Services'),
         route: RouteManager.servicesRoute,
+        indented: false,
+      ),
+      (
+        label: LocalizationService.pick(ko: 'onsai (온사이)', en: 'onsai'),
+        route: RouteManager.onsaiServiceRoute,
+        indented: true,
+      ),
+      (
+        label: LocalizationService.pick(ko: '하이브마당', en: 'Hive Madang'),
+        route: RouteManager.hiveServiceRoute,
+        indented: true,
       ),
       (
         label: LocalizationService.pick(ko: '솔루션', en: 'Solutions'),
         route: RouteManager.solutionsRoute,
+        indented: false,
       ),
       (
         label: LocalizationService.pick(ko: '기술 블로그', en: 'Blog'),
         route: RouteManager.postsRoute,
+        indented: false,
       ),
       (
         label: LocalizationService.pick(ko: '회사 소개', en: 'About'),
         route: RouteManager.aboutRoute,
+        indented: false,
       ),
     ];
 
@@ -199,9 +213,11 @@ class FooterLinkBlock extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 onTap: () => _navigate(context, link.route),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 6,
-                    horizontal: 2,
+                  padding: EdgeInsets.fromLTRB(
+                    link.indented ? 12 : 2,
+                    6,
+                    2,
+                    6,
                   ),
                   child: Container(
                     padding: const EdgeInsets.only(bottom: 1),
@@ -213,9 +229,9 @@ class FooterLinkBlock extends StatelessWidget {
                           )
                         : null,
                     child: Text(
-                      link.label,
+                      link.indented ? '└ ${link.label}' : link.label,
                       style: _footerTextStyle(
-                        fontSize: 14,
+                        fontSize: link.indented ? 13 : 14,
                         fontWeight: _isActive(link.route)
                             ? FontWeight.w700
                             : FontWeight.w500,
@@ -232,6 +248,11 @@ class FooterLinkBlock extends StatelessWidget {
   }
 
   bool _isActive(String route) {
+    if (route == RouteManager.servicesRoute &&
+        (currentRoute == RouteManager.servicesRoute ||
+            currentRoute.startsWith('${RouteManager.servicesRoute}/'))) {
+      return true;
+    }
     if (route == RouteManager.solutionsRoute &&
         currentRoute == RouteManager.productsRoute) {
       return true;

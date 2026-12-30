@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '/core/infrastructure/links/external_link_opener.dart';
+import '/core/routing/route_manager.dart';
 import '/modules/locale/data/services/localization_service.dart';
 import '/modules/services/controllers/services_view_model.dart';
 import '/modules/services/data/services_content.dart';
@@ -123,6 +124,25 @@ class _LiveServiceCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              decoration: BoxDecoration(
+                color: SiteColors.surface,
+                border: Border.all(color: SiteColors.line),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: AspectRatio(
+                aspectRatio: 16 / 10,
+                child: Image.asset(
+                  service.screenshotAssetPath,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
           Text(
             service.category,
             style: siteTextStyle(
@@ -183,9 +203,19 @@ class _LiveServiceCard extends StatelessWidget {
           ],
           const SizedBox(height: 24),
           if (equalHeight) const Spacer(),
-          TextLinkArrow(
-            label: service.actionLabel,
-            onTap: () => openExternalUrl(service.url),
+          Wrap(
+            spacing: 20,
+            runSpacing: 12,
+            children: [
+              TextLinkArrow(
+                label: service.detailLabel,
+                onTap: () => RouteManager.offAll(service.detailRoute),
+              ),
+              TextLinkArrow(
+                label: service.actionLabel,
+                onTap: () => openExternalUrl(service.url),
+              ),
+            ],
           ),
         ],
       ),

@@ -148,6 +148,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(scrollable.controller!.offset, greaterThan(0));
     expect(find.text('에이전트가 준비하고, 사람은 승인만 합니다'), findsOneWidget);
+
+    // Desktop Services dropdown displays overview + onsai + Hive Madang submenus
+    await tester.ensureVisible(
+      find.descendant(of: header, matching: find.text('서비스')),
+    );
+    await tester.tap(find.descendant(of: header, matching: find.text('서비스')));
+    await tester.pumpAndSettle();
+    expect(find.text('서비스 전체 보기'), findsOneWidget);
+    expect(find.text('onsai (온사이)'), findsOneWidget);
+    expect(find.text('하이브마당'), findsWidgets);
   });
 
   testWidgets(
@@ -204,6 +214,8 @@ void main() {
 
       expect(find.text('홈'), findsWidgets);
       expect(find.text('서비스'), findsWidgets);
+      expect(find.text('└  onsai (온사이)'), findsOneWidget);
+      expect(find.text('└  하이브마당'), findsOneWidget);
       expect(find.text('솔루션'), findsWidgets);
       expect(find.text('기술 블로그'), findsWidgets);
       expect(find.text('회사 소개'), findsWidgets);

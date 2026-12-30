@@ -7,6 +7,8 @@ import 'package:ainsoft_website/modules/posts/data/models/post_model.dart';
 import 'package:ainsoft_website/modules/posts/data/services/post_service.dart';
 import 'package:ainsoft_website/modules/posts/views/post_detail_page.dart';
 import 'package:ainsoft_website/modules/posts/views/posts_page.dart';
+import 'package:ainsoft_website/modules/services/views/hive_service_page.dart';
+import 'package:ainsoft_website/modules/services/views/onsai_service_page.dart';
 import 'package:ainsoft_website/modules/services/views/services_page.dart';
 import 'package:ainsoft_website/modules/solutions/views/solutions_page.dart';
 import 'package:ainsoft_website/shared/design/assets.dart';
@@ -150,7 +152,7 @@ void main() {
   });
 
   testWidgets(
-    'ServicesPage renders onsai and Hive Madang in KO/EN and opens external URLs',
+    'ServicesPage renders onsai and Hive Madang screenshots, detail links, and external URLs',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1.0;
@@ -171,15 +173,17 @@ void main() {
       expect(find.text('AINSOFT가 직접 만들고\n운영하는 서비스'), findsOneWidget);
       expect(find.text('onsai (온사이)'), findsOneWidget);
       expect(find.text('하이브마당 (Hive Madang)'), findsOneWidget);
+      expect(find.text('자세히 보기 →'), findsNWidgets(2));
       expect(find.text('서비스를 운영하는 원칙'), findsOneWidget);
       _expectNoRawHttpsText(tester);
 
-      await tester.ensureVisible(find.text('온사이 바로가기 →'));
-      await tester.tap(find.text('온사이 바로가기 →'));
+      final externalLinks = find.text('사이트 바로가기 ↗');
+      expect(externalLinks, findsNWidgets(2));
+      await tester.ensureVisible(externalLinks.at(0));
+      await tester.tap(externalLinks.at(0));
       await tester.pump();
-
-      await tester.ensureVisible(find.text('하이브마당 바로가기 →'));
-      await tester.tap(find.text('하이브마당 바로가기 →'));
+      await tester.ensureVisible(externalLinks.at(1));
+      await tester.tap(externalLinks.at(1));
       await tester.pump();
 
       expect(
@@ -196,8 +200,104 @@ void main() {
         find.text('Platforms built and operated by AINSOFT'),
         findsOneWidget,
       );
-      expect(find.text('Visit onsai →'), findsOneWidget);
-      expect(find.text('Visit Hive Madang →'), findsOneWidget);
+      expect(find.text('View details →'), findsNWidgets(2));
+      expect(find.text('Open site ↗'), findsNWidgets(2));
+      _expectNoRawHttpsText(tester);
+    },
+  );
+
+  testWidgets(
+    'OnsaiServicePage renders screenshots, voice/video calling details, KO/EN, and external links',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final openedUrls = <String>[];
+      externalUrlOpenerOverride = openedUrls.add;
+
+      await tester.pumpWidget(
+        _buildShellApp(
+          localeVM: localeVM,
+          currentRoute: RouteManager.onsaiServiceRoute,
+          child: const OnsaiServicePage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('사람과 AI가 함께하는\n종단간 암호화 메신저, onsai'), findsOneWidget);
+      expect(find.text('음성 · 화상 통화 상세 기능'), findsOneWidget);
+      expect(find.text('MLS 기반 종단간 암호화(E2EE) 통화'), findsOneWidget);
+      expect(find.text('1:1 · 그룹 음성 및 HD 화상 통화'), findsOneWidget);
+      expect(find.byType(Image), findsNWidgets(2));
+      _expectNoRawHttpsText(tester);
+
+      for (final label in [
+        'onsai 바로가기 →',
+        'Google Play →',
+        'App Store →',
+      ]) {
+        final link = find.text(label);
+        await tester.ensureVisible(link);
+        await tester.tap(link);
+        await tester.pump();
+      }
+      expect(
+        openedUrls,
+        equals([
+          'https://onsai.ain.ai.kr',
+          'https://play.google.com/store/apps/details?id=com.ainsoft.onsai',
+          'https://apps.apple.com/app/onsai/id6826583286',
+        ]),
+      );
+
+      await localeVM.selectLanguageCode('en');
+      await tester.pumpAndSettle();
+      expect(find.text('Encrypted voice & video calling'), findsOneWidget);
+      expect(find.text('MLS-Based E2EE Calling'), findsOneWidget);
+      _expectNoRawHttpsText(tester);
+    },
+  );
+
+  testWidgets(
+    'HiveServicePage renders screenshot, Hive blockchain explanation, KO/EN, and external link',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final openedUrls = <String>[];
+      externalUrlOpenerOverride = openedUrls.add;
+
+      await tester.pumpWidget(
+        _buildShellApp(
+          localeVM: localeVM,
+          currentRoute: RouteManager.hiveServiceRoute,
+          child: const HiveServicePage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('블로그·스레드·커뮤니티를 하나로,\n하이브마당 (Hive Madang)'),
+        findsOneWidget,
+      );
+      expect(find.text('Hive 블록체인이란?'), findsOneWidget);
+      expect(find.text('3초 블록 생성 · 수수료 없는 트랜잭션'), findsOneWidget);
+      expect(find.text('DPoS(위임지분증명) 기반 커뮤니티 거버넌스'), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+      _expectNoRawHttpsText(tester);
+
+      final visitLink = find.text('하이브마당 바로가기 →');
+      await tester.ensureVisible(visitLink);
+      await tester.tap(visitLink);
+      await tester.pump();
+      expect(openedUrls, equals(['https://hive.ain.ai.kr']));
+
+      await localeVM.selectLanguageCode('en');
+      await tester.pumpAndSettle();
+      expect(find.text('What is the Hive blockchain?'), findsOneWidget);
+      expect(find.text('3-Second Blocks · Feel-Free Transactions'), findsOneWidget);
       _expectNoRawHttpsText(tester);
     },
   );

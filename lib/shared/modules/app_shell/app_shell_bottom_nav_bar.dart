@@ -127,6 +127,11 @@ class AppShellBottomNavBar extends StatelessWidget {
       return currentRoute == RouteManager.initialRoute ||
           currentRoute == RouteManager.homeRoute;
     }
+    if (route == RouteManager.servicesRoute &&
+        (currentRoute == RouteManager.servicesRoute ||
+            currentRoute.startsWith('${RouteManager.servicesRoute}/'))) {
+      return true;
+    }
     if (route == RouteManager.solutionsRoute &&
         currentRoute == RouteManager.productsRoute) {
       return true;
